@@ -3,54 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>my activities</title>
-    <link rel="stylesheet" href="mainstyle.css?v=github-projects-1">
+    <title>Activities & Projects | Kantniti</title>
+    <link rel="stylesheet" href="mainstyle.css?v=portfolio-2">
 </head>
-<body class="portfolio-media-page">
- <!-- แท็กนำทางหลักของหน้า -->
-    <nav>
-        <!-- กล่องเนื้อหาใช้จัดตำแหน่งและกั้นกรอบ -->
-        <div class="content">
-            <!-- บรรจุส่วนของโลโก้และเมนู -->
-            <div class="nav-con">
-                <!-- โลโก้หรือชื่อเว็บ สามารถคลิกเพื่อกลับหน้าแรก -->
-                <div class="logo"><a href="#"> <img src="logo.jpg" alt="Logo"></a></div>
-                <!-- เมนูนำทางหลักของเว็บ -->
-                <ul class="menu">
-                    <li><a href="index.html"><span>Home</span></a></li>
-                    
-                    <li><a href="Education.html"><span>Education</span></a></li>
-                    <li><a href="Transcript.html"><span>Transcript</span></a></li>
-                    <li><a href="#Activities"><span>Activities</span></a></li>
-                    <li><a href="Certifications.html"><span>Certifications</span></a></li>
-                </ul>
-            </div>
+<body class="work-page">
+    <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
+    <header class="site-header">
+        <nav class="shell nav-inner" lang="en" aria-label="Main navigation">
+            <a class="site-brand" href="index.html">
+                <img src="logo.jpg" width="40" height="40" alt="">
+                <span>Lew<span class="brand-divider" aria-hidden="true">/</span>Portfolio</span>
+            </a>
+            <ul class="site-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Activities.html" aria-current="page">Activities</a></li>
+            <li><a href="Certifications.html">Certifications</a></li>
+            <li><a href="Education.html">Education</a></li>
+            <li><a href="Transcript.html">Transcript</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+    <header class="page-intro">
+        <div class="shell">
+            <h1>กิจกรรมและผลงาน</h1>
+            <p>ภาพการแข่งขัน A-Math กิจกรรมหุ่นยนต์ โปรเจกต์บน GitHub และเกม SCI CAMP</p>
+            <nav class="activity-shortcuts" aria-label="เลือกหมวดผลงาน">
+                <a href="#Activities">ภาพกิจกรรม</a>
+                <a href="#Projects">โปรเจกต์ GitHub</a>
+                <a href="#Games">เกม SCI CAMP</a>
+            </nav>
         </div>
-    </nav>
-    <div class="activity-shortcuts" aria-label="เลือกหมวดผลงาน">
-        <a href="#Activities">ภาพกิจกรรม</a>
-        <a href="#Projects">โปรเจกต์ GitHub</a>
-        <a href="#Games">เกม SCI CAMP</a>
-    </div>
+    </header>
 
-    <!-- เนื้อหาของหน้านี้ -->
-    <section class="main" id="Activities">
-        <div class="container">
-            <div class="maincontainer-con">
+    <section class="shell gallery-section" id="Activities" aria-labelledby="gallery-title">
+        <h2 id="gallery-title">ภาพกิจกรรม</h2>
+        <div class="gallery-grid">
 
                 <!-- ส่วนข้อความเยื้องซ้าย -->
                 <div class="maincontent-info">
-                    <p class="slide-label">Gallery</p>
-                    <h1 class="slide-title" id="slide-title"><span>A-Math</span><span>กีฬาสาธิต</span><span>ปี 2568</span></h1>
+                    <h3 class="slide-title" id="slide-title"><span>A-Math</span><span>กีฬาสาธิต</span><span>ปี 2568</span></h3>
                     <p class="slide-desc" id="slide-desc">เข้าร่วมการแข่งขัน A-Math ในกีฬาสาธิตสามัคคี ครั้งที่ 48 “องครักษ์เกมส์” ปี 2568 งานจัดระหว่างวันที่ 18–24 ธันวาคม 2568 ณ โรงเรียนสาธิต มศว องครักษ์ จังหวัดนครนายก</p>
                     <!-- Counter -->
                     <div class="slide-counter" aria-live="polite" aria-atomic="true">
                         <span id="current-num">01</span>
                         <span class="counter-sep"></span>
                         <span id="total-num">08</span>
+                        <span class="sr-only" id="slide-announcement">A-Math กีฬาสาธิต ปี 2568</span>
                     </div>
                     <!-- Dots -->
-                    <div class="dots" id="dots"></div>
+                    <div class="dots" id="dots" role="group" aria-label="เลือกรูปกิจกรรม"></div>
                 </div>
 
                 <!-- Carousel -->
@@ -84,28 +86,26 @@
 
                     <!-- Buttons -->
                     <div class="carousel-btns">
-                        <button class="carousel-btn prev" id="prev-btn" aria-label="รูปก่อนหน้า">ก่อนหน้า</button>
-                        <button class="carousel-btn next" id="next-btn" aria-label="รูปถัดไป">ถัดไป</button>
+                        <button class="carousel-btn prev" id="prev-btn" type="button" hidden aria-label="รูปก่อนหน้า">ก่อนหน้า</button>
+                        <button class="carousel-btn next" id="next-btn" type="button" hidden aria-label="รูปถัดไป">ถัดไป</button>
                     </div>
 
                 </div>
 
-            </div>
         </div>
     </section>
 
     <section class="github-projects-section" id="Projects" aria-labelledby="projects-title">
-        <div class="projects-container">
+        <div class="shell">
             <header class="projects-header">
                 <div>
-                    <p class="games-eyebrow">Selected Projects</p>
                     <h2 id="projects-title">โปรเจกต์จาก GitHub</h2>
                     <p>ผลงานด้านเว็บแอป การเรียนรู้ เกม และการประมวลผลภาพ</p>
                 </div>
                 <a class="project-profile-link" href="https://github.com/lew280352-sudo" target="_blank" rel="noopener">ดูโปรเจกต์ทั้งหมดบน GitHub</a>
             </header>
             <div class="github-project-grid">
-                <article class="github-project-card">
+                <article class="github-project-card project-feature" id="StockLens">
                     <div class="project-category"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V5m0 13h16M7 14l4-4 4 2 5-7"/></svg><span>ข่าวหุ้นและ AI</span></div>
                     <h3>StockLens</h3>
                     <p class="project-description">ติดตามข่าวบริษัทสหรัฐฯ สรุปข่าวและถามตอบด้วย AI พร้อมดูราคาและกราฟย้อนหลังในแอปภาษาไทย</p>
@@ -148,8 +148,7 @@
     </section>
 
     <section class="games-section" id="Games" aria-labelledby="games-title" lang="th">
-        <div class="games-container">
-            <p class="games-eyebrow">Game Project</p>
+        <div class="shell">
             <article class="game-project">
                 <div class="game-art" aria-hidden="true">
                     <svg viewBox="0 0 160 160" fill="none">
@@ -162,11 +161,11 @@
                     <strong>SHOOTER</strong>
                 </div>
                 <div class="game-info">
-                    <p class="game-platform">Unity · Windows 64-bit</p>
+                    <p class="game-platform">Unity / Windows 64-bit</p>
                     <h2 id="games-title">GameSCICAMPSHOOTER</h2>
                     <p>ผลงานเกมยิงที่สร้างด้วย Unity ดาวน์โหลดเพื่อเปิดเล่นบนคอมพิวเตอร์ Windows</p>
                     <a class="game-download" href="https://github.com/lew280352-sudo/My-web/releases/download/scicamp-windows-v1/GameSCICAMPSHOOTER-Windows.zip">ดาวน์โหลดเกมสำหรับ Windows</a>
-                    <p class="game-file-info">ไฟล์ ZIP · 50.3 MB</p>
+                    <p class="game-file-info">ไฟล์ ZIP ขนาด 50.3 MB</p>
                     <ol class="game-instructions" aria-label="วิธีเปิดเกม">
                         <li>ดาวน์โหลดและแตกไฟล์ ZIP ทั้งหมด</li>
                         <li>เปิดโฟลเดอร์ GameSCICAMPSHOOTER</li>
@@ -192,7 +191,6 @@
         const viewerImage = document.getElementById('viewer-image');
         slides.forEach(slide => {
             const photo = slide.querySelector('img');
-            slide.style.setProperty('--photo', `url("${photo.getAttribute('src')}")`);
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'photo-open';
@@ -248,68 +246,33 @@
             document.getElementById('slide-desc').textContent = slides[current].dataset.description;
             document.getElementById('current-num').textContent = String(current + 1).padStart(2, '0');
             document.getElementById('total-num').textContent = String(slides.length).padStart(2, '0');
+            document.getElementById('slide-announcement').textContent = slides[current].dataset.title;
         }
-        document.getElementById('next-btn').addEventListener('click', () => goTo(current + 1));
-        document.getElementById('prev-btn').addEventListener('click', () => goTo(current - 1));
+        const nextButton = document.getElementById('next-btn');
+        const previousButton = document.getElementById('prev-btn');
+        nextButton.hidden = false;
+        previousButton.hidden = false;
+        nextButton.addEventListener('click', () => goTo(current + 1));
+        previousButton.addEventListener('click', () => goTo(current - 1));
         document.getElementById('Activities').addEventListener('keydown', event => {
-            if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+            if (!event.altKey && !event.ctrlKey && !event.metaKey && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
                 event.preventDefault();
                 goTo(current + (event.key === 'ArrowRight' ? 1 : -1));
             }
         });
         goTo(0);
     </script>
-
-
-
-
-  <!-- ตรวจสอบและไฮไลท์เมนูที่ active -->
-    <script>
-        function updateActiveMenu() {
-            const currentHash = window.location.hash || '#Home';
-            const currentPage = window.location.pathname.split('/').pop().toLowerCase() || 'index.html';
-            const currentPageName = currentPage.replace(/\.html$/, '');
-            
-            document.querySelectorAll('.menu a').forEach(link => {
-                link.classList.remove('active');
-                
-                const href = link.getAttribute('href');
-                if (!href) return;
-                
-                if (href.startsWith('#')) {
-                    const targetId = href.slice(1).toLowerCase();
-                    const currentHashId = currentHash.slice(1).toLowerCase();
-                    if (targetId === currentHashId || targetId === currentPageName) {
-                        link.classList.add('active');
-                    }
-                }
-                else if (currentPage === href.toLowerCase()) {
-                    link.classList.add('active');
-                }
-            });
-        }
-        
-        // อัปเดตเมื่อหน้าโหลด
-        updateActiveMenu();
-        
-        // อัปเดตเมื่อเปลี่ยน hash (ลิงก์ anchor)
-        window.addEventListener('hashchange', updateActiveMenu);
-    </script>
-<footer>
-    <div class="footer-con">
-        <div>
-            <p class="footer-eyebrow">Portfolio</p>
-            <p class="footer-brand">Kantniti</p>
-        </div>
-        <div class="footer-links">
-            <p class="footer-eyebrow">Contact</p>
-            <a href="mailto:lew280352@gmail.com">✉ lew280352@gmail.com</a>
-            <a href="https://github.com/lew280352-sudo" target="_blank">⌥ GitHub: lew280352-sudo</a>
-            <a href="https://line.me/ti/p/~lew98675" target="_blank">◎ Line: @lew98675</a>
-        </div>
+    </main>
+<footer class="site-footer" lang="en">
+    <div class="shell footer-inner">
+        <p class="footer-brand">Kantniti Saksriyuttana</p>
+        <ul class="footer-links" aria-label="Contact">
+            <li><a href="mailto:lew280352@gmail.com">Email</a></li>
+            <li><a href="https://github.com/lew280352-sudo" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://line.me/ti/p/~lew98675" target="_blank" rel="noopener">LINE</a></li>
+        </ul>
     </div>
-    <div class="footer-divider"></div>
-    <p class="footer-bottom">© 2027 Kantniti· All rights reserved</p>
+    <p class="shell footer-bottom">© 2027 Kantniti</p>
 </footer>
 </body>
 </html>

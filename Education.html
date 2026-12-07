@@ -1,87 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>my education</title>
-    <link rel="stylesheet" href="mainstyle.css">
+    <title>Education | Kantniti</title>
+    <link rel="stylesheet" href="mainstyle.css?v=portfolio-2">
 </head>
-<body>
- <!-- แท็กนำทางหลักของหน้า -->
-    <nav>
-        <!-- กล่องเนื้อหาใช้จัดตำแหน่งและกั้นกรอบ -->
-        <div class="content">
-            <!-- บรรจุส่วนของโลโก้และเมนู -->
-            <div class="nav-con">
-                <!-- โลโก้หรือชื่อเว็บ สามารถคลิกเพื่อกลับหน้าแรก -->
-                <div class="logo"><a href="#"> <img src="logo.jpg" alt="Logo"></a></div>
-                <!-- เมนูนำทางหลักของเว็บ -->
-                <ul class="menu">
-                    <li><a href="index.html"><span>Home</span></a></li>
-                
-                    <li><a href="#Education"><span>Education</span></a></li>
-                    <li><a href="Transcript.html"><span>Transcript</span></a></li>
-                    <li><a href="Activities.html"><span>Activities</span></a></li>
-                    <li><a href="Certifications.html"><span>Certifications</span></a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+<body class="record-page">
+    <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
+    <header class="site-header">
+        <nav class="shell nav-inner" lang="en" aria-label="Main navigation">
+            <a class="site-brand" href="index.html">
+                <img src="logo.jpg" width="40" height="40" alt="">
+                <span>Lew<span class="brand-divider" aria-hidden="true">/</span>Portfolio</span>
+            </a>
+            <ul class="site-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Activities.html">Activities</a></li>
+            <li><a href="Certifications.html">Certifications</a></li>
+            <li><a href="Education.html" aria-current="page">Education</a></li>
+            <li><a href="Transcript.html">Transcript</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
 
     <!-- เนื้อหาของหน้านี้ -->
-    <section class="main" id="Education">
-        <p>เนื้อหา Education ของคุณ</p>
+    <section class="shell record-section" id="Education" aria-labelledby="record-title">
+        <h1 id="record-title" lang="en">Education</h1>
+        <p>ยังไม่มีข้อมูลการศึกษาในหน้านี้</p>
+        <a class="text-link" href="Certifications.html">ดูเกียรติบัตร</a>
     </section>
-
-
-
-
-
-  <!-- ตรวจสอบและไฮไลท์เมนูที่ active -->
-    <script>
-        // ฟังก์ชันนี้จะดูว่าอยู่หน้าไหน แล้วทำให้เมนูนั้นมี class active
-        function updateActiveMenu() {
-            const currentHash = window.location.hash || '#Home';
-            const currentPage = window.location.pathname.split('/').pop().toLowerCase() || 'index.html';
-            const currentPageName = currentPage.replace(/\.html$/, '');
-            
-            document.querySelectorAll('.menu a').forEach(link => {
-                link.classList.remove('active');
-                
-                const href = link.getAttribute('href');
-                if (!href) return;
-                
-                if (href.startsWith('#')) {
-                    const targetId = href.slice(1).toLowerCase();
-                    const currentHashId = currentHash.slice(1).toLowerCase();
-                    if (targetId === currentHashId || targetId === currentPageName) {
-                        link.classList.add('active');
-                    }
-                }
-                else if (currentPage === href.toLowerCase()) {
-                    link.classList.add('active');
-                }
-            });
-        }
-        
-        updateActiveMenu(); // เรียกเมื่อโหลดหน้า
-        window.addEventListener('hashchange', updateActiveMenu); // ฟังการเปลี่ยน # ใน URL
-    </script>
-<footer>
-    <div class="footer-con">
-        <div>
-            <p class="footer-eyebrow">Portfolio</p>
-            <p class="footer-brand">Kantniti</p>
-        </div>
-        <div class="footer-links">
-            <p class="footer-eyebrow">Contact</p>
-            <a href="mailto:lew280352@gmail.com">✉ lew280352@gmail.com</a>
-            <a href="https://github.com/lew280352-sudo" target="_blank">⌥ GitHub: lew280352-sudo</a>
-            <a href="https://line.me/ti/p/~lew98675" target="_blank">◎ Line: @lew98675</a>
-        </div>
+    </main>
+<footer class="site-footer" lang="en">
+    <div class="shell footer-inner">
+        <p class="footer-brand">Kantniti Saksriyuttana</p>
+        <ul class="footer-links" aria-label="Contact">
+            <li><a href="mailto:lew280352@gmail.com">Email</a></li>
+            <li><a href="https://github.com/lew280352-sudo" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://line.me/ti/p/~lew98675" target="_blank" rel="noopener">LINE</a></li>
+        </ul>
     </div>
-    <div class="footer-divider"></div>
-    <p class="footer-bottom">© 2027 Kantniti· All rights reserved</p>
+    <p class="shell footer-bottom">© 2027 Kantniti</p>
 </footer>
 </body>
 </html>

@@ -1,1040 +1,529 @@
-/* รีเซ็ตขอบและ padding ของทุก element ให้เป็น 0
-   เพื่อให้ CSS เริ่มจากสภาพเดียวกันทุก browser
-   box-sizing: border-box จะรวม padding และ border ไว้ในความกว้างและความสูงของ element */
-*{
+/* Hallmark redesign: editorial portfolio, original photos, cream paper and dark green ink. */
+/* The portrait anchors the home page, with direct paths to projects and activities. */
+:root {
+    --paper: #f6f4e9;
+    --paper-light: #fcfaf2;
+    --paper-deep: #edead8;
+    --ink: #20291e;
+    --muted: #515947;
+    --line: #b7b8a5;
+    --dark: #212a20;
+    --dark-alt: #2d392a;
+    --light: #f7f6e9;
+    --dim-light: #d2d9c7;
+    --dark-line: #6b7964;
+    --accent: #e5f59a;
+    --accent-hover: #f1ffb5;
+    --focus: #396410;
+    --white: #fff;
+    --pet-pink: #e292a1;
+    --pet-pink-shade: #a8566b;
+    --pet-blue: #89bce2;
+    --pet-blue-shade: #4a7db0;
+    --pet-red: #bd3b4a;
+    --pet-yellow: #ffca54;
+    --pet-blue-button: #226bac;
+    --overlay: rgb(16 23 16 / 86%);
+    --transparent: transparent;
+    --display: Georgia, "Times New Roman", "Leelawadee UI", serif;
+    --body: "Segoe UI", "Leelawadee UI", Tahoma, Arial, sans-serif;
+    --shell: 78rem;
+    --gutter: clamp(1.25rem, 5.3vw, 5.5rem);
+    --section-space: clamp(3.5rem, 7.5vw, 7rem);
+    --radius: .3rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+    display: flex;
+    min-height: 100vh;
     margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-/* .content ใช้จำกัดความกว้างของเนื้อหา
-   margin: 0 auto ทำให้บล็อกนี้อยู่ตรงกลางหน้าจอ */
-.content {
-    max-width: 1140px;
-    margin: 0 auto ;
-}
-
-/* สไตล์แท็ก <nav> ทั้งหมด
-   padding คือระยะห่างด้านใน
-   background-color กำหนดสีพื้นหลัง */
-nav{
-    padding : 1rem;
-    background-color: #333;
-}
-
-/* .nav-con ใช้ Flexbox จัดวาง
-   display: flex เปิดใช้งาน Flexbox
-   justify-content: space-between วาง child จากซ้ายไปขวาให้ชิดสองฝั่ง
-   align-items: center จัดให้อยู่กึ่งกลางในแนวตั้ง */
-.nav-con{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-
-
-/* ปรับขนาดรูปโลโก้ให้ไม่ใหญ่เกินไป */
-.logo img {
-    width: 120px;
-    height: 120px;
-    object-fit: cover; /* ทำให้รูปเต็มกรอบโดยยังรักษาสัดส่วนไว้ */
-    border-radius: 50%; /* ทำให้รูปกลายเป็นวงกลม */
-    display: block;
-}
-
-/* .menu เป็นตัวกำหนดสไตล์ของเมนูหลัก
-   color และ text-decoration จะใช้กับลิงก์ในเมนู
-   margin-left เว้นระยะห่างจากฝั่งซ้าย
-   font-size กำหนดขนาดตัวอักษร */
-.menu {
-    color: #fff;
-    text-decoration: none;
-    margin-left: 1rem;
-    font-size: 1.2rem;
-    align-items: center;
-}
-
-/* .menu li จัดรายการหัวข้อเมนูให้เรียงแนวนอน
-   display: inline-block แสดงรายการเป็นบล็อกเล็กในแนวนอน
-   margin เว้นช่องว่างซ้ายขวา
-   position: relative เพื่อให้ pseudo-element (เช่น ::before) อ้างอิงตำแหน่งได้ */
-.menu li {
-    display: inline-block;
-    margin: 0 1rem;
-    position: relative;
-}
-
-/* .menu li a คือสไตล์ลิงก์ในเมนู
-   position: relative เพื่อให้ ::before อยู่ในตำแหน่งสัมพัทธ์
-   display: inline-block ทำให้สามารถกำหนด padding และ width ได้
-   padding เพิ่มพื้นที่คลิกรอบตัวอักษร
-   overflow: hidden ซ่อนส่วนที่ล้นออกนอกกรอบ */
-.menu li a {
-    position: relative;
-    display: inline-block;
-    padding: 8px 16px;
-    color: #fff;
-    text-decoration: none;
-    font-size: 1.2rem;
-    overflow: hidden;
-    /* border-radius: 8px ทำให้มุมของลิงก์โค้ง */
-    border-radius: 8px;
-    /* transition: all 0.3s ease ทำให้การเปลี่ยนแปลงราบรื่นใน 0.3 วินาที */
-    transition: all 0.3s ease;
-}
-
-/* ::before เป็น pseudo-element
-   สร้างกล่องพื้นหลังแบบไล่สีสำหรับลิงก์แต่ละรายการ
-   begin left: -100% ให้เริ่มต้นอยู่นอกจอด้านซ้าย
-   z-index: -1 วางไว้หลังข้อความ */
-.menu li a::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    /* background: linear-gradient สร้างพื้นหลังสีไล่จากสีฟ้าไปสีน้ำเงินในมุม 120 องศา */
-    background: linear-gradient(120deg, #00c3ff, #3a7bd5);
-    transition: all 0.4s ease;
-    z-index: -1;
-}
-
-/* :hover เป็นสไตล์เมื่อเอาเมาส์ชี้
-   เมื่อชี้แล้วให้ ::before เลื่อนไปที่ left: 0 เพื่อแสดงพื้นหลัง */
-.menu li a:hover::before {
-    left: 0;
-}
-
-/* สไตล์ลิงก์เมื่อ hover 
-   transform เลื่อนและขยายเพื่อให้ปุ่มดูเด่น
-   box-shadow เพิ่มเงารอบปุ่ม */
-.menu li a:hover {
-    color: #fff;
-    /* transform: เลื่อนปุ่มขึ้น 5px และขยาย 1.05 เท่า */
-    transform: translateY(-5px) scale(1.05);
-    /* box-shadow: เพิ่มเงาสีฟ้าขนาด 15px รอบปุ่ม */
-    box-shadow: 0 0 15px rgba(0,195,255,0.7);
-}
-
-/* .menu li a span อยู่เหนือ pseudo-element
-   z-index: 2 ทำให้ข้อความไม่ถูกกล่องสีหลังบัง */
-.menu li a span {
-    position: relative;
-    /* z-index: 2 ทำให้ข้อความอยู่เหนือพื้นหลัง */
-    z-index: 2;
-}
-
-/* :active เป็นสไตล์เมื่อกดลิงก์
-   transform: scale(0.95) ทำให้ปุ่มหดลงเล็กน้อยเหมือนถูกกด */
-.menu li a:active {
-    /* transform: scale(0.95) หดปุ่มลงเมื่อกด */
-    transform: scale(0.95);
-}
-
-/* ไฮไลท์ปุ่มเมนูที่ active */
-.menu li a.active {
-    background: linear-gradient(120deg, #00c3ff, #3a7bd5);
-    color: #fff;
-    box-shadow: 0 0 15px rgba(0,195,255,0.7);
-}
-
-/* .main เป็นส่วนเนื้อหาหลักของหน้าเว็บ
-   เปลี่ยนพื้นหลังเป็นสีครีมอ่อนเพื่อให้เข้ากับดีไซน์ใหม่ */
-.main {
-    background-color: #f7f5f0;
-    padding: 50px 0;
-}
-
-/* .maincontainer-con ใช้ flex จัดเนื้อหาให้อยู่กึ่งกลาง */
-.maincontainer-con {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: auto; 
-    padding: 2rem 1rem; 
-    max-width: 1140px;
-    margin: 0 auto;
-}
-/* .maincontent-info เป็นคอนเทนเนอร์สำหรับข้อมูลหลัก */
-.maincontent-info {
-    flex: 1;
-    padding: 2rem;
-    display: flex;
     flex-direction: column;
-    justify-content: center; /* จัดข้อความให้อยู่กึ่งกลางแนวตั้งในฝั่งของตัวเอง */
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    line-height: 1.6;
 }
+main { flex: 1; }
+img { display: block; max-width: 100%; }
+figure, h1, h2, h3, p, ul, dl, dd { margin: 0; }
+h1, h2, h3 { min-width: 0; overflow-wrap: break-word; }
+a { color: inherit; text-underline-offset: .23em; }
+button { color: inherit; font: inherit; }
+[hidden] { display: none !important; }
 
+:where(a, button):focus-visible, main:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+}
+.shell { width: min(var(--shell), calc(100% - var(--gutter) * 2)); margin-inline: auto; }
+.skip-link {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: .5rem;
+    inset-inline-start: .5rem;
+    padding: .65rem 1rem;
+    background: var(--accent);
+    color: var(--ink);
+    transform: translateY(-150%);
+}
+.skip-link:focus { transform: none; }
 
-/* ส่วนแสดงรูปภาพหลักของหน้าจอ */
-.maincontent-img {
-    flex: 1;
+.site-header { border-bottom: 1px solid var(--line); }
+.nav-inner {
     display: flex;
-    justify-content: center;
     align-items: center;
-    padding: 2rem;
+    justify-content: space-between;
+    gap: .25rem 1.5rem;
+    min-height: 4.75rem;
 }
+.site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    min-height: 44px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.site-brand img { width: 2.25rem; height: 2.25rem; object-fit: cover; border-radius: 50%; }
+.brand-divider { margin-inline: .4rem; color: var(--muted); font-weight: 400; }
+.site-menu {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: clamp(.75rem, 2.6vw, 2.35rem);
+    padding: 0;
+    list-style: none;
+}
+.site-menu a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--muted);
+    font-size: .925rem;
+    text-decoration-color: var(--transparent);
+}
+.site-menu a:hover, .site-menu a[aria-current="page"] { color: var(--ink); text-decoration-color: currentColor; }
+.site-menu a[aria-current="page"] { font-weight: 700; }
 
-/* กำหนดให้ภาพไม่ยืดเกินขนาด และให้มุมโค้งพร้อมเงา */
-.maincontent-img img {
-    max-width: 400px;
+.home-hero {
+    --focus: var(--accent);
+    background: var(--dark);
+    color: var(--light);
+    padding-block: clamp(2.65rem, 6vw, 5.25rem);
+}
+.hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, .85fr);
+    align-items: center;
+    gap: clamp(1.75rem, 6vw, 6rem);
+}
+.hero-copy h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(3.6rem, 7.2vw, 7.2rem);
+    letter-spacing: -.065em;
+    line-height: .91;
+}
+.hero-copy p {
+    max-width: 33ch;
+    margin-top: clamp(1.35rem, 3.6vw, 2.3rem);
+    color: var(--dim-light);
+    font-size: clamp(1rem, 1.65vw, 1.3rem);
+    line-height: 1.5;
+}
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.35rem; margin-top: 1.65rem; }
+.button,
+.project-actions a,
+.game-download,
+.carousel-btn,
+.viewer-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: .6rem 1rem;
+    border: 1px solid currentColor;
+    border-radius: var(--radius);
+    background: var(--transparent);
+    text-align: center;
+    text-decoration: none;
+    font-weight: 650;
+    cursor: pointer;
+}
+.button-accent {
+    min-height: 48px;
+    padding-inline: 1.2rem;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink);
+}
+.button-accent:hover { background: var(--accent-hover); }
+.hero-text-link, .text-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
+.hero-text-link:hover { color: var(--accent); }
+.hero-portrait {
+    position: relative;
+    justify-self: end;
+    width: 100%;
+    max-width: 26.25rem;
+    padding: .6rem;
+    outline: 1px solid var(--dark-line);
+}
+.hero-portrait::after {
+    position: absolute;
+    inset: -.3rem;
+    border: 1px solid var(--accent);
+    clip-path: polygon(0 0, 2rem 0, 2rem 2rem, 0 2rem, 0 0, 100% 100%, calc(100% - 2rem) 100%, calc(100% - 2rem) calc(100% - 2rem), 100% calc(100% - 2rem), 100% 100%);
+    content: "";
+    pointer-events: none;
+}
+.hero-portrait img {
+    width: 100%;
     height: auto;
-    border-radius: 20px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    aspect-ratio: 4 / 4.65;
+    object-fit: cover;
+    object-position: 50% 42%;
+    background: var(--dark-alt);
 }
 
-/* ===== CAROUSEL ===== */
-
-.maincontent-info {
-    flex: 1;
-    padding: 2rem 3rem 2rem 1rem;
+.home-work { padding-block: var(--section-space); }
+.section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .25rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.section-heading h2, .about-grid h2, .tama-heading {
+    font: 400 clamp(2.2rem, 5.6vw, 4rem)/1.05 var(--display);
+    letter-spacing: -.045em;
+}
+.text-link:hover, .project-profile-link:hover, .certificate-link:hover { text-decoration-thickness: .13em; }
+.work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.work-tile {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    gap: 0.75rem;
-    padding-bottom: 4rem;
+    min-height: clamp(16rem, 28vw, 24rem);
+    overflow: clip;
+    isolation: isolate;
+    border-radius: var(--radius);
+    background: var(--dark);
+    color: var(--light);
+    text-decoration: none;
 }
-
-.slide-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: #888;
-    font-family: 'Courier New', monospace;
-}
-
-/* หัวข้อสไลด์ ใช้ตัวอักษรขนาดใหญ่และมีไทป์แฟมิลี่ serif */
-.slide-title {
-    font-size: clamp(1.8rem, 3vw, 2.8rem);
-    font-weight: 800;
-    color: #1a1a1a;
-    font-family: Georgia, serif;
-    line-height: 1.15;
-    transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-/* คำบรรยายสไลด์ เน้นอ่านง่ายด้วยระยะบรรทัดสูง */
-.slide-desc {
-    font-size: 0.95rem;
-    color: #666;
-    max-width: 300px;
-    line-height: 1.7;
-    transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.slide-title.text-fade,
-.slide-desc.text-fade {
-    opacity: 0;
-    transform: translateY(8px);
-}
-
-.slide-counter {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-family: 'Courier New', monospace;
-    font-size: 0.85rem;
-    color: #aaa;
-    margin-top: 0.5rem;
-}
-
-.counter-sep {
-    width: 40px;
-    height: 1px;
-    background: #ccc;
-    display: inline-block;
-}
-
-#current-num {
-    color: #333;
-    font-weight: bold;
-    font-size: 1.1rem;
-}
-
-.dots {
-    display: flex;
-    gap: 8px;
-    margin-top: 0.25rem;
-}
-
-.dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    border: none;
-    background: #ccc;
-    cursor: pointer;
-    padding: 0;
-    transition: all 0.3s ease;
-}
-
-.dot.active {
-    background: #3a7bd5;
-    transform: scale(1.4);
-}
-
-.carousel-wrap {
-    flex: 1.2;
-    position: relative;
-    padding: 2rem 1rem 2rem 2rem;
-    margin-top: -2rem;
-}
-
-.carousel-track {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4/5; /* กำหนดสัดส่วนกว้าง-สูงให้กล่องสไลด์ */
-    max-width: 400px;
-    overflow: hidden; /* ซ่อนไม่ให้รูปหรือสไลด์ล้นออกนอกกล่อง */
-    border-radius: 24px;
-    box-shadow:
-        0 30px 60px rgba(0,0,0,0.18),
-        0 10px 20px rgba(0,0,0,0.1);
-    margin-left: auto;
-}
-
-.carousel-slide {
+.work-tile-project { background: var(--accent); color: var(--ink); }
+.work-tile-photo img {
     position: absolute;
+    z-index: -2;
     inset: 0;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.5s ease;
-}
-
-.carousel-slide.active {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.carousel-slide img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
+    object-position: center 45%;
 }
-
-.carousel-slide.enter-right {
-    animation: slideInRight 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-}
-
-.carousel-slide.enter-left {
-    animation: slideInLeft 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-}
-
-.carousel-slide.exit-left {
-    animation: slideOutLeft 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-}
-
-.carousel-slide.exit-right {
-    animation: slideOutRight 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-}
-
-@keyframes slideInRight {
-    from { transform: translateX(60px); opacity: 0; }
-    to   { transform: translateX(0);    opacity: 1; }
-}
-
-@keyframes slideInLeft {
-    from { transform: translateX(-60px); opacity: 0; }
-    to   { transform: translateX(0);     opacity: 1; }
-}
-
-@keyframes slideOutLeft {
-    from { transform: translateX(0);     opacity: 1; }
-    to   { transform: translateX(-60px); opacity: 0; }
-}
-
-@keyframes slideOutRight {
-    from { transform: translateX(0);    opacity: 1; }
-    to   { transform: translateX(60px); opacity: 0; }
-}
-
-/* ปุ่มควบคุม carousel วางอยู่ด้านล่างขวาของกล่อง */
-.carousel-btns {
+.work-tile-photo::before {
     position: absolute;
-    bottom: 2.5rem;
-    right: 1rem;
-    display: flex;
-    gap: 0.6rem;
+    z-index: -1;
+    inset: 30% 0 0;
+    background: linear-gradient(to top, var(--overlay) 35%, var(--transparent));
+    content: "";
 }
-
-/* ปุ่มลูกศรกลมสำหรับคลิกเปลี่ยนสไลด์ */
-.carousel-btn {
-    width: 48px;
-    height: 48px;
+.work-tile-copy { display: grid; gap: .3rem; padding: clamp(1.15rem, 3vw, 2rem); }
+.work-tile-copy strong { font: 400 clamp(1.9rem, 4vw, 3rem)/1.15 var(--display); }
+.work-tile-copy > span { max-width: 34ch; }
+.work-arrow { position: absolute; inset-block-start: 1rem; inset-inline-end: 1.25rem; font-size: 1.5rem; }
+.work-tile-photo .work-arrow {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    place-items: center;
     border-radius: 50%;
-    border: none;
-    cursor: pointer;
+    background: var(--dark);
+    color: var(--light);
+}
+.work-mark {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-    background: #fff;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-    color: #333;
-}
-
-.carousel-btn svg {
-    width: 18px;
-    height: 18px;
-}
-
-/* hover effect ให้ปุ่มเปลี่ยนสีและขยายเมื่อชี้ */
-.carousel-btn:hover {
-    background: linear-gradient(120deg, #00c3ff, #3a7bd5);
-    color: #fff;
-    transform: scale(1.1);
-    box-shadow: 0 6px 20px rgba(58, 123, 213, 0.45);
-}
-
-/* กดปุ่มให้ดูเหมือนถูกกดลง */
-.carousel-btn:active {
-    transform: scale(0.95);
-}
-
-/* ป้ายมุมกล่องแบบตกแต่ง ให้หมุนช้า ๆ */
-.corner-tag {
-    position: absolute;
-    top: 0.75rem;
-    left: 0.75rem;
-    font-size: 1.2rem;
-    color: #3a7bd5;
-    opacity: 0.4;
-    user-select: none;
-    animation: spin-slow 8s linear infinite;
-}
-
-@keyframes spin-slow {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
-}
-/* ===== TAMAGOTCHI SECTION ===== */
-.tama-section {
-    background-color: #1e1e2e;
-    padding: 60px 0 70px;
-}
-
-.tama-container {
-    max-width: 700px;
-    margin: 0 auto;
-    text-align: center;
-    padding: 0 1rem;
-}
-
-.tama-label {
-    font-size: 0.7rem;
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    color: #888;
-    font-family: 'Courier New', monospace;
-    margin-bottom: 0.5rem;
-}
-
-.tama-heading {
-    font-size: 2rem;
-    font-weight: 800;
-    color: #f0ece4;
-    font-family: Georgia, serif;
-    margin-bottom: 2.5rem;
-}
-
-.tama-scene {
-    display: flex;
-    justify-content: center;
+    height: clamp(3.2rem, 8vw, 6rem);
     align-items: flex-end;
-    gap: 60px;
-    flex-wrap: wrap;
+    gap: .5rem;
+    align-self: flex-start;
+    margin: 2rem 2rem 0;
+    border-bottom: 1px solid currentColor;
+}
+.work-mark span { width: clamp(.8rem, 3vw, 1.8rem); height: 24%; background: var(--dark-alt); }
+.work-mark span:nth-child(2) { height: 46%; }
+.work-mark span:nth-child(3) { height: 37%; }
+.work-mark span:nth-child(4) { height: 66%; }
+.work-mark span:nth-child(5) { height: 92%; }
+.work-tile:hover strong { text-decoration: underline; text-underline-offset: .15em; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .work-tile-photo img { transition: transform .3s ease-out; }
+    .work-tile-photo:hover img { transform: scale(1.035); }
 }
 
-.tama-unit {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
+.about-section { padding-block: var(--section-space); background: var(--paper-deep); }
+.about-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2rem; }
+.about-grid .text-link { margin-top: .65rem; }
+.about-list div {
+    display: grid;
+    grid-template-columns: minmax(6rem, .42fr) minmax(0, 1fr);
+    gap: .75rem;
+    padding-block: .85rem;
+    border-top: 1px solid var(--line);
 }
+.about-list dt { color: var(--muted); font-weight: 650; }
 
-.tama-name {
-    font-size: 0.75rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: #aaa;
-    font-family: 'Courier New', monospace;
+.tama-section {
+    --focus: var(--accent);
+    padding-block: var(--section-space);
+    background: var(--dark-alt);
+    color: var(--light);
+    text-align: center;
 }
-
-.tama-wrapper {
-    position: relative;
-}
-
-/* เปลือกอุปกรณ์ทามาก็อตจิ */
-/* เปลือกทามาก็อตมีรูปร่างโค้งนุ่ม พร้อมเอฟเฟกต์เวลาชี้ */
+.tama-container { width: min(100% - var(--gutter) * 2, 43rem); margin-inline: auto; }
+.tama-intro { margin-top: .6rem; color: var(--dim-light); }
+.tama-scene { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem clamp(1rem, 7vw, 4.5rem); margin-block: 2rem 1rem; }
+.tama-unit { display: grid; justify-items: center; gap: .55rem; }
+.tama-name { font-weight: 650; }
+.tama-wrapper { position: relative; }
 .tama-device {
-    border-radius: 50% 50% 45% 45% / 55% 55% 45% 45%;
-    padding: 18px 20px 30px;
-    position: relative;
-    transition: transform 0.15s ease;
+    padding: 1rem .8rem 1.5rem;
+    border-radius: 45% 45% 40% 40% / 34% 34% 26% 26%;
 }
-.tama-device:hover { transform: scale(1.04) rotate(-1deg); }
-
-/* สีกรอบทามาก็อตแต่ละตัว และเงาด้านในให้ดูมีมิติ */
-.tama-device--pink { background: #d4748a; box-shadow: inset 0 -5px 0 #a8566b, inset 0 4px 8px rgba(255,255,255,0.25); }
-.tama-device--blue { background: #6a9fd4; box-shadow: inset 0 -5px 0 #4a7db0, inset 0 4px 8px rgba(255,255,255,0.25); }
-
-.tama-screen-border {
-    background: #111;
-    border-radius: 12px;
-    padding: 6px;
-    box-shadow: inset 0 2px 8px rgba(0,0,0,0.7);
-}
-
-.tama-screen-border canvas {
-    display: block;
-    border-radius: 8px;
-    image-rendering: pixelated;
-}
-
-.tama-buttons {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    margin-top: 12px;
+.tama-device--pink { background: var(--pet-pink); box-shadow: inset 0 -5px var(--pet-pink-shade); }
+.tama-device--blue { background: var(--pet-blue); box-shadow: inset 0 -5px var(--pet-blue-shade); }
+.tama-screen-border { border-radius: .55rem; padding: .35rem; background: var(--ink); }
+.tama-screen-border canvas { display: block; border-radius: .25rem; image-rendering: pixelated; }
+.tama-buttons { display: flex; justify-content: center; gap: .25rem; margin-top: .35rem; }
+.tama-btn { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--transparent); cursor: pointer; }
+.tama-btn::before { width: 22px; height: 22px; border: 1px solid var(--ink); border-radius: 50%; content: ""; }
+.btn-red::before { background: var(--pet-red); }
+.btn-yellow::before { background: var(--pet-yellow); }
+.btn-blue::before { background: var(--pet-blue-button); }
+.tama-btn:focus-visible { outline-color: var(--ink); outline-offset: 0; }
+.tama-btn:hover::before { border-width: 2px; }
+.tama-status, .tama-hint { color: var(--dim-light); font-size: .9rem; }
+.heart-pop { position: absolute; inset-block-start: -.5rem; inset-inline-start: 50%; color: var(--pet-pink); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+    .heart-pop.show { animation: heart-rise .8s ease-out; }
+    @keyframes heart-rise {
+        from { opacity: 1; transform: translate(-50%, 0); }
+        to { opacity: 0; transform: translate(-50%, -2.75rem); }
+    }
 }
 
-.tama-btn {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: none;
-    cursor: pointer;
-    box-shadow: 0 3px 0 rgba(0,0,0,0.4);
-    transition: transform 0.1s, box-shadow 0.1s;
+.page-intro { background: var(--dark); color: var(--light); padding-block: clamp(2.8rem, 6.4vw, 5.5rem); }
+.page-intro h1, .certificate-section h1, .record-section h1 {
+    font-size: clamp(2.45rem, 6.3vw, 5.4rem);
+    line-height: 1.16;
+    letter-spacing: -.035em;
 }
-.tama-btn:hover  { transform: scale(1.15); }
-.tama-btn:active { transform: scale(0.88) translateY(2px); box-shadow: none; }
-
-.btn-red    { background: #e05555; }
-.btn-yellow { background: #e0a030; }
-.btn-blue   { background: #4488dd; }
-
-.tama-status {
-    font-size: 12px;
-    color: #aaa;
-    font-family: 'Courier New', monospace;
-    min-height: 18px;
-}
-
-/* Heart animation */
-.heart-pop {
-    position: absolute;
-    top: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 20px;
-    color: #ff6b8a;
-    opacity: 0;
-    pointer-events: none;
-}
-.heart-pop.show {
-    animation: heartrise 0.9s ease-out forwards;
-}
-@keyframes heartrise {
-    0%   { opacity: 1; transform: translateX(-50%) translateY(0)    scale(0.6); }
-    60%  { opacity: 1; transform: translateX(-50%) translateY(-30px) scale(1.2); }
-    100% { opacity: 0; transform: translateX(-50%) translateY(-50px) scale(0.8); }
-}
-
-.tama-hint {
-    margin-top: 2rem;
-    font-size: 0.78rem;
-    color: #666;
-    font-family: 'Courier New', monospace;
-    letter-spacing: 0.05em;
-}
-
-/* ===== HOME HERO SECTION ===== */
-
-/* .container เป็น wrapper หลักของ section Home
-   กำหนดขนาดสูงสุดและกึ่งกลางแนวนอน */
-.container {
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 3rem 1.5rem;
-}
-
-/* .hero-profile จัดภาพและข้อมูลในแนวนอนด้วย Flexbox
-   gap คือระยะห่างระหว่างคอลัมน์ทั้งสอง */
-.hero-profile {
-    display: flex;
+.page-intro p { max-width: 46ch; margin-top: .7rem; color: var(--dim-light); font-size: 1.1rem; }
+.activity-shortcuts { --focus: var(--accent); display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.35rem; }
+.activity-shortcuts a {
+    display: inline-flex;
     align-items: center;
-    gap: 4rem;
-    flex-wrap: wrap; /* ห่อแนวตั้งบนหน้าจอแคบ */
-}
-
-/* ===== ฝั่งซ้าย: รูปโปรไฟล์ ===== */
-
-/* .hero-photo-col กำหนดขนาดคอลัมน์รูป
-   flex-shrink: 0 ป้องกันไม่ให้หดตัวเมื่อพื้นที่แคบ */
-.hero-photo-col {
-    flex: 0 0 340px;
-    display: flex;
-    justify-content: center;
-}
-
-/* .photo-frame เป็นกรอบตกแต่งรอบรูป
-   position: relative ทำให้ element ลูก absolute ใช้ตำแหน่งนี้เป็นฐาน */
-.photo-frame {
-    position: relative;
-    width: 300px;
-}
-
-/* มุมตกแต่งสองมุม: ซ้ายบน และ ขวาล่าง
-   ใช้ border ด้านเดียวเพื่อสร้างเส้นมุม L */
-.photo-corner {
-    position: absolute;
-    width: 36px;
-    height: 36px;
-    z-index: 2;
-}
-
-/* มุมซ้ายบน: ใช้ border-top และ border-left */
-.photo-corner--tl {
-    top: -8px;
-    left: -8px;
-    border-top: 3px solid #00c3ff;
-    border-left: 3px solid #00c3ff;
-}
-
-/* มุมขวาล่าง: ใช้ border-bottom และ border-right */
-.photo-corner--br {
-    bottom: 32px; /* เผื่อพื้นที่ให้ badge ด้านล่าง */
-    right: -8px;
-    border-bottom: 3px solid #3a7bd5;
-    border-right: 3px solid #3a7bd5;
-}
-
-/* .hero-img คือรูปโปรไฟล์หลัก
-   object-fit: cover เก็บสัดส่วนภาพไว้โดยไม่ให้บิดเบี้ยว */
-.hero-img {
-    width: 100%;
-    aspect-ratio: 4/5;
-    object-fit: cover;
-    object-position: top center; /* โฟกัสที่ใบหน้า */
-    border-radius: 20px;
-    display: block;
-    /* เงาหลายชั้น: เงาหลักและแสงสีฟ้าอ่อน */
-    box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.22),
-        0 0 0 1px rgba(255,255,255,0.08),
-        0 0 30px rgba(0, 195, 255, 0.12);
-    /* transition สำหรับเอฟเฟกต์ hover */
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-/* เลื่อนรูปขึ้นเล็กน้อยและเพิ่มแสงสีฟ้าเมื่อชี้เมาส์ */
-.hero-img:hover {
-    transform: translateY(-6px) scale(1.01);
-    box-shadow:
-        0 36px 80px rgba(0, 0, 0, 0.28),
-        0 0 40px rgba(0, 195, 255, 0.25);
-}
-
-/* .photo-badge เป็นป้ายชื่อลอยที่ด้านล่างของรูป
-   position: absolute ให้ลอยทับรูปได้ */
-.photo-badge {
-    position: absolute;
-    bottom: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: linear-gradient(120deg, #00c3ff, #3a7bd5);
-    color: #fff;
-    font-size: 0.7rem;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    padding: 6px 20px;
-    border-radius: 999px;
-    font-family: 'Courier New', monospace;
-    white-space: nowrap;
-    /* เงาสำหรับ badge */
-    box-shadow: 0 4px 16px rgba(58, 123, 213, 0.5);
-}
-
-/* ===== ฝั่งขวา: ข้อมูลส่วนตัว ===== */
-
-/* .hero-info-col ให้ยืดเต็มพื้นที่ที่เหลือ */
-.hero-info-col {
-    flex: 1;
-    min-width: 260px;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-}
-
-/* ป้ายหมวดหมู่เล็กด้านบนสุด สไตล์โมโนสเปซ */
-.hero-eyebrow {
-    font-size: 0.7rem;
-    letter-spacing: 0.45em;
-    text-transform: uppercase;
-    color: #00c3ff;
-    font-family: 'Courier New', monospace;
-}
-
-/* .hero-name ชื่อเต็มขนาดใหญ่
-   clamp() ปรับขนาดฟอนต์ตามหน้าจออัตโนมัติ */
-.hero-name {
-    font-size: clamp(2.4rem, 5vw, 4rem);
-    font-weight: 900;
-    color: #1a1a2e;
-    font-family: Georgia, 'Times New Roman', serif;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-}
-
-/* .hero-name-accent ทำให้นามสกุลเป็นสีและสไตล์ต่างออกไป
-   สร้างคอนทราสต์ระหว่างชื่อต้นและนามสกุล */
-.hero-name-accent {
-    /* -webkit-text-stroke สร้างตัวอักษรแบบ outline (เส้นกรอบ ไม่เติมสี) */
-    -webkit-text-stroke: 2px #1a1a2e;
-    color: transparent;
-    letter-spacing: 0.02em;
-}
-
-/* เส้นแบ่งตกแต่ง: เส้นบางไล่สีจากสีฟ้าไปโปร่งใส */
-.hero-divider {
-    width: 80px;
-    height: 3px;
-    background: linear-gradient(90deg, #00c3ff, #3a7bd5, transparent);
-    border-radius: 2px;
-}
-
-/* .info-list รายการข้อมูลโดยไม่มี bullet point */
-.info-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0; /* ใช้ border-bottom ของแต่ละรายการแทน gap */
-}
-
-/* .info-item แต่ละแถวข้อมูล
-   Flexbox จัด label และ value ในแนวนอน */
-.info-item {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 0.75rem 0;
-    /* เส้นแบ่งระหว่างแถว ใช้ opacity ต่ำให้ดูเบา */
-    border-bottom: 1px solid rgba(0,0,0,0.07);
-    /* animation เลื่อนขึ้นเมื่อโหลดหน้า */
-    animation: fadeSlideUp 0.5s ease both;
-}
-
-/* หน่วงเวลา animation แต่ละแถวให้ทยอยปรากฏ */
-.info-item:nth-child(1) { animation-delay: 0.1s; }
-.info-item:nth-child(2) { animation-delay: 0.2s; }
-.info-item:nth-child(3) { animation-delay: 0.3s; }
-.info-item:nth-child(4) { animation-delay: 0.4s; }
-.info-item:nth-child(5) { animation-delay: 0.5s; }
-
-/* ไม่มีเส้นแบ่งในแถวสุดท้าย */
-.info-item:last-child {
-    border-bottom: none;
-}
-
-/* .info-label ชื่อฟิลด์ขนาดเล็ก ตัวพิมพ์ใหญ่ สีเทา
-   flex-shrink: 0 ไม่ให้ label หดตัว */
-.info-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: #008799;
-    font-family: 'Courier New', monospace;
-    min-width: 110px;
-    flex-shrink: 0;
-}
-
-/* .info-value ค่าของแต่ละฟิลด์ */
-.info-value {
-    font-size: 0.98rem;
-    color: #2a2a3e;
-    font-weight: 500;
-    line-height: 1.5;
-}
-
-/* .hero-tags แถว badge ทักษะ */
-.hero-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
-}
-
-/* .hero-tag badge เล็กแต่ละอัน
-   border รอบนอกบาง พื้นหลังโปร่งใส */
-.hero-tag {
-    font-size: 0.75rem;
-    padding: 5px 14px;
-    border-radius: 999px;
-    border: 1.5px solid rgba(58, 123, 213, 0.3);
-    color: #3a7bd5;
-    background: rgba(0, 195, 255, 0.06);
-    font-family: 'Courier New', monospace;
-    letter-spacing: 0.05em;
-    /* transition สำหรับ hover */
-    transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
-}
-
-/* badge เปลี่ยนสีพื้นหลังและขยายเล็กน้อยเมื่อ hover */
-.hero-tag:hover {
-    background: rgba(0, 195, 255, 0.15);
-    border-color: #00c3ff;
-    transform: translateY(-2px);
-}
-
-/* Downloadable game projects */
-.hero-tags a { text-decoration: none; }
-.games-section { padding: 3rem 1.25rem 4rem; background: #eef3fa; scroll-margin-top: 1rem; font-family: Arial, Tahoma, sans-serif; }
-.games-container { max-width: 1108px; margin: 0 auto; }
-.games-eyebrow { margin-bottom: 1rem; color: #175ba8; font-size: .875rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
-.game-project { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); overflow: hidden; border: 1px solid #d3dfef; border-radius: 24px; background: #fff; box-shadow: 0 16px 40px rgba(18,48,88,.08); }
-.game-art { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 360px; padding: 2rem; background: radial-gradient(circle at 50% 40%, #1e5186, #101d31 75%); color: #80d6ff; }
-.game-art svg { width: min(70%, 190px); margin-bottom: 1.5rem; filter: drop-shadow(0 0 16px rgba(75,180,255,.3)); }
-.game-art span { font-size: 1rem; letter-spacing: .25em; }
-.game-art strong { margin-top: .5rem; font-size: clamp(1.75rem, 4vw, 2.75rem); letter-spacing: .08em; color: #fff; }
-.game-info { padding: clamp(1.5rem, 4vw, 3rem); color: #25354b; }
-.game-platform { color: #175ba8; font-size: .875rem; font-weight: 700; }
-.game-info h2 { margin: .75rem 0 1rem; font-size: clamp(1.3rem, 2.5vw, 1.9rem); line-height: 1.35; overflow-wrap: anywhere; color: #17283f; }
-.game-info > p { line-height: 1.8; }
-.game-download { display: inline-block; margin-top: 1.5rem; padding: .85rem 1.25rem; border-radius: 999px; background: #175ba8; color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.5; text-decoration: none; text-align: center; }
-.game-download:hover { background: #10467f; }
-.game-download:focus-visible, .hero-tags a:focus-visible { outline: 3px solid #175ba8; outline-offset: 4px; }
-.game-info .game-file-info { margin-top: .65rem; color: #53647a; font-size: .875rem; }
-.game-instructions { margin: 1.25rem 0 0; padding-left: 1.4rem; font-size: 1rem; line-height: 1.9; }
-@media (max-width: 700px) {
-    .game-project { grid-template-columns: 1fr; }
-    .game-art { min-height: 240px; }
-    .game-art svg { width: 100px; margin-bottom: 1rem; }
-}
-
-/* keyframe animation เลื่อนขึ้นจากด้านล่าง */
-@keyframes fadeSlideUp {
-    from {
-        opacity: 0;
-        transform: translateY(16px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* ===== RESPONSIVE: หน้าจอแคบ ===== */
-@media (max-width: 700px) {
-    /* เปลี่ยนเป็นแนวตั้งบนมือถือ */
-    .hero-profile {
-        flex-direction: column;
-        gap: 2.5rem;
-    }
-    /* รูปเต็มความกว้าง */
-    .hero-photo-col {
-        flex: none;
-        width: 100%;
-    }
-    .photo-frame {
-        width: 220px;
-        margin: 0 auto;
-    }
-    .hero-name {
-        font-size: clamp(2rem, 8vw, 3rem);
-    }
-}
-
-/* ===== FOOTER ===== */
-footer {
-    background-color: #222;
-    color: #ccc;
-    padding: 3rem 1rem 2rem;
-}
-
-.footer-con {
-    max-width: 1140px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 2rem;
-    flex-wrap: wrap;
-}
-
-.footer-brand {
-    font-family: Georgia, serif;
-    font-size: 1.4rem;
-    color: #fff;
-    font-weight: 700;
-}
-
-.footer-eyebrow {
-    font-size: 0.65rem;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    color: #00c3ff;
-    font-family: 'Courier New', monospace;
-    margin-bottom: 0.5rem;
-}
-
-.footer-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.footer-links a {
-    color: #aaa;
+    min-height: 44px;
+    padding: .45rem .75rem;
+    border: 1px solid var(--dark-line);
+    border-radius: var(--radius);
     text-decoration: none;
-    font-size: 0.9rem;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    transition: color 0.25s ease;
 }
-
-.footer-links a:hover {
-    color: #00c3ff;
+.activity-shortcuts a:hover { border-color: var(--accent); color: var(--accent); }
+.gallery-section, .github-projects-section, .games-section, .certificate-section, .record-section { padding-block: var(--section-space); }
+.gallery-section, #Projects, #Games, #StockLens { scroll-margin-block-start: 1.5rem; }
+.gallery-section > h2, .projects-header h2 { margin-bottom: .75rem; font-size: clamp(1.9rem, 4.6vw, 3.4rem); line-height: 1.15; letter-spacing: -.035em; }
+.gallery-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(1.25rem, 4vw, 3.5rem);
+    align-items: start;
+    margin-top: 1.4rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.4rem;
 }
-
-.footer-divider {
+.maincontent-info { display: grid; gap: .85rem; }
+.slide-title { display: flex; flex-wrap: wrap; gap: 0 .25em; font-size: clamp(1.4rem, 3vw, 2.35rem); line-height: 1.3; }
+.slide-desc { max-width: 38ch; color: var(--muted); }
+.slide-counter { display: flex; align-items: center; gap: .55rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+#current-num { color: var(--ink); font-weight: 750; }
+.counter-sep { width: 1rem; height: 1px; background: var(--line); }
+.dots { display: flex; flex-wrap: wrap; gap: .15rem; }
+.dot { display: grid; place-items: center; width: 32px; height: 32px; border: 0; padding: 0; border-radius: 50%; background: var(--transparent); cursor: pointer; }
+.dot::before { width: 12px; height: 12px; border: 1px solid var(--muted); border-radius: 50%; content: ""; }
+.dot.active::before { background: var(--ink); }
+.carousel-track { border-radius: var(--radius); background: var(--dark-alt); }
+.carousel-slide { display: none; aspect-ratio: 4 / 3; }
+.carousel-slide.active { display: block; }
+.carousel-slide img { width: 100%; height: 100%; object-fit: contain; }
+.photo-open {
+    position: relative;
+    display: block;
     width: 100%;
-    height: 1px;
-    background: rgba(255,255,255,0.08);
-    margin: 2rem 0 1rem;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: var(--transparent);
+    cursor: zoom-in;
 }
-
-.footer-bottom {
-    max-width: 1140px;
-    margin: 0 auto;
-    font-size: 0.75rem;
-    color: #555;
-    font-family: 'Courier New', monospace;
-}
-
-@media (max-width: 700px) {
-    .footer-con { flex-direction: column; }
-}
-
-/* Activity photos and certificate previews */
-.activity-shortcuts { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; padding: 1.1rem 1.25rem; background: #eef3fa; border-bottom: 1px solid #d7e3f1; }
-.activity-shortcuts a { padding: .6rem 1rem; border-radius: 999px; color: #175ba8; font-size: 1rem; text-decoration: none; }
-.activity-shortcuts a:hover { background: #dce9f9; }
-.github-projects-section { padding: 3.5rem 1.25rem; background: #f4f7fc; scroll-margin-top: 1rem; }
-.projects-container { max-width: 1108px; margin: 0 auto; }
-.projects-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-bottom: 2rem; }
-.projects-header .games-eyebrow { margin-bottom: .5rem; }
-.projects-header h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); color: #17283f; line-height: 1.5; }
-.projects-header p { color: #43556e; font-size: 1rem; line-height: 1.8; }
-.project-profile-link { color: #175ba8; font-size: 1rem; line-height: 1.7; text-underline-offset: .25em; }
-.github-project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-.github-project-card { display: flex; flex-direction: column; min-width: 0; padding: 1.5rem; border: 1px solid #d6e2f0; border-radius: 20px; background: #fff; box-shadow: 0 8px 24px rgba(23,57,101,.04); }
-.project-category { display: flex; align-items: center; gap: .75rem; color: #175ba8; font-size: .875rem; line-height: 1.6; }
-.project-category svg { flex: none; width: 36px; height: 36px; padding: 6px; border-radius: 10px; background: #e9f2ff; }
-.github-project-card h3 { margin: 1rem 0 .75rem; font-size: 1.3rem; line-height: 1.5; color: #142943; }
-.project-description { font-size: 1rem; line-height: 1.85; color: #43556e; }
-.project-technologies { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
-.project-technologies li { padding: .25rem .65rem; border-radius: 999px; background: #eef3fa; color: #3d5572; font-size: .875rem; line-height: 1.5; }
-.project-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: auto; padding-top: 1.5rem; }
-.project-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .55rem .85rem; border: 1px solid #175ba8; border-radius: 999px; color: #175ba8; text-decoration: none; font-size: .875rem; font-weight: 600; line-height: 1.5; }
-.project-actions .project-live { background: #175ba8; color: #fff; }
-.project-actions .project-live:hover { background: #10467f; }
-.project-actions .project-code:hover { background: #e9f2ff; }
-@media (max-width: 1000px) { .github-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 650px) { .github-project-grid { grid-template-columns: 1fr; } }
-.portfolio-media-page { font-family: Arial, Tahoma, sans-serif; color: #222; }
-.portfolio-media-page .slide-label { font-size: .875rem; color: #666; }
-.portfolio-media-page .slide-desc { font-size: 1rem; max-width: 34rem; }
-#Activities .slide-source { font-size: .875rem; line-height: 1.7; color: #175ba8; text-underline-offset: .2em; }
-#Activities .maincontent-info { flex: 0 1 34%; min-width: 0; gap: 1rem; }
-#Activities .slide-title { display: flex; flex-wrap: wrap; column-gap: .15em; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.4; }
-#Activities .slide-title > span { white-space: nowrap; }
-#Activities .carousel-wrap { flex: 1 1 66%; min-width: 0; margin: 0; padding: 1rem; }
-#Activities .carousel-track { aspect-ratio: 1292 / 968; max-width: none; background: #142338; isolation: isolate; box-shadow: 0 20px 45px rgba(14,35,62,.2); }
-#Activities .carousel-slide::before {
-    content: '';
+.photo-open:focus-visible { outline-color: var(--accent); outline-offset: -5px; }
+.photo-hint {
     position: absolute;
-    inset: -24px;
-    background: var(--photo) center / cover no-repeat;
-    filter: blur(24px) brightness(.55) saturate(1.15);
-    transform: scale(1.12);
-    pointer-events: none;
+    inset-block-end: .65rem;
+    inset-inline-end: .65rem;
+    padding: .3rem .7rem;
+    border-radius: var(--radius);
+    background: var(--dark);
+    color: var(--light);
 }
-#Activities .carousel-slide img { position: relative; object-fit: contain; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-#Activities .photo-open { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: transparent; cursor: zoom-in; }
-#Activities .photo-open:focus-visible { outline: 3px solid #71caff; outline-offset: -5px; }
-#Activities .photo-hint { position: absolute; right: 1rem; bottom: 1rem; padding: .5rem .9rem; border: 1px solid rgba(137,196,255,.45); border-radius: 999px; background: rgba(12,31,55,.8); color: #fff; font: 500 .875rem/1.5 Arial, Tahoma, sans-serif; backdrop-filter: blur(10px); pointer-events: none; }
-@media (hover: hover) and (pointer: fine) {
-    #Activities .photo-open:hover img { transform: scale(1.025); }
-    #Activities .photo-open:hover .photo-hint { background: #175ba8; }
+.carousel-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .65rem; margin-top: .8rem; }
+.carousel-btn.next { background: var(--ink); color: var(--light); }
+.carousel-btn:hover, .project-actions a:hover { background: var(--paper-deep); }
+.carousel-btn.next:hover, .game-download:hover { background: var(--dark-alt); color: var(--light); }
+.viewer-open { overflow-y: hidden; }
+.image-viewer {
+    --focus: var(--accent);
+    width: min(94%, 75rem);
+    max-height: 92dvh;
+    margin: auto;
+    padding: clamp(.75rem, 2vw, 1.25rem);
+    border: 1px solid var(--dark-line);
+    border-radius: var(--radius);
+    background: var(--dark);
+    color: var(--light);
 }
-.viewer-open { overflow: hidden; }
-.image-viewer { width: min(94vw, 1200px); max-width: 94vw; max-height: 92vh; max-height: 92dvh; margin: auto; padding: 1rem; border: 1px solid #345675; border-radius: 18px; background: #101d2d; color: #fff; box-shadow: 0 24px 80px rgba(0,0,0,.4); }
-.image-viewer::backdrop { background: rgba(5,13,24,.88); backdrop-filter: blur(8px); }
-.viewer-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; }
-.viewer-toolbar p { font-size: 1rem; line-height: 1.6; }
-.viewer-close { min-height: 44px; padding: .5rem 1rem; border: 1px solid #82b5ea; border-radius: 999px; background: #175ba8; color: #fff; white-space: nowrap; font: 600 1rem/1.5 Arial, Tahoma, sans-serif; cursor: pointer; }
-.viewer-close:hover { background: #246dbd; }
-.image-viewer img { display: block; width: 100%; max-height: 76vh; max-height: 76dvh; object-fit: contain; border-radius: 8px; }
-#Activities .carousel-btns { position: static; justify-content: flex-end; gap: .75rem; margin-top: 1.25rem; }
-#Activities .carousel-btn {
-    width: auto;
-    min-width: 6.5rem;
-    min-height: 48px;
-    height: auto;
-    padding: .7rem 1.25rem;
-    border: 1px solid #175ba8;
-    border-radius: 999px;
-    background: transparent;
-    color: #175ba8;
-    font: 600 1rem/1.5 Arial, Tahoma, sans-serif;
-    box-shadow: none;
-    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+.image-viewer::backdrop { background: var(--overlay); }
+.viewer-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .65rem; margin-bottom: .75rem; }
+.viewer-close:hover { color: var(--accent); }
+.image-viewer img { width: 100%; max-height: 72dvh; object-fit: contain; }
+
+.github-projects-section { background: var(--paper-deep); }
+.projects-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: .75rem 1.5rem;
+    margin-bottom: 1.55rem;
 }
-#Activities .carousel-btn.next { background: #175ba8; color: #fff; }
-#Activities .carousel-btn:hover { background: #e5eef9; color: #10467f; border-color: #10467f; transform: none; box-shadow: none; }
-#Activities .carousel-btn.next:hover { background: #10467f; color: #fff; }
-#Activities .carousel-btn:active { background: #d3e2f5; transform: none; }
-#Activities .carousel-btn.next:active { background: #0b3766; }
-#Activities .dot { width: 24px; height: 24px; border: 6px solid #f7f5f0; }
-.portfolio-media-page a:focus-visible,
-.portfolio-media-page button:focus-visible { outline: 3px solid #175ba8; outline-offset: 4px; }
-.certificates-container { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
-.certificates-heading { margin-bottom: 2rem; }
-.certificates-heading h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.5; margin: .5rem 0; }
-.certificates-heading > p { line-height: 1.8; }
-.certificates-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; }
-.certificate-card { overflow: hidden; background: #fff; border: 1px solid #dedede; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.05); }
-.certificate-preview { display: block; padding: 1rem; background: #eef2f7; }
-.certificate-preview img { display: block; width: 100%; height: auto; aspect-ratio: 1.414 / 1; object-fit: contain; }
-.certificate-info { padding: 1.5rem; }
-.certificate-info h2 { font-size: 1.25rem; line-height: 1.5; margin-bottom: .5rem; }
-.certificate-info p { font-size: 1rem; line-height: 1.8; }
-.certificate-info .certificate-date { margin-top: .75rem; color: #555; font-size: .875rem; }
-.certificate-link { display: inline-block; margin-top: 1rem; padding: .7rem 1rem; background: #175ba8; color: #fff; text-decoration: none; border-radius: 8px; }
-.certificate-link:hover { background: #10467f; }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-@media (max-width: 900px) {
-    .portfolio-media-page .nav-con { flex-direction: column; gap: 1rem; }
-    .portfolio-media-page .menu { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; margin: 0; }
-    .portfolio-media-page .menu li { margin: 0; }
-    .portfolio-media-page .menu li a { padding: .6rem .75rem; font-size: 1rem; }
-    #Activities .maincontainer-con { flex-direction: column; padding: 0 1rem; }
-    #Activities .maincontent-info { width: 100%; padding: 1rem; }
-    #Activities .carousel-wrap { width: 100%; flex: none; }
+.projects-header p, .project-description, .certificate-info p { color: var(--muted); }
+.project-profile-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
+.github-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.github-project-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(1.15rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper-light);
 }
-@media (max-width: 650px) {
-    .certificates-grid { grid-template-columns: 1fr; }
-    .portfolio-media-page .main { padding: 2rem 0; }
-    .portfolio-media-page .logo img { width: 72px; height: 72px; }
-    .certificate-info { padding: 1.25rem; }
-    #Activities .carousel-track { border-radius: 14px; }
+.project-feature { grid-column: 1 / -1; background: var(--accent); }
+.project-category { display: flex; align-items: center; gap: .65rem; color: var(--muted); font-size: .9rem; }
+.project-category svg { flex: none; width: 1.45rem; height: 1.45rem; }
+.github-project-card h3 { margin: .65rem 0 .25rem; font-size: clamp(1.25rem, 2.5vw, 1.75rem); }
+.project-feature h3 { font: 400 clamp(2.4rem, 6vw, 4.35rem)/1.1 var(--display); letter-spacing: -.055em; }
+.project-description { max-width: 52ch; }
+.project-technologies { display: flex; flex-wrap: wrap; gap: .1rem .95rem; padding: 0; margin-top: .75rem; list-style: none; color: var(--muted); font-size: .9rem; }
+.project-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: auto; padding-top: 1rem; }
+.project-actions .project-live, .game-download { background: var(--ink); color: var(--light); }
+.project-actions .project-live:hover { background: var(--dark-alt); }
+
+.game-project { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); border: 1px solid var(--line); border-radius: var(--radius); overflow: clip; }
+.game-art {
+    display: flex;
+    min-height: 17rem;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: .15rem;
+    padding: 1.25rem;
+    background: var(--dark-alt);
+    color: var(--accent);
 }
-@media (prefers-reduced-motion: reduce) {
-    #Activities .carousel-slide { transition: none; }
-    #Activities .carousel-slide img { transition: none; }
-    #Activities .photo-open:hover img { transform: none; }
+.game-art svg { width: min(42%, 8rem); }
+.game-art strong { font-size: clamp(1.5rem, 4vw, 3rem); line-height: 1.1; }
+.game-info { padding: clamp(1.25rem, 4vw, 3.6rem); background: var(--paper-light); }
+.game-info h2 { margin-block: .25rem .45rem; overflow-wrap: anywhere; font-size: clamp(1.35rem, 3.4vw, 2.65rem); line-height: 1.1; letter-spacing: -.045em; }
+.game-platform, .game-file-info { color: var(--muted); font-size: .9rem; }
+.game-download { margin-block: .95rem .3rem; }
+.game-instructions { margin: .75rem 0 0; padding-inline-start: 1.25rem; }
+
+.certificate-section h1 { margin-bottom: .55rem; }
+.certificates-heading { margin-bottom: 1.55rem; }
+.certificates-heading p, .record-section p { max-width: 55ch; color: var(--muted); }
+.certificates-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.certificate-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper-light);
+}
+.certificate-feature {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    background: var(--accent);
+}
+.certificate-preview { display: block; border-radius: var(--radius); background: var(--paper-deep); padding: clamp(.75rem, 2.5vw, 1.5rem); }
+.certificate-preview img { width: 100%; height: auto; aspect-ratio: 1.414 / 1; object-fit: contain; }
+.certificate-preview:hover { background: var(--paper); }
+.certificate-info { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: clamp(1rem, 2.5vw, 1.65rem); }
+.certificate-info h2 { margin-bottom: .45rem; font-size: 1.2rem; line-height: 1.45; }
+.certificate-feature .certificate-info { justify-content: center; padding: clamp(1.15rem, 4vw, 3rem); }
+.certificate-feature h2 { font-size: clamp(1.45rem, 3.1vw, 2.3rem); }
+.certificate-date { margin-block: .65rem .35rem; font-size: .88rem; }
+.certificate-link { display: inline-flex; min-height: 44px; align-items: center; margin-top: auto; font-weight: 650; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.record-section h1 { font-family: var(--display); font-weight: 400; }
+.record-section p { margin-block: 1rem .3rem; }
+
+.site-footer {
+    --focus: var(--accent);
+    padding-block: 2rem 1.25rem;
+    background: var(--dark);
+    color: var(--light);
+}
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem 1.5rem;
+    padding-bottom: .65rem;
+    border-bottom: 1px solid var(--dark-line);
+}
+.footer-brand { font: 400 clamp(1.4rem, 3vw, 2rem)/1.15 var(--display); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; padding: 0; list-style: none; }
+.footer-links a { display: inline-flex; min-height: 44px; align-items: center; }
+.footer-links a:hover { color: var(--accent); }
+.footer-bottom { margin-top: .9rem; color: var(--dim-light); font-size: .85rem; }
+
+@media (max-width: 52rem) {
+    .certificates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 42rem) {
+    .nav-inner { flex-wrap: wrap; padding-block: .35rem .15rem; }
+    .site-menu { width: 100%; column-gap: clamp(.63rem, 2.7vw, 1.15rem); }
+    .site-menu a { font-size: .82rem; }
+    .nav-inner { row-gap: 0; }
+    .hero-grid, .work-grid, .about-grid, .gallery-grid,
+    .github-project-grid, .game-project, .certificates-grid, .certificate-feature { grid-template-columns: minmax(0, 1fr); }
+    .hero-copy h1 { font-size: clamp(2.9rem, 10.6vw, 4.5rem); }
+    .hero-portrait { justify-self: stretch; max-width: 27rem; }
+    .hero-portrait img { aspect-ratio: 5 / 4; object-position: 50% 36%; }
+    .work-tile { min-height: 15rem; }
+    .about-grid { gap: 1rem; }
+    .game-art { min-height: 13rem; }
+}
+@media (forced-colors: active) {
+    .dot.active::before { background: Highlight; forced-color-adjust: none; }
+    .tama-btn::before { forced-color-adjust: none; }
 }
