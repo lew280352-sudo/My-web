@@ -5,26 +5,32 @@
     <meta name="color-scheme" content="dark light">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Certifications | Kantniti</title>
-    <script src="theme.js?v=1"></script>
-    <link rel="stylesheet" href="mainstyle.css?v=themes">
+    <script src="theme.js?v=2"></script>
+    <script src="site.js?v=1" defer></script>
+    <link rel="stylesheet" href="mainstyle.css?v=collections">
 </head>
 <body class="certificates-page">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header class="site-header">
         <nav class="shell nav-inner" lang="en" aria-label="Main navigation">
-            <a class="site-brand" href="index.html">
+            <a class="site-brand" href="index.html?v=collections">
                 <img src="logo.jpg" width="40" height="40" alt="">
-                <span>Lew</span>
+                <span class="site-wordmark">Lew<span class="brand-mark" aria-hidden="true">.</span></span>
             </a>
             <ul class="site-menu">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="Activities.html">Activities</a></li>
-            <li><a href="Certifications.html" aria-current="page">Certifications</a></li>
-            <li><a href="Education.html">Education</a></li>
-            <li><a href="Transcript.html">Transcript</a></li>
+            <li><a href="index.html?v=collections">Home</a></li>
+            <li><a href="Activities.html?v=collections">Activities</a></li>
+            <li><a href="Certifications.html?v=collections" aria-current="page">Certifications</a></li>
+            <li><a href="Education.html?v=collections">Education</a></li>
+            <li><a href="Transcript.html?v=collections">Transcript</a></li>
             </ul>
             <div class="nav-tools">
                 <a class="header-github" href="https://github.com/lew280352-sudo" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                <button type="button" class="directory-trigger" aria-haspopup="dialog" hidden>
+                    <span class="search-icon" aria-hidden="true"></span>
+                    <span>Find</span>
+                    <kbd aria-hidden="true"></kbd>
+                </button>
                 <div id="theme-control"></div>
             </div>
         </nav>
@@ -32,15 +38,23 @@
     <main id="main-content" tabindex="-1">
 
     <!-- เนื้อหาของหน้านี้ -->
-    <section class="certificate-section" id="Certifications">
+    <section class="certificate-section" id="Certifications" data-collection>
         <div class="shell">
             <header class="certificates-heading">
                 <h1>เกียรติบัตรและการเรียนรู้</h1>
                 <p>ผลงานจากการเข้าร่วมกิจกรรมและหลักสูตรพัฒนาทักษะ · 6 ใบ</p>
                 <p>คลิกที่ภาพเพื่อเปิดเกียรติบัตรฉบับเต็มในแท็บใหม่</p>
             </header>
+            <div class="collection-tools" hidden>
+                <div class="collection-choices" role="group" aria-label="กรองเกียรติบัตร">
+                    <button type="button" data-filter="all" aria-pressed="true">ทั้งหมด</button>
+                    <button type="button" data-filter="event" aria-pressed="false">แข่งขันและกิจกรรม</button>
+                    <button type="button" data-filter="course" aria-pressed="false">หลักสูตรและอบรม</button>
+                </div>
+                <p class="collection-count" role="status" data-noun="ใบ">แสดง 6 ใบ</p>
+            </div>
             <div class="certificates-grid">
-                <article class="certificate-card certificate-feature">
+                <article class="certificate-card certificate-feature" id="CertificateAMath" data-category="event">
                     <a class="certificate-preview" href="assets/certificates/amath-team-champion-2569.png" target="_blank" rel="noopener" aria-label="เปิดเกียรติบัตรชนะเลิศ A-Math ประเภททีม ฉบับเต็มในแท็บใหม่">
                         <img src="assets/certificates/amath-team-champion-2569.png" alt="เกียรติบัตรรางวัลชนะเลิศ เอแม็ท มัธยมศึกษาตอนปลาย ประเภททีม คำมอกหลวงเกมส์ ปี 2569" width="1332" height="947" loading="lazy" decoding="async">
                     </a>
@@ -51,7 +65,7 @@
                         <a class="certificate-link" href="assets/certificates/amath-team-champion-2569.png" target="_blank" rel="noopener">เปิดภาพฉบับเต็ม<span class="sr-only">: เกียรติบัตรชนะเลิศ A-Math ประเภททีม (แท็บใหม่)</span></a>
                     </div>
                 </article>
-                <article class="certificate-card">
+                <article class="certificate-card" id="CertificateHackathon" data-category="event">
                     <a class="certificate-preview" href="assets/certificates/u-hackathon-ai.pdf" target="_blank" rel="noopener" aria-label="เปิดเกียรติบัตร U-Hackathon · AI Track ฉบับเต็ม (PDF ในแท็บใหม่)">
                         <img src="assets/certificates/u-hackathon-ai.webp" alt="เกียรติบัตร U-Hackathon · AI Track ของกานต์นิธิ ศักดิ์ศรียุทธนา" width="1263" height="893" loading="lazy" decoding="async">
                     </a>
@@ -62,7 +76,7 @@
                         <a class="certificate-link" href="assets/certificates/u-hackathon-ai.pdf" target="_blank" rel="noopener">เปิด PDF ฉบับเต็ม<span class="sr-only">: U-Hackathon · AI Track (แท็บใหม่)</span></a>
                     </div>
                 </article>
-                <article class="certificate-card">
+                <article class="certificate-card" id="CertificateSamsung" data-category="event">
                     <a class="certificate-preview" href="assets/certificates/samsung-solve-for-tomorrow.pdf" target="_blank" rel="noopener" aria-label="เปิดเกียรติบัตร Samsung Solve for Tomorrow 2026 ฉบับเต็ม (PDF ในแท็บใหม่)">
                         <img src="assets/certificates/samsung-solve-for-tomorrow.webp" alt="เกียรติบัตร Samsung Solve for Tomorrow 2026 ของกานต์นิธิ ศักดิ์ศรียุทธนา" width="1263" height="894" loading="lazy" decoding="async">
                     </a>
@@ -73,7 +87,7 @@
                         <a class="certificate-link" href="assets/certificates/samsung-solve-for-tomorrow.pdf" target="_blank" rel="noopener">เปิด PDF ฉบับเต็ม<span class="sr-only">: Samsung Solve for Tomorrow 2026 (แท็บใหม่)</span></a>
                     </div>
                 </article>
-                <article class="certificate-card">
+                <article class="certificate-card" id="CertificateDesign" data-category="course">
                     <a class="certificate-preview" href="assets/certificates/design-thinking.pdf" target="_blank" rel="noopener" aria-label="เปิดเกียรติบัตร Design Thinking ฉบับเต็ม (PDF ในแท็บใหม่)">
                         <img src="assets/certificates/design-thinking.webp" alt="เกียรติบัตร Design Thinking ของกานต์นิธิ ศักดิ์ศรียุทธนา" width="1400" height="990" loading="lazy" decoding="async">
                     </a>
@@ -84,7 +98,7 @@
                         <a class="certificate-link" href="assets/certificates/design-thinking.pdf" target="_blank" rel="noopener">เปิด PDF ฉบับเต็ม<span class="sr-only">: Design Thinking (แท็บใหม่)</span></a>
                     </div>
                 </article>
-                <article class="certificate-card">
+                <article class="certificate-card" id="CertificateBusiness" data-category="course">
                     <a class="certificate-preview" href="assets/certificates/business-model-canvas.pdf" target="_blank" rel="noopener" aria-label="เปิดเกียรติบัตร Business Model Canvas ฉบับเต็ม (PDF ในแท็บใหม่)">
                         <img src="assets/certificates/business-model-canvas.webp" alt="เกียรติบัตร Business Model Canvas ของกานต์นิธิ ศักดิ์ศรียุทธนา" width="1400" height="990" loading="lazy" decoding="async">
                     </a>
@@ -95,7 +109,7 @@
                         <a class="certificate-link" href="assets/certificates/business-model-canvas.pdf" target="_blank" rel="noopener">เปิด PDF ฉบับเต็ม<span class="sr-only">: Business Model Canvas (แท็บใหม่)</span></a>
                     </div>
                 </article>
-                <article class="certificate-card">
+                <article class="certificate-card" id="CertificateCPR" data-category="course">
                     <a class="certificate-preview" href="assets/certificates/basic-cpr.pdf" target="_blank" rel="noopener" aria-label="เปิดเกียรติบัตร หลักสูตรกู้ชีพขั้นพื้นฐาน (B-CPR) ฉบับเต็ม (PDF ในแท็บใหม่)">
                         <img src="assets/certificates/basic-cpr.webp" alt="เกียรติบัตร หลักสูตรกู้ชีพขั้นพื้นฐาน (B-CPR) ของกานต์นิธิ ศักดิ์ศรียุทธนา" width="1263" height="893" loading="lazy" decoding="async">
                     </a>

@@ -5,26 +5,32 @@
     <meta name="color-scheme" content="dark light">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Education | Kantniti</title>
-    <script src="theme.js?v=1"></script>
-    <link rel="stylesheet" href="mainstyle.css?v=themes">
+    <script src="theme.js?v=2"></script>
+    <script src="site.js?v=1" defer></script>
+    <link rel="stylesheet" href="mainstyle.css?v=collections">
 </head>
 <body class="record-page">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header class="site-header">
         <nav class="shell nav-inner" lang="en" aria-label="Main navigation">
-            <a class="site-brand" href="index.html">
+            <a class="site-brand" href="index.html?v=collections">
                 <img src="logo.jpg" width="40" height="40" alt="">
-                <span>Lew</span>
+                <span class="site-wordmark">Lew<span class="brand-mark" aria-hidden="true">.</span></span>
             </a>
             <ul class="site-menu">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="Activities.html">Activities</a></li>
-            <li><a href="Certifications.html">Certifications</a></li>
-            <li><a href="Education.html" aria-current="page">Education</a></li>
-            <li><a href="Transcript.html">Transcript</a></li>
+            <li><a href="index.html?v=collections">Home</a></li>
+            <li><a href="Activities.html?v=collections">Activities</a></li>
+            <li><a href="Certifications.html?v=collections">Certifications</a></li>
+            <li><a href="Education.html?v=collections" aria-current="page">Education</a></li>
+            <li><a href="Transcript.html?v=collections">Transcript</a></li>
             </ul>
             <div class="nav-tools">
                 <a class="header-github" href="https://github.com/lew280352-sudo" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                <button type="button" class="directory-trigger" aria-haspopup="dialog" hidden>
+                    <span class="search-icon" aria-hidden="true"></span>
+                    <span>Find</span>
+                    <kbd aria-hidden="true"></kbd>
+                </button>
                 <div id="theme-control"></div>
             </div>
         </nav>
@@ -34,9 +40,14 @@
     <!-- เนื้อหาของหน้านี้ -->
     <section class="shell record-section" id="Education" aria-labelledby="record-title">
         <h1 id="record-title" lang="en">Education</h1>
+        <nav class="records-nav" aria-label="ข้อมูลการศึกษา">
+            <a href="Education.html?v=collections" aria-current="page">การศึกษา</a>
+            <a href="Transcript.html?v=collections">ผลการเรียน</a>
+            <a href="Certifications.html?v=collections">เกียรติบัตร</a>
+        </nav>
         <div class="record-status">
             <p>ยังไม่มีข้อมูลการศึกษาในหน้านี้</p>
-            <a class="text-link" href="Certifications.html">ดูเกียรติบัตร</a>
+            <a class="text-link" href="Certifications.html?v=collections">ดูเกียรติบัตร</a>
         </div>
     </section>
     </main>
