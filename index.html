@@ -1,4 +1,3 @@
-<!-- ประกาศว่าเป็น HTML5 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,106 +6,89 @@
     <!-- ปรับการแสดงผลให้เหมาะกับหน้าจอมือถือ -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- ชื่อชื่อแท็บของเว็บ -->
-    <title>my portfolio</title>
+    <title>Kantniti Saksriyuttana | Portfolio</title>
     <!-- เชื่อมไฟล์สไตล์ชีทภายนอก -->
-    <link rel="stylesheet" href="mainstyle.css?v=scicamp-1">
+    <link rel="stylesheet" href="mainstyle.css?v=portfolio-2">
 </head>
-<body>
-    <!-- แท็กนำทางหลักของหน้า -->
-    <nav>
-        <!-- กล่องเนื้อหาใช้จัดตำแหน่งและกั้นกรอบ -->
-        <div class="content">
-            <!-- บรรจุส่วนของโลโก้และเมนู -->
-            <div class="nav-con">
-                <!-- โลโก้หรือชื่อเว็บ สามารถคลิกเพื่อกลับหน้าแรก -->
-                <div class="logo"><a href="#"> <img src="logo.jpg" alt="Logo"></a></div>
-                <!-- เมนูนำทางหลักของเว็บ -->
-                <ul class="menu">
-                    <li><a href="#Home"><span>Home</span></a></li>
-                    <li><a href="Education.html"><span>Education</span></a></li>
-                    <li><a href="Transcript.html"><span>Transcript</span></a></li>
-                    <li><a href="Activities.html"><span>Activities</span></a></li>
-                    <li><a href="Certifications.html"><span>Certifications</span></a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-    <section class="main" id="Home">
-        <div class="container">
-
-            <!-- ===== HERO PROFILE SECTION ===== -->
-            <!-- wrapper หลักที่จัดภาพและข้อมูลเคียงกันในแนวนอน -->
-            <div class="hero-profile">
-
-                <!-- ===== ฝั่งซ้าย: รูปโปรไฟล์ ===== -->
-                <div class="hero-photo-col">
-                    <!-- กรอบตกแต่งรอบรูป มีเส้น accent และเงา -->
-                    <div class="photo-frame">
-                        <!-- ป้ายมุมซ้ายบนสำหรับตกแต่ง -->
-                        <div class="photo-corner photo-corner--tl"></div>
-                        <!-- ป้ายมุมขวาล่างสำหรับตกแต่ง -->
-                        <div class="photo-corner photo-corner--br"></div>
-                        <!-- รูปโปรไฟล์ -->
-                        <img src="lew.jpg" alt="Lew – Profile Photo" class="hero-img">
-                        <!-- ป้ายชื่อเล่นที่ลอยอยู่ด้านล่าง -->
-                        <div class="photo-badge">✦ Lew ✦</div>
-                    </div>
+<body class="home-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <nav class="shell nav-inner" aria-label="Main navigation">
+            <a class="site-brand" href="index.html">
+                <img src="logo.jpg" width="40" height="40" alt="">
+                <span>Lew<span class="brand-divider" aria-hidden="true">/</span>Portfolio</span>
+            </a>
+            <ul class="site-menu">
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="Activities.html">Activities</a></li>
+            <li><a href="Certifications.html">Certifications</a></li>
+            <li><a href="Education.html">Education</a></li>
+            <li><a href="Transcript.html">Transcript</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+    <section class="home-hero" id="Home" aria-labelledby="home-title">
+        <div class="shell hero-grid">
+            <div class="hero-copy">
+                <h1 id="home-title">Kantniti<br>Saksriyuttana</h1>
+                <p>I’m Lew. I build web projects, design games, and enjoy working with robots.</p>
+                <div class="hero-actions">
+                    <a class="button button-accent" href="Activities.html#Projects">Explore projects</a>
+                    <a class="hero-text-link" href="Activities.html#Activities">See activities</a>
                 </div>
-
-                <!-- ===== ฝั่งขวา: ข้อมูลส่วนตัว ===== -->
-                <div class="hero-info-col">
-
-                    <!-- ป้ายหมวดหมู่ขนาดเล็กด้านบน -->
-                    <p class="hero-eyebrow">Portfolio · 2027</p>
-
-                    <!-- ชื่อเต็มแสดงในฟอนต์ขนาดใหญ่ -->
-                    <h1 class="hero-name">Kantniti<br><span class="hero-name-accent">Saksriyuttana</span></h1>
-
-                    <!-- เส้นแบ่งตกแต่ง -->
-                    <div class="hero-divider"></div>
-
-                    <!-- รายการข้อมูลส่วนตัวแต่ละรายการ -->
-                    <ul class="info-list">
-                        <!-- แต่ละ item มี label (ชื่อฟิลด์) และ value (ข้อมูล) -->
-                        <li class="info-item">
-                            <span class="info-label">Nickname</span>
-                            <span class="info-value">Lew</span>
-                        </li>
-                        <li class="info-item">
-                            <span class="info-label">Birth</span>
-                            <span class="info-value">28 March 2009</span>
-                        </li>
-                        <li class="info-item">
-                            <span class="info-label">Interests</span>
-                            <span class="info-value">Web Dev · Game Design · Programming</span>
-                        </li>
-                        <li class="info-item">
-                            <span class="info-label">Hobbies</span>
-                            <span class="info-value">Coding · Tech News · Gaming</span>
-                        </li>
-                        <li class="info-item">
-                            <span class="info-label">Talents</span>
-                            <span class="info-value">Violin</span>
-                        </li>
-                    </ul>
-
-                    <!-- แถว tag/badge แสดงทักษะสั้น ๆ -->
-                    <div class="hero-tags">
-                        <span class="hero-tag">🎻 Violin</span>
-                        <span class="hero-tag">💻 Code</span>
-                        <a class="hero-tag" href="Activities.html#Games">🎮 Games</a>
-                    </div>
-                </div>
-
             </div>
+            <figure class="hero-portrait">
+                <img src="lew.jpg" alt="Lew at the A-Math competition" width="1108" height="1477" fetchpriority="high">
+            </figure>
         </div>
     </section>
 
-    <!-- ===== TAMAGOTCHI SECTION ===== -->
-    <section class="tama-section">
+    <section class="shell home-work" aria-labelledby="home-work-title">
+        <div class="section-heading">
+            <h2 id="home-work-title">Selected work</h2>
+            <a class="text-link" href="Activities.html#Projects">All projects</a>
+        </div>
+        <div class="work-grid">
+            <a class="work-tile work-tile-project" href="Activities.html#StockLens">
+                <span class="work-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+                <span class="work-tile-copy">
+                    <strong>StockLens</strong>
+                    <span>A Thai-language app for following US stocks and asking questions about the news with AI.</span>
+                </span>
+                <span class="work-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="work-tile work-tile-photo" href="Activities.html#Activities">
+                <img src="assets/activities/amath-match.jpg" alt="" width="1108" height="1477" loading="lazy">
+                <span class="work-tile-copy">
+                    <strong>Activities</strong>
+                    <span>A-Math competitions, robot soccer, and more from the gallery.</span>
+                </span>
+                <span class="work-arrow" aria-hidden="true">↗</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="about-section" aria-labelledby="about-title">
+        <div class="shell about-grid">
+            <div>
+                <h2 id="about-title">About me</h2>
+                <a class="text-link" href="Certifications.html">See certifications</a>
+            </div>
+            <dl class="about-list">
+                <div><dt>Nickname</dt><dd>Lew</dd></div>
+                <div><dt>Birth</dt><dd>28 March 2009</dd></div>
+                <div><dt>Interests</dt><dd>Web development, game design, programming</dd></div>
+                <div><dt>Hobbies</dt><dd>Coding, tech news, <a href="Activities.html#Games">gaming</a></dd></div>
+                <div><dt>Talent</dt><dd>Violin</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="tama-section" aria-labelledby="pets-title">
         <div class="tama-container">
-            <p class="tama-label">Virtual Pets</p>
-            <h2 class="tama-heading">My Little Friends</h2>
+            <h2 class="tama-heading" id="pets-title">My Little Friends</h2>
+            <p class="tama-intro">Meet Mochi and Kuri, my two virtual pets.</p>
             <div class="tama-scene">
 
                 <!-- ตัวทามาก็อตตัวแรก -->
@@ -114,7 +96,7 @@
                     <div class="tama-name">Mochi</div>
                     <div class="tama-wrapper">
                         <!-- หัวใจเมื่อกดปุ่มแล้ว -->
-                        <span class="heart-pop" id="heartL">♥</span>
+                        <span class="heart-pop" id="heartL" aria-hidden="true">♥</span>
                         <div class="tama-device tama-device--pink">
                             <div class="tama-screen-border">
                                 <!-- จอทามาก็อตวาดด้วย canvas -->
@@ -122,36 +104,36 @@
                             </div>
                             <div class="tama-buttons">
                                 <!-- ปุ่มคำสั่งสำหรับตัวแรก -->
-                                <button class="tama-btn btn-red" onclick="tamaFeed('L')" title="Feed"></button>
-                                <button class="tama-btn btn-yellow" onclick="tamaPlay('L')" title="Play"></button>
-                                <button class="tama-btn btn-blue" onclick="tamaGreet('L')" title="Greet"></button>
+                                <button class="tama-btn btn-red" onclick="tamaFeed('L')" title="Feed" type="button" aria-label="Feed Mochi"></button>
+                                <button class="tama-btn btn-yellow" onclick="tamaPlay('L')" title="Play" type="button" aria-label="Play with Mochi"></button>
+                                <button class="tama-btn btn-blue" onclick="tamaGreet('L')" title="Greet" type="button" aria-label="Greet Mochi"></button>
                             </div>
                         </div>
                     </div>
-                    <div class="tama-status" id="statusL">zzz...</div>
+                    <div class="tama-status" id="statusL" aria-live="polite">zzz...</div>
                 </div>
 
                 <!-- ตัวทามาก็อตตัวที่สอง -->
                 <div class="tama-unit">
                     <div class="tama-name">Kuri</div>
                     <div class="tama-wrapper">
-                        <span class="heart-pop" id="heartR">♥</span>
+                        <span class="heart-pop" id="heartR" aria-hidden="true">♥</span>
                         <div class="tama-device tama-device--blue">
                             <div class="tama-screen-border">
                                 <canvas id="canvasR" width="100" height="90"></canvas>
                             </div>
                             <div class="tama-buttons">
-                                <button class="tama-btn btn-red" onclick="tamaFeed('R')" title="Feed"></button>
-                                <button class="tama-btn btn-yellow" onclick="tamaPlay('R')" title="Play"></button>
-                                <button class="tama-btn btn-blue" onclick="tamaGreet('R')" title="Greet"></button>
+                                <button class="tama-btn btn-red" onclick="tamaFeed('R')" title="Feed" type="button" aria-label="Feed Kuri"></button>
+                                <button class="tama-btn btn-yellow" onclick="tamaPlay('R')" title="Play" type="button" aria-label="Play with Kuri"></button>
+                                <button class="tama-btn btn-blue" onclick="tamaGreet('R')" title="Greet" type="button" aria-label="Greet Kuri"></button>
                             </div>
                         </div>
                     </div>
-                    <div class="tama-status" id="statusR">zzz...</div>
+                    <div class="tama-status" id="statusR" aria-live="polite">zzz...</div>
                 </div>
 
             </div>
-            <p class="tama-hint">🔴 ให้อาหาร &nbsp;|&nbsp; 🟡 เล่น &nbsp;|&nbsp; 🔵 ทักทายกัน</p>
+            <p class="tama-hint">Red feeds, yellow plays, and blue says hello.</p>
         </div>
     </section>
 
@@ -264,6 +246,10 @@
         // ใส่ฟังก์ชันลงใน window เพื่อให้ onclick ใน HTML เรียกใช้งานได้
         window.tamaFeed = id => { tempFrame(id, 'eat', 'Nom nom~', 1200); showHeart(id); };
         window.tamaPlay = id => {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                tempFrame(id, 'happy', 'Yay!! (≧▽≦)', 1200);
+                return;
+            }
             let t = 0;
             if(state[id].timer) clearTimeout(state[id].timer);
             setStatus(id, 'Wheee~');
@@ -293,68 +279,20 @@
         // เริ่มต้นวาดและแสดงสถานะเริ่มต้น
         render('L');
         render('R');
-        setTimeout(() => {
-            tempFrame('L', 'idle', 'Good morning!', 99999);
-            setStatus('L', 'Good morning!');
-            setTimeout(() => {
-                tempFrame('R', 'idle', 'Good morning!', 99999);
-                setStatus('R', 'Good morning!');
-            }, 400);
-        }, 800);
+
     })();
     </script>
-    
-    <!-- ตรวจสอบและไฮไลท์เมนูที่ active -->
-    <script>
-        // ฟังก์ชันนี้จะเลือกปุ่มเมนูที่ตรงกับหน้าปัจจุบันหรือ anchor ปัจจุบัน
-        function updateActiveMenu() {
-            // window.location.hash คือส่วน #Home หรือ #Profile ถ้ามี
-            const currentHash = window.location.hash || '#Home';
-            // window.location.pathname เอา path ของ URL แล้ว split('/') เพื่อหาไฟล์ชื่อสุดท้าย
-            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
-            
-            document.querySelectorAll('.menu a').forEach(link => {
-                // ลบ active class ออกก่อน เพื่อรีเซ็ตทุกปุ่ม
-                link.classList.remove('active');
-                
-                const href = link.getAttribute('href');
-                
-                // ถ้า href เริ่มด้วย # ให้ใช้ anchor เทียบกับ hash ปัจจุบัน
-                if (href.startsWith('#')) {
-                    if (href === currentHash) {
-                        link.classList.add('active');
-                    }
-                }
-                // ถ้า href เป็นชื่อไฟล์ เช่น Profile.html ให้เทียบกับหน้าไฟล์ปัจจุบัน
-                else {
-                    if (currentPage.toLowerCase() === href.toLowerCase()) {
-                        link.classList.add('active');
-                    }
-                }
-            });
-        }
-        
-        // เรียกครั้งแรกตอนหน้ากโหลด เพื่อให้ปุ่ม active ถูกตั้งทันที
-        updateActiveMenu();
-        
-        // ฟังเหตุการณ์ hashchange เมื่อ # ใน URL เปลี่ยน เช่น คลิกลิงก์ anchor
-        window.addEventListener('hashchange', updateActiveMenu);
-    </script>
-<footer>
-    <div class="footer-con">
-        <div>
-            <p class="footer-eyebrow">Portfolio</p>
-            <p class="footer-brand">Kantniti</p>
-        </div>
-        <div class="footer-links">
-            <p class="footer-eyebrow">Contact</p>
-            <a href="mailto:lew280352@gmail.com">✉ lew280352@gmail.com</a>
-            <a href="https://github.com/lew280352-sudo" target="_blank">⌥ GitHub: lew280352-sudo</a>
-            <a href="https://line.me/ti/p/~lew98675" target="_blank">◎ Line: @lew98675</a>
-        </div>
+    </main>
+<footer class="site-footer">
+    <div class="shell footer-inner">
+        <p class="footer-brand">Kantniti Saksriyuttana</p>
+        <ul class="footer-links" aria-label="Contact">
+            <li><a href="mailto:lew280352@gmail.com">Email</a></li>
+            <li><a href="https://github.com/lew280352-sudo" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://line.me/ti/p/~lew98675" target="_blank" rel="noopener">LINE</a></li>
+        </ul>
     </div>
-    <div class="footer-divider"></div>
-    <p class="footer-bottom">© 2027 Kantniti· All rights reserved</p>
+    <p class="shell footer-bottom">© 2027 Kantniti</p>
 </footer>
 </body>
 </html>
