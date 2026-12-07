@@ -4,11 +4,12 @@
     <!-- กำหนดการเข้ารหัสตัวอักษรให้เป็น UTF-8 -->
     <meta charset="UTF-8">
     <!-- ปรับการแสดงผลให้เหมาะกับหน้าจอมือถือ -->
+    <meta name="color-scheme" content="dark">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- ชื่อชื่อแท็บของเว็บ -->
     <title>Kantniti Saksriyuttana | Portfolio</title>
     <!-- เชื่อมไฟล์สไตล์ชีทภายนอก -->
-    <link rel="stylesheet" href="mainstyle.css?v=project-portfolio">
+    <link rel="stylesheet" href="mainstyle.css?v=rover">
 </head>
 <body class="home-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -30,17 +31,52 @@
     </header>
     <main id="main-content" tabindex="-1">
     <section class="home-hero shell" id="Home" aria-labelledby="home-title">
-        <div class="hero-title-block">
-            <p class="hero-name">Kantniti Saksriyuttana</p>
-            <h1 id="home-title">Web apps, games<br>&amp; robotics.</h1>
-        </div>
-        <div class="hero-description">
-            <p>I’m Lew. Here’s what I build with code and what I do at competitions.</p>
+        <div class="hero-copy">
+            <h1 id="home-title">From code<br><span>to play.</span></h1>
+            <p>I’m <strong>Kantniti Saksriyuttana</strong> (Lew). I build web apps and games, and take part in robotics and A-Math competitions.</p>
             <div class="hero-actions">
                 <a class="button button-accent" href="Activities.html#Projects">Explore projects <span aria-hidden="true">↗</span></a>
                 <a class="hero-text-link" href="Activities.html#Activities">See activities</a>
             </div>
         </div>
+        <section class="map-panel" id="project-map" aria-labelledby="map-title" data-stop="robot">
+            <div class="map-header">
+                <h2 id="map-title">Project map</h2>
+                <p>Pick a stop to explore</p>
+            </div>
+            <div class="map-scene" aria-hidden="true">
+                <div class="map-light"></div>
+                <div class="map-floor"></div>
+                <div class="map-route"><span></span><span></span><span></span></div>
+                <div class="rover-drive">
+                    <div class="rover">
+                        <i class="rover-antenna"></i>
+                        <i class="rover-wheel rover-wheel-left"></i>
+                        <i class="rover-wheel rover-wheel-right"></i>
+                        <div class="rover-shell">
+                            <div class="rover-face"><i></i><i></i></div>
+                            <div class="rover-bumper"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="map-fallback" aria-label="Project map links">
+                <a href="Activities.html#StockLens">StockLens</a>
+                <a href="assets/activities/robot-soccer.jpg">Robot soccer photo</a>
+                <a href="assets/activities/amath-match.jpg">A-Math photo</a>
+            </nav>
+            <div class="map-controls" hidden>
+                <div class="map-choices" role="group" aria-label="Project map stops">
+                    <button type="button" data-stop="stock" aria-pressed="false">StockLens</button>
+                    <button type="button" data-stop="robot" aria-pressed="true">Robot soccer</button>
+                    <button type="button" data-stop="math" aria-pressed="false">A-Math</button>
+                </div>
+                <div class="map-result">
+                    <p id="map-summary" role="status">See the robots in action on a mini soccer field.</p>
+                    <a id="map-link" href="Activities.html#RobotSoccer">Open photos <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </section>
     </section>
 
     <section class="shell home-work" aria-labelledby="home-work-title">
@@ -51,20 +87,24 @@
         <div class="work-grid">
             <article class="work-tile work-tile-project">
                 <div class="work-tile-copy">
-                    <p>Web app / AI</p>
                     <h3>StockLens</h3>
-                    <p>A Thai-language app to follow US stocks and ask questions about the news with AI.</p>
+                    <p>US stock news, charts, and AI questions in Thai.</p>
                 </div>
                 <div class="work-tile-actions">
                     <a class="button work-demo" href="https://stocklen-znwy.onrender.com/" target="_blank" rel="noopener">Open app <span aria-hidden="true">↗</span></a>
-                    <a class="text-link work-detail" href="Activities.html#StockLens">Project details</a>
+                    <a class="text-link" href="Activities.html#StockLens">Project details</a>
                 </div>
             </article>
             <article class="work-tile work-tile-photo">
-                <img src="assets/activities/robot-soccer.jpg" alt="Students operating robots around a mini soccer field" width="1292" height="968">
+                <img src="assets/activities/robot-soccer.jpg" alt="Students operating robots around a mini soccer field" width="1292" height="968" loading="lazy">
                 <div class="work-tile-copy">
-                    <p>Activity gallery</p>
                     <h3><a href="Activities.html#RobotSoccer">Robot soccer <span aria-hidden="true">↗</span></a></h3>
+                </div>
+            </article>
+            <article class="work-tile work-tile-photo work-tile-math">
+                <img src="assets/activities/amath-table.jpg" alt="A-Math tiles and board during a match" width="1108" height="1477" loading="lazy">
+                <div class="work-tile-copy">
+                    <h3><a href="Activities.html#AMath">A-Math <span aria-hidden="true">↗</span></a></h3>
                 </div>
             </article>
         </div>
@@ -285,6 +325,59 @@
         render('R');
 
     })();
+    </script>
+
+    <script>
+        (() => {
+            const stops = {
+                stock: {
+                    summary: 'A Thai-language app for stock news, charts, and AI questions.',
+                    anchor: 'StockLens',
+                    action: 'See project',
+                },
+                robot: {
+                    summary: 'See the robots in action on a mini soccer field.',
+                    anchor: 'RobotSoccer',
+                    action: 'Open photos',
+                },
+                math: {
+                    summary: 'See the tiles, boards, and matches from A-Math.',
+                    anchor: 'AMath',
+                    action: 'Open photos',
+                },
+            };
+            const map = document.getElementById('project-map');
+            const controls = map.querySelector('.map-controls');
+            const buttons = [...map.querySelectorAll('.map-choices button')];
+            const summary = document.getElementById('map-summary');
+            const link = document.getElementById('map-link');
+
+            function showStop(button) {
+                const key = button.dataset.stop;
+                const stop = stops[key];
+                map.dataset.stop = key;
+                buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+                summary.textContent = stop.summary;
+                link.href = 'Activities.html#' + stop.anchor;
+                link.firstChild.textContent = stop.action + ' ';
+            }
+
+            buttons.forEach((button, index) => {
+                button.addEventListener('click', () => showStop(button));
+                button.addEventListener('keydown', event => {
+                    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                    if (event.altKey || event.ctrlKey || event.metaKey) return;
+                    event.preventDefault();
+                    const offset = event.key === 'ArrowLeft' ? -1 : 1;
+                    const next = buttons[(index + offset + buttons.length) % buttons.length];
+                    next.focus();
+                    showStop(next);
+                });
+            });
+
+            map.querySelector('.map-fallback').hidden = true;
+            controls.hidden = false;
+        })();
     </script>
     </main>
 <footer class="site-footer">
