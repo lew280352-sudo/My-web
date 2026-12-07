@@ -4,12 +4,13 @@
     <!-- กำหนดการเข้ารหัสตัวอักษรให้เป็น UTF-8 -->
     <meta charset="UTF-8">
     <!-- ปรับการแสดงผลให้เหมาะกับหน้าจอมือถือ -->
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="dark light">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- ชื่อชื่อแท็บของเว็บ -->
     <title>Kantniti Saksriyuttana | Portfolio</title>
     <!-- เชื่อมไฟล์สไตล์ชีทภายนอก -->
-    <link rel="stylesheet" href="mainstyle.css?v=rover">
+    <script src="theme.js?v=1"></script>
+    <link rel="stylesheet" href="mainstyle.css?v=themes">
 </head>
 <body class="home-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -26,7 +27,10 @@
             <li><a href="Education.html">Education</a></li>
             <li><a href="Transcript.html">Transcript</a></li>
             </ul>
-            <a class="header-github" href="https://github.com/lew280352-sudo" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+            <div class="nav-tools">
+                <a class="header-github" href="https://github.com/lew280352-sudo" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                <div id="theme-control"></div>
+            </div>
         </nav>
     </header>
     <main id="main-content" tabindex="-1">
