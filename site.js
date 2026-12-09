@@ -1,17 +1,18 @@
 (() => {
     const directoryButton = document.querySelector('.directory-trigger');
-    const catalog = 'Activities.html?v=collections';
-    const certificates = 'Certifications.html?v=collections';
+    const catalog = 'Activities.html?v=showcase';
+    const certificates = 'Certifications.html?v=showcase';
     const entries = [
-        ['Home', 'index.html?v=collections', 'หน้าแรก', 'rover project map หุ่นยนต์'],
+        ['Home', 'index.html?v=showcase', 'หน้าแรก', 'rover project map หุ่นยนต์'],
         ['Activities', catalog, 'กิจกรรมและผลงาน', 'แกลเลอรี แข่งขัน'],
         ['Certifications', certificates, 'เกียรติบัตร', 'certificates ใบประกาศ'],
-        ['Education', 'Education.html?v=collections', 'การศึกษา', 'โรงเรียน'],
-        ['Transcript', 'Transcript.html?v=collections', 'ผลการเรียน', 'เอกสาร'],
+        ['Education', 'Education.html?v=showcase', 'การศึกษา', 'โรงเรียน'],
+        ['Transcript', 'Transcript.html?v=showcase', 'ผลการเรียน', 'เอกสาร'],
         ['StockLens', catalog + '#StockLens', 'Web app', 'หุ้น AI ข่าว'],
         ['Knowledge Hub', catalog + '#KnowledgeHub', 'Web app', 'เรียน ฟิสิกส์ AI'],
         ['Olympic Tutor', catalog + '#OlympicTutor', 'Web app', 'คณิต ASMO สอวน SAT'],
         ['TCAS Target & Ranking', catalog + '#TCASTarget', 'Web app', 'มหาวิทยาลัย admission'],
+        ['ภาษาจีนจิ๋ว', catalog + '#LittleMandarin', 'Web app', 'จีน พินอิน วรรณยุกต์ Mandarin Chinese คำศัพท์'],
         ['Computer Vision Lab', catalog + '#ComputerVision', 'Project', 'OpenCV Python กล้อง AI'],
         ['Robot soccer', catalog + '#RobotSoccer', 'ภาพกิจกรรม', 'หุ่นยนต์ ฟุตบอล robotics'],
         ['A-Math', catalog + '#AMath', 'ภาพกิจกรรม', 'เอแม็ท คณิตศาสตร์ amath'],

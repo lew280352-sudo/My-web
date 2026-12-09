@@ -10,23 +10,24 @@
     <title>Kantniti Saksriyuttana | Portfolio</title>
     <!-- เชื่อมไฟล์สไตล์ชีทภายนอก -->
     <script src="theme.js?v=2"></script>
-    <script src="site.js?v=1" defer></script>
-    <link rel="stylesheet" href="mainstyle.css?v=collections">
+    <script src="site.js?v=2" defer></script>
+    <script src="showcase.js?v=1" defer></script>
+    <link rel="stylesheet" href="mainstyle.css?v=showcase">
 </head>
 <body class="home-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
         <nav class="shell nav-inner" aria-label="Main navigation">
-            <a class="site-brand" href="index.html?v=collections">
+            <a class="site-brand" href="index.html?v=showcase">
                 <img src="logo.jpg" width="40" height="40" alt="">
                 <span class="site-wordmark">Lew<span class="brand-mark" aria-hidden="true">.</span></span>
             </a>
             <ul class="site-menu">
-            <li><a href="index.html?v=collections" aria-current="page">Home</a></li>
-            <li><a href="Activities.html?v=collections">Activities</a></li>
-            <li><a href="Certifications.html?v=collections">Certifications</a></li>
-            <li><a href="Education.html?v=collections">Education</a></li>
-            <li><a href="Transcript.html?v=collections">Transcript</a></li>
+            <li><a href="index.html?v=showcase" aria-current="page">Home</a></li>
+            <li><a href="Activities.html?v=showcase">Activities</a></li>
+            <li><a href="Certifications.html?v=showcase">Certifications</a></li>
+            <li><a href="Education.html?v=showcase">Education</a></li>
+            <li><a href="Transcript.html?v=showcase">Transcript</a></li>
             </ul>
             <div class="nav-tools">
                 <a class="header-github" href="https://github.com/lew280352-sudo" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
@@ -45,16 +46,17 @@
             <h1 id="home-title">From code<br><span>to play.</span></h1>
             <p>I’m <strong>Kantniti Saksriyuttana</strong> (Lew). I build web apps and games, and take part in robotics and A-Math competitions.</p>
             <div class="hero-actions">
-                <a class="button button-accent" href="Activities.html?v=collections#Projects">Explore projects <span aria-hidden="true">↗</span></a>
-                <a class="hero-text-link" href="Activities.html?v=collections#Activities">See activities</a>
+                <a class="button button-accent" href="Activities.html?v=showcase#Projects">Explore projects <span aria-hidden="true">↗</span></a>
+                <a class="hero-text-link" href="Activities.html?v=showcase#Activities">See activities</a>
             </div>
         </div>
         <section class="map-panel" id="project-map" aria-labelledby="map-title" data-stop="robot">
             <div class="map-header">
                 <h2 id="map-title">Project map</h2>
-                <p>Pick a stop to explore</p>
+                <p class="map-instructions">Pick a project to explore</p>
             </div>
             <div class="map-scene" aria-hidden="true">
+                <canvas class="project-model" hidden></canvas>
                 <div class="map-light"></div>
                 <div class="map-floor"></div>
                 <div class="map-route"><span></span><span></span><span></span></div>
@@ -70,8 +72,13 @@
                     </div>
                 </div>
             </div>
+            <div class="model-controls" role="group" aria-label="3D model rotation" hidden>
+                <button type="button" data-view="left" aria-label="Rotate model left" title="Rotate left">‹</button>
+                <button type="button" data-view="reset">Reset view</button>
+                <button type="button" data-view="right" aria-label="Rotate model right" title="Rotate right">›</button>
+            </div>
             <nav class="map-fallback" aria-label="Project map links">
-                <a href="Activities.html?v=collections#StockLens">StockLens</a>
+                <a href="Activities.html?v=showcase#StockLens">StockLens</a>
                 <a href="assets/activities/robot-soccer.jpg">Robot soccer photo</a>
                 <a href="assets/activities/amath-match.jpg">A-Math photo</a>
             </nav>
@@ -83,7 +90,7 @@
                 </div>
                 <div class="map-result">
                     <p id="map-summary" role="status">See the robots in action on a mini soccer field.</p>
-                    <a id="map-link" href="Activities.html?v=collections#RobotSoccer">Open photos <span aria-hidden="true">↗</span></a>
+                    <a id="map-link" href="Activities.html?v=showcase#RobotSoccer">Open photos <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
         </section>
@@ -92,7 +99,7 @@
     <section class="shell home-work" aria-labelledby="home-work-title">
         <div class="section-heading">
             <h2 id="home-work-title">Selected work</h2>
-            <a class="text-link" href="Activities.html?v=collections#Projects">All projects <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="Activities.html?v=showcase#Projects">All projects <span aria-hidden="true">↗</span></a>
         </div>
         <div class="work-grid">
             <article class="work-tile work-tile-project">
@@ -102,21 +109,36 @@
                 </div>
                 <div class="work-tile-actions">
                     <a class="button work-demo" href="https://stocklen-znwy.onrender.com/" target="_blank" rel="noopener">Open app <span aria-hidden="true">↗</span></a>
-                    <a class="text-link" href="Activities.html?v=collections#StockLens">Project details</a>
+                    <a class="text-link" href="Activities.html?v=showcase#StockLens">Project details</a>
                 </div>
             </article>
             <article class="work-tile work-tile-photo">
                 <img src="assets/activities/robot-soccer.jpg" alt="Students operating robots around a mini soccer field" width="1292" height="968" loading="lazy">
                 <div class="work-tile-copy">
-                    <h3><a href="Activities.html?v=collections#RobotSoccer">Robot soccer <span aria-hidden="true">↗</span></a></h3>
+                    <h3><a href="Activities.html?v=showcase#RobotSoccer">Robot soccer <span aria-hidden="true">↗</span></a></h3>
                 </div>
             </article>
             <article class="work-tile work-tile-photo work-tile-math">
                 <img src="assets/activities/amath-table.jpg" alt="A-Math tiles and board during a match" width="1108" height="1477" loading="lazy">
                 <div class="work-tile-copy">
-                    <h3><a href="Activities.html?v=collections#AMath">A-Math <span aria-hidden="true">↗</span></a></h3>
+                    <h3><a href="Activities.html?v=showcase#AMath">A-Math <span aria-hidden="true">↗</span></a></h3>
                 </div>
             </article>
+        </div>
+    </section>
+
+    <section class="shell project-spotlight" aria-labelledby="mandarin-spotlight-title">
+        <div class="mandarin-art" aria-hidden="true">
+            <span class="mandarin-key" lang="zh-Hans">你<small lang="en">nǐ</small></span>
+            <span class="mandarin-key" lang="zh-Hans">好<small lang="en">hǎo</small></span>
+        </div>
+        <div class="spotlight-copy">
+            <h2 id="mandarin-spotlight-title" lang="th">ภาษาจีนจิ๋ว</h2>
+            <p>Tap to hear Mandarin words, then practice with pinyin and tone games.</p>
+            <div class="hero-actions">
+                <a class="button button-accent" href="https://lew280352-sudo.github.io/teaching_easychina/" target="_blank" rel="noopener">Try the app <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="Activities.html?v=showcase#LittleMandarin">Project details</a>
+            </div>
         </div>
     </section>
 
@@ -126,14 +148,14 @@
                 <img src="lew.jpg" width="1108" height="1477" loading="lazy" alt="Lew at the A-Math competition">
                 <div>
                     <h2 id="about-title">About me</h2>
-                    <a class="text-link" href="Certifications.html?v=collections">See certifications</a>
+                    <a class="text-link" href="Certifications.html?v=showcase">See certifications</a>
                 </div>
             </div>
             <dl class="about-list">
                 <div><dt>Nickname</dt><dd>Lew</dd></div>
                 <div><dt>Birth</dt><dd>28 March 2009</dd></div>
                 <div><dt>Interests</dt><dd>Web development, game design, programming</dd></div>
-                <div><dt>Hobbies</dt><dd>Coding, tech news, <a href="Activities.html?v=collections#Games">gaming</a></dd></div>
+                <div><dt>Hobbies</dt><dd>Coding, tech news, <a href="Activities.html?v=showcase#Games">gaming</a></dd></div>
                 <div><dt>Talent</dt><dd>Violin</dd></div>
             </dl>
         </div>
@@ -368,7 +390,7 @@
                 map.dataset.stop = key;
                 buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
                 summary.textContent = stop.summary;
-                link.href = 'Activities.html?v=collections#' + stop.anchor;
+                link.href = 'Activities.html?v=showcase#' + stop.anchor;
                 link.firstChild.textContent = stop.action + ' ';
             }
 

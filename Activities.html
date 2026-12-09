@@ -6,23 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Activities & Projects | Kantniti</title>
     <script src="theme.js?v=2"></script>
-    <script src="site.js?v=1" defer></script>
-    <link rel="stylesheet" href="mainstyle.css?v=collections">
+    <script src="site.js?v=2" defer></script>
+    <script src="showcase.js?v=1" defer></script>
+    <link rel="stylesheet" href="mainstyle.css?v=showcase">
 </head>
 <body class="work-page">
     <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
     <header class="site-header">
         <nav class="shell nav-inner" lang="en" aria-label="Main navigation">
-            <a class="site-brand" href="index.html?v=collections">
+            <a class="site-brand" href="index.html?v=showcase">
                 <img src="logo.jpg" width="40" height="40" alt="">
                 <span class="site-wordmark">Lew<span class="brand-mark" aria-hidden="true">.</span></span>
             </a>
             <ul class="site-menu">
-            <li><a href="index.html?v=collections">Home</a></li>
-            <li><a href="Activities.html?v=collections" aria-current="page">Activities</a></li>
-            <li><a href="Certifications.html?v=collections">Certifications</a></li>
-            <li><a href="Education.html?v=collections">Education</a></li>
-            <li><a href="Transcript.html?v=collections">Transcript</a></li>
+            <li><a href="index.html?v=showcase">Home</a></li>
+            <li><a href="Activities.html?v=showcase" aria-current="page">Activities</a></li>
+            <li><a href="Certifications.html?v=showcase">Certifications</a></li>
+            <li><a href="Education.html?v=showcase">Education</a></li>
+            <li><a href="Transcript.html?v=showcase">Transcript</a></li>
             </ul>
             <div class="nav-tools">
                 <a class="header-github" href="https://github.com/lew280352-sudo" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
@@ -63,7 +64,7 @@
                     <button type="button" data-filter="tech" aria-pressed="false">AI และข้อมูล</button>
                     <button type="button" data-filter="learn" aria-pressed="false">เครื่องมือการเรียน</button>
                 </div>
-                <p class="collection-count" role="status" data-noun="โปรเจกต์">แสดง 5 โปรเจกต์</p>
+                <p class="collection-count" role="status" data-noun="โปรเจกต์">แสดง 6 โปรเจกต์</p>
             </div>
             <div class="github-project-grid">
                 <article class="github-project-card project-feature" id="StockLens" data-category="tech">
@@ -79,6 +80,13 @@
                     <h3>Knowledge Hub</h3>
                     <p class="project-description">คลังบทเรียนฟิสิกส์และปัญญาประดิษฐ์ภาษาไทย มีห้องทดลองแบบปรับค่าได้ เกมจับคู่ แบบทดสอบ และบันทึกความคืบหน้าการเรียน</p>
                     <ul class="project-technologies" aria-label="เทคโนโลยีที่ใช้"><li>TypeScript</li><li>React</li><li>Cloudflare D1</li></ul>
+                    <details class="wave-demo" hidden>
+                        <summary>ลองปรับความยาวคลื่น</summary>
+                        <div class="wave-controls">
+                            <canvas class="wave-canvas" width="440" height="104" role="img" aria-label="ตัวอย่างภาพคลื่นไซน์"></canvas>
+                            <label>ความยาวคลื่น <input type="range" min="25" max="100" value="58" step="1" disabled></label>
+                        </div>
+                    </details>
                     <div class="project-actions"><a class="project-code" href="https://github.com/lew280352-sudo/Knowledge_Hub" target="_blank" rel="noopener" aria-label="ดูโค้ด Knowledge Hub บน GitHub ในแท็บใหม่">ดูโค้ดบน GitHub</a></div>
                 </article>
                 <article class="github-project-card" id="OlympicTutor" data-category="learn">
@@ -96,6 +104,16 @@
                     <ul class="project-technologies" aria-label="เทคโนโลยีที่ใช้"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
                     <div class="project-actions"><a class="project-live" href="https://lew280352-sudo.github.io/My-TCAS-Target-Ranking/" target="_blank" rel="noopener" aria-label="เปิดเว็บ TCAS Target &amp; Ranking ในแท็บใหม่">เปิดเว็บ</a>
 <a class="project-code" href="https://github.com/lew280352-sudo/My-TCAS-Target-Ranking" target="_blank" rel="noopener" aria-label="ดูโค้ด TCAS Target &amp; Ranking บน GitHub ในแท็บใหม่">ดูโค้ดบน GitHub</a></div>
+                </article>
+                <article class="github-project-card mandarin-card" id="LittleMandarin" data-category="learn">
+                    <div class="mandarin-mini" aria-hidden="true" lang="zh-Hans">你好</div>
+                    <div class="project-category">ฝึกภาษาจีนกลาง</div>
+                    <h3>ภาษาจีนจิ๋ว</h3>
+                    <p class="project-description">เว็บฝึกภาษาจีนสำหรับเด็ก มีการ์ดคำศัพท์กดฟังได้ เกมพินอิน เกมวรรณยุกต์ และตัวอย่างแนะนำตัว</p>
+                    <div class="project-actions">
+                        <a class="project-live" href="https://lew280352-sudo.github.io/teaching_easychina/" target="_blank" rel="noopener">ลองเล่น</a>
+                        <a class="project-code" href="https://github.com/lew280352-sudo/teaching_easychina" target="_blank" rel="noopener">ดูโค้ดบน GitHub</a>
+                    </div>
                 </article>
                 <article class="github-project-card" id="ComputerVision" data-category="tech">
                     <div class="project-category"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><circle cx="12" cy="10" r="3"/><path d="M7 18c0-5 10-5 10 0"/></svg><span>โปรเจกต์ทดลอง Python</span></div>

@@ -530,6 +530,48 @@ body:has(.directory-dialog[open]) { overflow-y: hidden; }
         radial-gradient(ellipse at 50% 67%, var(--map-mid), var(--transparent) 70%),
         var(--map-back);
 }
+.project-model {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+    cursor: grab;
+}
+.project-model:active { cursor: grabbing; }
+.map-panel[data-model-ready] :is(.rover-drive, .map-route) { display: none; }
+.map-panel[data-model-ready] .map-scene {
+    min-height: clamp(13rem, 23vw, 20.5rem);
+}
+.model-controls {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .34rem;
+    margin-top: -1.45rem;
+    padding: 0 .65rem .68rem;
+}
+.model-controls button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: .35rem .72rem;
+    border: 1px solid var(--dark-line);
+    border-radius: .55rem;
+    background: var(--paper-light);
+    color: var(--ink);
+    font: 650 .78rem/1.1 var(--body);
+    cursor: pointer;
+}
+.model-controls button[data-view="left"], .model-controls button[data-view="right"] {
+    color: var(--accent);
+    font-size: 1.45rem;
+}
+.model-controls button:hover { background: var(--tinted-panel); border-color: var(--accent); }
+.model-controls button:active { background: var(--paper-deep); }
+
 .map-light {
     position: absolute;
     inset: auto 8% 1% 8%;
@@ -783,6 +825,54 @@ body:has(.directory-dialog[open]) { overflow-y: hidden; }
     .work-tile-photo:hover img { transform: scale(1.035); }
 }
 
+.project-spotlight {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    align-items: stretch;
+    margin-bottom: var(--section-space);
+    border: 1px solid var(--dark-line);
+    border-radius: var(--radius);
+    background: var(--paper-light);
+}
+.mandarin-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(.55rem, 2vw, 1.45rem);
+    min-height: clamp(12.5rem, 25vw, 20rem);
+    padding: 1.2rem;
+    overflow: clip;
+    border-radius: var(--radius) 0 0 var(--radius);
+    background:
+        radial-gradient(ellipse at 55% 53%, var(--map-haze), var(--transparent) 68%),
+        repeating-linear-gradient(to right, var(--tile-grid) 0 1px, var(--transparent) 1px 26px),
+        var(--map-back);
+}
+.mandarin-key {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    width: clamp(4.25rem, 11vw, 8.25rem);
+    aspect-ratio: .92;
+    transform: rotate(-9deg);
+    border: 1px solid var(--dark-line);
+    border-radius: 19%;
+    background: var(--paper-light);
+    color: var(--ink);
+    font: 800 clamp(2.2rem, 5.25vw, 4.7rem)/1.1 var(--display);
+    box-shadow: inset 0 -.45rem var(--paper-deep), 0 .56rem 0 var(--rover-shade);
+}
+.mandarin-key + .mandarin-key {
+    transform: rotate(8deg) translateY(-.2rem);
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: inset 0 -.45rem color-mix(in srgb, var(--accent) 82%, var(--on-accent)), 0 .56rem 0 var(--rover-shade);
+}
+.mandarin-key small { margin-top: .24rem; font: 700 clamp(.75rem, 1.5vw, 1.05rem)/1.1 var(--body); }
+.spotlight-copy { align-self: center; padding: clamp(1.3rem, 4vw, 3.4rem); }
+.spotlight-copy h2 { color: var(--accent); font-size: clamp(2.1rem, 4.2vw, 4rem); line-height: 1.15; }
+.spotlight-copy p { max-width: 37ch; margin-top: .55rem; color: var(--muted); }
+
 .about-section { padding-block: var(--section-space); background: var(--paper-deep); }
 .about-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2rem; }
 .about-grid .text-link { margin-top: .45rem; }
@@ -1014,6 +1104,42 @@ body:has(.directory-dialog[open]) { overflow-y: hidden; }
         var(--paper-light);
     border-color: var(--dark-line);
 }
+.mandarin-card { position: relative; isolation: isolate; overflow: clip; }
+.mandarin-mini {
+    position: absolute;
+    z-index: -1;
+    inset-block-start: .54rem;
+    inset-inline-end: .7rem;
+    transform: rotate(-8deg);
+    color: color-mix(in srgb, var(--accent) 24%, var(--paper-light));
+    font: 850 clamp(2.2rem, 8vw, 5.75rem)/1 var(--display);
+    letter-spacing: -.08em;
+}
+.wave-demo {
+    margin-top: .85rem;
+    padding: 0 .7rem .25rem;
+    border: 1px solid var(--line);
+    border-radius: .6rem;
+    background: var(--paper-deep);
+    font-size: .91rem;
+}
+.wave-demo summary {
+    min-height: 40px;
+    padding-block: .52rem .35rem;
+    color: var(--accent);
+    font-weight: 650;
+    cursor: pointer;
+}
+.wave-controls { display: grid; gap: .25rem; padding-bottom: .4rem; }
+.wave-canvas { width: 100%; height: 5.5rem; border-radius: .38rem; background: var(--paper-light); }
+.wave-controls label { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem .6rem; }
+.wave-controls input { min-height: 38px; flex: 1 1 8rem; max-width: 100%; accent-color: var(--accent); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .mandarin-key { transition: transform .3s cubic-bezier(.2,.75,.25,1); }
+    .project-spotlight:hover .mandarin-key:first-child { transform: rotate(-13deg) translateY(-.3rem); }
+    .project-spotlight:hover .mandarin-key + .mandarin-key { transform: rotate(11deg) translateY(-.55rem); }
+}
+
 .project-category { display: flex; align-items: center; gap: .65rem; color: var(--muted); font-size: .9rem; }
 .project-category svg { flex: none; width: 1.45rem; height: 1.45rem; }
 .github-project-card h3 { margin: .65rem 0 .25rem; font-size: clamp(1.25rem, 2.5vw, 1.75rem); }
@@ -1127,7 +1253,9 @@ body:has(.directory-dialog[open]) { overflow-y: hidden; }
     .github-project-grid, .game-project, .certificates-grid, .certificate-feature { grid-template-columns: minmax(0, 1fr); }
     .home-hero { gap: 1.6rem; padding-block: 2.3rem 3.25rem; }
     .hero-copy h1 { font-size: clamp(3.8rem, 13vw, 5.65rem); }
-    .map-scene { min-height: clamp(11.4rem, 41vw, 16rem); }
+    .map-panel[data-model-ready] .map-scene, .map-scene { min-height: clamp(11.4rem, 45vw, 16rem); }
+    .project-spotlight { grid-template-columns: minmax(0, 1fr); }
+    .mandarin-art { border-radius: var(--radius) var(--radius) 0 0; min-height: 11rem; }
     .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .work-tile { min-height: 10rem; }
     .work-tile-project { grid-column: 1 / -1; min-height: 12rem; }
