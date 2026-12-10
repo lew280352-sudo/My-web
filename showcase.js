@@ -248,7 +248,14 @@
         map.dataset.modelReady = '';
         canvas.hidden = false;
         controls.hidden = false;
-        map.querySelector('.map-instructions').textContent = 'Drag to rotate · Pick a project';
+        function updateInstructions() {
+            map.querySelector('.map-instructions').textContent = window.portfolioText(
+                'Drag to rotate. Select a project to explore.',
+                'ลากเพื่อหมุน หรือเลือกผลงานที่อยากดู',
+            );
+        }
+        document.addEventListener('portfolio-language-change', updateInstructions);
+        updateInstructions();
 
         function resetView() {
             ({ yaw, pitch } = orientations[active]);

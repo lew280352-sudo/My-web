@@ -1,24 +1,29 @@
 (() => {
+    const tr = window.portfolioText;
     const directoryButton = document.querySelector('.directory-trigger');
-    const catalog = 'Activities.html?v=showcase';
-    const certificates = 'Certifications.html?v=showcase';
+    const catalog = 'Activities.html?v=bilingual';
+    const certificates = 'Certifications.html?v=bilingual';
+    const page = ['Page', 'หน้าเว็บ'];
+    const webApp = ['Web app', 'เว็บแอป'];
+    const gallery = ['Activity photo', 'ภาพกิจกรรม'];
+    const certificate = ['Certificate', 'เกียรติบัตร'];
     const entries = [
-        ['Home', 'index.html?v=showcase', 'หน้าแรก', 'rover project map หุ่นยนต์'],
-        ['Activities', catalog, 'กิจกรรมและผลงาน', 'แกลเลอรี แข่งขัน'],
-        ['Certifications', certificates, 'เกียรติบัตร', 'certificates ใบประกาศ'],
-        ['Education', 'Education.html?v=showcase', 'การศึกษา', 'โรงเรียน'],
-        ['Transcript', 'Transcript.html?v=showcase', 'ผลการเรียน', 'เอกสาร'],
-        ['StockLens', catalog + '#StockLens', 'Web app', 'หุ้น AI ข่าว'],
-        ['Knowledge Hub', catalog + '#KnowledgeHub', 'Web app', 'เรียน ฟิสิกส์ AI'],
-        ['Olympic Tutor', catalog + '#OlympicTutor', 'Web app', 'คณิต ASMO สอวน SAT'],
-        ['TCAS Target & Ranking', catalog + '#TCASTarget', 'Web app', 'มหาวิทยาลัย admission'],
-        ['ภาษาจีนจิ๋ว', catalog + '#LittleMandarin', 'Web app', 'จีน พินอิน วรรณยุกต์ Mandarin Chinese คำศัพท์'],
-        ['Computer Vision Lab', catalog + '#ComputerVision', 'Project', 'OpenCV Python กล้อง AI'],
-        ['Robot soccer', catalog + '#RobotSoccer', 'ภาพกิจกรรม', 'หุ่นยนต์ ฟุตบอล robotics'],
-        ['A-Math', catalog + '#AMath', 'ภาพกิจกรรม', 'เอแม็ท คณิตศาสตร์ amath'],
-        ['SCI CAMP SHOOTER', catalog + '#Games', 'เกม Windows', 'Unity game scicamp'],
-        ['ชนะเลิศ A-Math ประเภททีม', certificates + '#CertificateAMath', 'เกียรติบัตร', 'amath certificate คำมอกหลวง'],
-        ['Samsung Solve for Tomorrow', certificates + '#CertificateSamsung', 'เกียรติบัตร', 'เวิร์กช็อป samsung'],
+        [['Home', 'หน้าแรก'], 'index.html?v=bilingual', page, 'rover project map หุ่นยนต์'],
+        [['Activities', 'กิจกรรม'], catalog, page, 'gallery projects แกลเลอรี แข่งขัน ผลงาน'],
+        [['Certifications', 'เกียรติบัตร'], certificates, page, 'certificates ใบประกาศ'],
+        [['Education', 'การศึกษา'], 'Education.html?v=bilingual', page, 'school โรงเรียน'],
+        [['Transcript', 'ผลการเรียน'], 'Transcript.html?v=bilingual', page, 'grades records เอกสาร'],
+        [['StockLens', 'StockLens'], catalog + '#StockLens', webApp, 'stocks AI news หุ้น ข่าว'],
+        [['Knowledge Hub', 'Knowledge Hub'], catalog + '#KnowledgeHub', webApp, 'physics learning เรียน ฟิสิกส์ AI'],
+        [['Olympic Tutor', 'Olympic Tutor'], catalog + '#OlympicTutor', webApp, 'math คณิต ASMO สอวน SAT'],
+        [['TCAS Target & Ranking', 'TCAS Target & Ranking'], catalog + '#TCASTarget', webApp, 'university มหาวิทยาลัย admission'],
+        [['Little Mandarin', 'ภาษาจีนจิ๋ว'], catalog + '#LittleMandarin', webApp, 'จีน พินอิน วรรณยุกต์ Mandarin Chinese คำศัพท์'],
+        [['Computer Vision Lab', 'Computer Vision Lab'], catalog + '#ComputerVision', ['Project', 'โปรเจกต์'], 'OpenCV Python camera กล้อง AI'],
+        [['Robot soccer', 'หุ่นยนต์ฟุตบอล'], catalog + '#RobotSoccer', gallery, 'robotics หุ่นยนต์ ฟุตบอล'],
+        [['A-Math', 'A-Math'], catalog + '#AMath', gallery, 'เอแม็ท คณิตศาสตร์ amath'],
+        [['SCI CAMP SHOOTER', 'SCI CAMP SHOOTER'], catalog + '#Games', ['Windows game', 'เกม Windows'], 'Unity game scicamp'],
+        [['A-Math team champions', 'ชนะเลิศ A-Math ประเภททีม'], certificates + '#CertificateAMath', certificate, 'amath award คำมอกหลวง'],
+        [['Samsung Solve for Tomorrow', 'Samsung Solve for Tomorrow'], certificates + '#CertificateSamsung', certificate, 'workshop เวิร์กช็อป samsung'],
     ];
 
     if (directoryButton) {
@@ -28,7 +33,6 @@
 
         const dialog = document.createElement('dialog');
         dialog.className = 'directory-dialog';
-        dialog.lang = 'th';
         dialog.setAttribute('aria-labelledby', 'directory-title');
         dialog.innerHTML = `
             <div class="directory-panel">
@@ -53,23 +57,36 @@
         function renderResults() {
             const terms = plain(input.value).trim().split(/\s+/).filter(Boolean);
             const hits = entries.filter(([title, , category, keywords]) => {
-                const haystack = plain([title, category, keywords].join(' '));
+                const haystack = plain([...title, ...category, keywords].join(' '));
                 return terms.every(term => haystack.includes(term));
             });
-            status.textContent = hits.length ? 'พบ ' + hits.length + ' รายการ' : 'ไม่พบรายการ ลองค้นด้วยคำอื่น';
+            const total = hits.length;
+            status.textContent = total
+                ? tr(total + (total === 1 ? ' result' : ' results'), 'พบ ' + total + ' รายการ')
+                : tr('No results. Try another search.', 'ไม่พบรายการ ลองค้นด้วยคำอื่น');
             results.replaceChildren(...hits.map(([title, url, category]) => {
                 const row = document.createElement('li');
                 const link = document.createElement('a');
                 const group = document.createElement('span');
                 const label = document.createElement('strong');
-                label.textContent = title;
-                group.textContent = category;
+                label.textContent = tr(...title);
+                group.textContent = tr(...category);
                 link.href = url;
                 link.append(label, group);
                 row.append(link);
                 return row;
             }));
         }
+
+        function updateDirectoryCopy() {
+            dialog.querySelector('h2').textContent = tr('Search the portfolio', 'ค้นหาในพอร์ต');
+            dialog.querySelector('.directory-close').textContent = tr('Close', 'ปิด');
+            dialog.querySelector('label').textContent = tr('Search for a project or page', 'ค้นหาชื่อผลงานหรือหน้าเว็บ');
+            input.placeholder = tr('Try StockLens, robotics, or certificates', 'ลองค้น StockLens หุ่นยนต์ หรือเกียรติบัตร');
+            if (dialog.open) renderResults();
+        }
+        document.addEventListener('portfolio-language-change', updateDirectoryCopy);
+        updateDirectoryCopy();
 
         function openDirectory() {
             if (document.querySelector('dialog[open]') && !dialog.open) return;
@@ -119,14 +136,19 @@
         const filters = [...tools.querySelectorAll('[data-filter]')];
         const cards = [...section.querySelectorAll('[data-category]')];
 
+        let selectedCategory = 'all';
         function show(category) {
+            selectedCategory = category;
             filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
             let visible = 0;
             cards.forEach(card => {
                 card.hidden = category !== 'all' && category !== card.dataset.category;
                 if (!card.hidden) visible++;
             });
-            count.textContent = 'แสดง ' + visible + ' ' + count.dataset.noun;
+            const certificateCollection = section.id === 'Certifications';
+            const item = certificateCollection ? 'certificate' : 'project';
+            const english = 'Showing ' + visible + ' ' + item + (visible === 1 ? '' : 's');
+            count.textContent = tr(english, 'แสดง ' + visible + ' ' + count.dataset.noun);
         }
 
         function revealLinkedCard() {
@@ -138,6 +160,8 @@
 
         filters.forEach(button => button.addEventListener('click', () => show(button.dataset.filter)));
         window.addEventListener('hashchange', revealLinkedCard);
+        document.addEventListener('portfolio-language-change', () => show(selectedCategory));
+        show(selectedCategory);
         tools.hidden = false;
     });
 })();
