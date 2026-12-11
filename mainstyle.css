@@ -899,7 +899,7 @@ button { color: inherit; font: inherit; }
 .counter-sep { width: 1rem; height: 1px; background: var(--line); }
 .dots {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     width: min(100%, 24rem);
     gap: .4rem;
 }
@@ -915,6 +915,10 @@ button { color: inherit; font: inherit; }
     cursor: pointer;
 }
 .dot img { width: 100%; height: 100%; object-fit: cover; border-radius: .33rem; }
+.dot img[src$="young-innovators-2025.webp"] { object-position: center 72%; }
+@media (max-width: 22rem), (min-width: 44rem) and (max-width: 55rem) {
+    .dots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .dot:hover { border-color: var(--dark-line); }
 .dot.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .carousel-track { touch-action: pan-y pinch-zoom; border-radius: var(--radius); background: var(--dark-alt); }
@@ -1166,7 +1170,7 @@ button { color: inherit; font: inherit; }
     .home-hero { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 1.4rem; }
     .hero-copy h1 { font-size: clamp(3.15rem, 7vw, 4.65rem); }
 }
-@media (max-width: 64rem) {
+@media (max-width: 70rem) {
     .nav-inner { gap: .35rem; }
     .nav-tools { margin-left: auto; }
     .menu-trigger { display: grid; order: 1; place-items: center; }

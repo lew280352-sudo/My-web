@@ -3,7 +3,7 @@
         const menu = document.querySelector('.site-menu');
         const trigger = document.querySelector('.menu-trigger');
         if (!trigger) return;
-        const compact = matchMedia('(max-width: 64rem)');
+        const compact = matchMedia('(max-width: 70rem)');
 
         initStar(menu, compact);
 
