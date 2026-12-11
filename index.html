@@ -12,9 +12,9 @@
     <script src="theme.js?v=4"></script>
     <script src="site.js?v=profile2" defer></script>
     <script src="showcase.js?v=arcade" defer></script>
-    <script src="reef-run.js?v=1" defer></script>
+    <script src="reef-run.js?v=2" defer></script>
     <link rel="stylesheet" href="mainstyle.css?v=profile2">
-    <link rel="stylesheet" href="reef-run.css?v=1">
+    <link rel="stylesheet" href="reef-run.css?v=2">
 </head>
 <body class="home-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -92,35 +92,6 @@
                 </div>
             </div>
         </section>
-    </section>
-
-    <section id="ReefRun" class="shell reef" aria-labelledby="reef-title" hidden>
-        <div class="reef-top">
-            <div>
-                <h2 id="reef-title">Reef Run<span aria-hidden="true">.</span></h2>
-                <p id="reef-goal">Jump over crabs and sea urchins. Each star adds 10 points.</p>
-            </div>
-            <dl class="reef-score">
-                <div><dt>Score</dt><dd id="reef-points">00000</dd></div>
-                <div><dt>Best</dt><dd id="reef-best">00000</dd></div>
-            </dl>
-        </div>
-        <div class="reef-cabinet">
-            <button id="reef-screen" type="button" aria-label="Start run" aria-describedby="reef-goal reef-help">
-                <canvas width="540" height="168" aria-hidden="true"></canvas>
-                <span class="reef-caption">
-                    <span id="reef-result" hidden></span>
-                    <span class="arcade-key primary-key"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h3v2h3v2h3v2h3v2h3v2h-3v2h-3v2h-3v2H8v2H5z"/></svg><span id="reef-action">Start run</span></span>
-                </span>
-            </button>
-            <div class="reef-bottom">
-                <p id="reef-help"><span class="reef-keys"><kbd>Space</kbd> or <kbd>↑</kbd> to jump</span><span class="reef-touch">Tap the scene to jump</span></p>
-                <button type="button" class="arcade-key" id="reef-pause" disabled>
-                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M2 1h4v14H2zM10 1h4v14h-4z"/></svg><span>Pause</span>
-                </button>
-            </div>
-        </div>
-        <p class="sr-only" role="status" id="reef-status"></p>
     </section>
 
     <section class="shell home-work" aria-labelledby="home-work-title">
@@ -222,6 +193,52 @@
             controls.hidden = false;
         })();
     </script>
+
+    <section id="ReefRun" class="shell reef" aria-labelledby="reef-title" hidden>
+        <div class="reef-top">
+            <div>
+                <h2 id="reef-title">Reef Run<span aria-hidden="true">.</span></h2>
+                <p id="reef-goal">Jump over trash piles and duck under flying bags. Run to 10,000 points for a cleaner world.</p>
+            </div>
+            <dl class="reef-score">
+                <div><dt>Score</dt><dd id="reef-points">00000</dd></div>
+                <div><dt>Best</dt><dd id="reef-best">00000</dd></div>
+            </dl>
+        </div>
+        <div class="reef-cabinet">
+            <div class="reef-route">
+                <div class="reef-stage">
+                    <strong id="reef-zone">Underwater</strong>
+                    <span id="reef-target">Next at 2,001</span>
+                </div>
+                <div id="reef-track" role="progressbar" aria-label="Journey to a clean world" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="0">
+                    <div></div>
+                </div>
+            </div>
+            <button id="reef-screen" type="button" aria-label="Start run" aria-describedby="reef-goal reef-help">
+                <canvas width="540" height="168" aria-hidden="true"></canvas>
+                <span class="reef-caption">
+                    <span id="reef-finish" hidden>
+                        <strong>Thank you for protecting our planet!</strong>
+                        <span>“The ocean begins wherever the rain falls. Keep that place clean, too.”</span>
+                    </span>
+                    <span id="reef-result" hidden></span>
+                    <span class="arcade-key primary-key"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h3v2h3v2h3v2h3v2h3v2h-3v2h-3v2h-3v2H8v2H5z"/></svg><span id="reef-action">Start run</span></span>
+                </span>
+            </button>
+            <p id="reef-tip">A wrapper dropped on the street can wash down a drain and reach the reef.</p>
+            <div class="reef-bottom">
+                <p id="reef-help"><span class="reef-keys"><kbd>Space</kbd> or <kbd>↑</kbd> Jump &nbsp; <kbd>↓</kbd> Duck</span><span class="reef-touch">Tap to jump</span></p>
+                <button type="button" class="arcade-key" id="reef-duck" disabled>
+                    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" d="M8 1v13M2 8l6 6 6-6"/></svg>Duck
+                </button>
+                <button type="button" class="arcade-key" id="reef-pause" disabled>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M2 1h4v14H2zM10 1h4v14h-4z"/></svg><span>Pause</span>
+                </button>
+            </div>
+        </div>
+        <p class="sr-only" role="status" id="reef-status"></p>
+    </section>
     </main>
 <footer class="site-footer">
     <div class="shell footer-inner">
