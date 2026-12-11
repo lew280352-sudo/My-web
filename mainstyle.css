@@ -2,6 +2,7 @@
 /* The project map complements direct navigation and real photos from the portfolio. */
 :root {
     color-scheme: dark;
+    --rooftop: url("assets/rooftop.webp");
     --paper: #15141b;
     --paper-light: #201e29;
     --paper-deep: #191822;
@@ -35,8 +36,6 @@
     --swatch-orbit: #6342bc;
     --transparent: transparent;
     --map-back: #191522;
-    --map-mid: #2a1c39;
-    --map-floor: #5b3763;
     --map-haze: rgb(183 91 170 / 36%);
     --map-line: #9c6d98;
     --map-dot: #ce97b1;
@@ -79,8 +78,6 @@
     --tile-grid: rgb(142 226 243 / 17%);
     --tile-shape: rgb(142 226 243 / 21%);
     --map-back: #101e31;
-    --map-mid: #153b54;
-    --map-floor: #306582;
     --map-haze: rgb(74 190 223 / 35%);
     --map-line: #609db2;
     --map-dot: #a6d9e9;
@@ -112,8 +109,6 @@
     --tile-grid: rgb(195 231 152 / 17%);
     --tile-shape: rgb(195 231 152 / 21%);
     --map-back: #18241c;
-    --map-mid: #294934;
-    --map-floor: #496f4b;
     --map-haze: rgb(142 185 93 / 31%);
     --map-line: #8da779;
     --map-dot: #bfd5a2;
@@ -146,8 +141,6 @@
     --tile-grid: rgb(98 68 159 / 16%);
     --tile-shape: rgb(98 68 159 / 19%);
     --map-back: #ded1f5;
-    --map-mid: #c5afe9;
-    --map-floor: #aa8fc9;
     --map-haze: rgb(174 122 223 / 23%);
     --map-line: #8064a3;
     --map-dot: #654b8e;
@@ -164,6 +157,7 @@
 html, body { overflow-x: clip; }
 html { scroll-padding-top: var(--toolbar-offset); }
 body {
+    isolation: isolate;
     display: flex;
     min-height: 100vh;
     margin: 0;
@@ -174,6 +168,21 @@ body {
     color: var(--ink);
     font-family: var(--body);
     line-height: 1.6;
+}
+/* A fixed backdrop also works on mobile browsers without background-attachment. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--rooftop) right top / max(134vw, 316vh) auto no-repeat;
+    transform: scaleX(-1);
+    opacity: .17;
+    mask-image: linear-gradient(to bottom, black 70%, transparent);
+}
+:root[data-theme="orbit"] body::before {
+    opacity: .11;
 }
 main { flex: 1; }
 img { display: block; max-width: 100%; }
@@ -410,26 +419,25 @@ button { color: inherit; font: inherit; }
     position: relative;
     isolation: isolate;
     overflow: clip;
-    min-height: clamp(12.4rem, 22vw, 20rem);
-    perspective: 30rem;
-    background:
-        radial-gradient(ellipse at 50% 67%, var(--map-mid), var(--transparent) 70%),
-        var(--map-back);
+    width: 100%;
+    aspect-ratio: 2;
+    background: var(--map-back) var(--rooftop) center 78% / cover no-repeat;
+    user-select: none;
 }
-.project-model {
+.project-model, .model-surface {
     position: absolute;
-    z-index: 1;
     inset: 0;
     width: 100%;
     height: 100%;
-    touch-action: pan-y;
+}
+.project-model { pointer-events: none; }
+.model-surface {
+    clip-path: inset(50%);
+    touch-action: none;
     cursor: grab;
 }
-.project-model:active { cursor: grabbing; }
+.model-surface:active { cursor: grabbing; }
 .map-panel[data-model-ready] :is(.rover-drive, .map-route) { display: none; }
-.map-panel[data-model-ready] .map-scene {
-    min-height: clamp(13rem, 23vw, 20.5rem);
-}
 .model-controls {
     position: relative;
     z-index: 2;
@@ -437,8 +445,7 @@ button { color: inherit; font: inherit; }
     justify-content: center;
     flex-wrap: wrap;
     gap: .34rem;
-    margin-top: -1.45rem;
-    padding: 0 .65rem .68rem;
+    padding: .55rem .65rem;
 }
 .model-controls button {
     min-width: 44px;
@@ -458,23 +465,6 @@ button { color: inherit; font: inherit; }
 .model-controls button:hover { background: var(--tinted-panel); border-color: var(--accent); }
 .model-controls button:active { background: var(--paper-deep); }
 
-.map-light {
-    position: absolute;
-    inset: auto 8% 1% 8%;
-    height: 80%;
-    background: radial-gradient(ellipse, var(--map-haze), var(--transparent) 69%);
-}
-.map-floor {
-    position: absolute;
-    inset: auto -22% -35%;
-    height: 102%;
-    transform: rotateX(58deg);
-    transform-origin: center top;
-    mask-image: linear-gradient(to bottom, var(--transparent), var(--white) 42%);
-    background:
-        repeating-linear-gradient(to right, var(--map-floor) 0 1px, var(--transparent) 1px 28px),
-        repeating-linear-gradient(to bottom, var(--map-floor) 0 1px, var(--transparent) 1px 28px);
-}
 .map-route {
     position: absolute;
     display: flex;
@@ -616,6 +606,7 @@ button { color: inherit; font: inherit; }
     gap: 0 .65rem;
     margin-top: .4rem;
 }
+.map-result p { flex: 1 1 10rem; }
 .map-result a { display: inline-flex; align-items: center; gap: .3rem; min-height: 38px; color: var(--accent); font-size: .87rem; font-weight: 650; }
 
 .home-work { padding-bottom: var(--section-space); }
@@ -1137,7 +1128,7 @@ button { color: inherit; font: inherit; }
     .github-project-grid, .game-project, .certificates-grid, .certificate-feature { grid-template-columns: minmax(0, 1fr); }
     .home-hero { gap: 1.6rem; padding-block: 2.3rem 3.25rem; }
     .hero-copy h1 { font-size: clamp(3.8rem, 13vw, 5.65rem); }
-    .map-panel[data-model-ready] .map-scene, .map-scene { min-height: clamp(11.4rem, 45vw, 16rem); }
+    .map-scene { min-height: min(11rem, 52vw); }
     .project-spotlight { grid-template-columns: minmax(0, 1fr); }
     .mandarin-art { border-radius: var(--radius) var(--radius) 0 0; min-height: 11rem; }
     .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

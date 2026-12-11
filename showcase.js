@@ -157,6 +157,7 @@
         const map = document.getElementById('project-map');
         if (!map) return;
         const canvas = map.querySelector('.project-model');
+        const surface = map.querySelector('.model-surface');
         const controls = map.querySelector('.model-controls');
         const models = { robot: buildRover(), stock: buildStock(), math: buildBoard() };
         const orientations = {
@@ -186,8 +187,8 @@
         }
 
         const update = prepareCanvas(canvas, (context, width, height, style) => {
-            const scale = Math.min(width * .19, height * .242);
-            const center = [width / 2, height * (active === 'math' ? .54 : .55)];
+            const scale = Math.min(width * .16, height * (active === 'robot' ? .21 : .195));
+            const center = [width / 2, height * .51];
             const sy = Math.sin(yaw), cy = Math.cos(yaw);
             const sx = Math.sin(pitch), cx = Math.cos(pitch);
             const colors = Object.fromEntries(Object.entries(palette)
@@ -210,7 +211,7 @@
                 };
             }
             context.save();
-            context.translate(center[0], center[1] + scale * (active === 'robot' ? 1.19 : .88));
+            context.translate(center[0], height * .77);
             context.scale(1, .30);
             const radius = scale * 1.95;
             const shadow = context.createRadialGradient(0, 0, radius * .18, 0, 0, radius);
@@ -225,6 +226,8 @@
                 return [center[0] + x * scale * perspective, center[1] - y * scale * perspective];
             }
 
+            // The projected faces form one touch target. The shadow and sky stay scrollable.
+            const silhouette = [];
             context.lineJoin = 'round';
             context.lineWidth = .56;
             // Render decals and tiles over their supporting planes even at a shallow angle.
@@ -232,7 +235,9 @@
                 if (active === 'robot' && index > 0 && cy <= .13) return;
                 const faces = layer.map(transformFace).filter(Boolean).sort((first, second) => first.depth - second.depth);
                 faces.forEach(face => {
-                    const [first, ...remaining] = face.points.map(project);
+                    const projected = face.points.map(project);
+                    silhouette.push('M' + projected.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' ') + 'Z');
+                    const [first, ...remaining] = projected;
                     context.beginPath();
                     context.moveTo(...first);
                     remaining.forEach(point => context.lineTo(...point));
@@ -243,12 +248,13 @@
                     context.stroke();
                 });
             });
+            surface.style.clipPath = 'path("' + silhouette.join('') + '")';
         });
         if (!update) return;
         map.dataset.modelReady = '';
         canvas.hidden = false;
         controls.hidden = false;
-        map.querySelector('.map-instructions').textContent = 'Drag to turn the model, or use the arrow buttons.';
+        map.querySelector('.map-instructions').textContent = 'Drag the model to rotate it.';
 
         function resetView() {
             ({ yaw, pitch } = orientations[active]);
@@ -272,12 +278,12 @@
             }
         });
 
-        canvas.addEventListener('pointerdown', event => {
+        surface.addEventListener('pointerdown', event => {
             if (!event.isPrimary || event.button !== 0) return;
             drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
-            canvas.setPointerCapture(event.pointerId);
+            surface.setPointerCapture(event.pointerId);
         });
-        canvas.addEventListener('pointermove', event => {
+        surface.addEventListener('pointermove', event => {
             if (drag?.id !== event.pointerId) return;
             yaw += (event.clientX - drag.x) * .012;
             pitch = Math.max(.05, Math.min(1.16, pitch + (event.clientY - drag.y) * .009));
@@ -285,7 +291,7 @@
             drag.y = event.clientY;
             update();
         });
-        canvas.addEventListener('lostpointercapture', () => { drag = undefined; });
+        surface.addEventListener('lostpointercapture', () => { drag = undefined; });
     }
 
     function initializeWave() {
