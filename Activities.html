@@ -6,24 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Activities &amp; Projects | Kantniti</title>
     <script src="theme.js?v=4"></script>
-    <script src="site.js?v=4" defer></script>
-    <script src="showcase.js?v=rooftop" defer></script>
-    <link rel="stylesheet" href="mainstyle.css?v=camp">
+    <script src="site.js?v=arcade" defer></script>
+    <script src="showcase.js?v=arcade" defer></script>
+    <link rel="stylesheet" href="mainstyle.css?v=arcade">
 </head>
 <body class="work-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
         <nav class="shell nav-inner" aria-label="Main navigation">
-            <a class="site-brand" href="index.html?v=rooftop">
+            <a class="site-brand" href="index.html?v=arcade">
                 <img src="logo.jpg" width="40" height="40" alt="">
                 <span class="site-wordmark">Lew<span class="brand-mark" aria-hidden="true">.</span></span>
             </a>
-            <ul class="site-menu">
-            <li><a href="index.html?v=rooftop">Home</a></li>
-            <li><a href="Activities.html?v=camp" aria-current="page">Activities</a></li>
-            <li><a href="Certifications.html?v=certs">Certifications</a></li>
-            <li><a href="Education.html?v=rooftop">Education</a></li>
-            <li><a href="Transcript.html?v=rooftop">Transcript</a></li>
+            <button type="button" class="menu-trigger" aria-label="Site menu" aria-controls="main-menu" aria-expanded="false" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+            <ul class="site-menu" id="main-menu">
+            <li><a href="index.html?v=arcade">Home</a></li>
+            <li><a href="Activities.html?v=arcade" aria-current="page">Activities</a></li>
+            <li><a href="Certifications.html?v=arcade">Certifications</a></li>
+            <li><a href="Education.html?v=arcade">Education</a></li>
+            <li><a href="Transcript.html?v=arcade">Transcript</a></li>
             </ul>
             <div class="nav-tools">
                 <a class="header-github" href="https://github.com/lew280352-sudo" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
@@ -34,41 +35,53 @@
     <main id="main-content" tabindex="-1">
     <header class="page-intro shell">
         <div>
-            <h1>Projects and activities</h1>
-            <p>Explore my coding projects and photos from camp, volunteer teaching, A-Math, and robotics.</p>
+            <h1>Projects <span>&amp;</span> activities</h1>
+            <p>Things I’ve built and places I’ve been.</p>
         </div>
-        <nav class="activity-shortcuts" aria-label="Browse work by category">
-            <a href="#Projects">GitHub projects</a>
-            <a href="#Activities">Activity gallery</a>
-            <a href="#Games">SCI CAMP game</a>
-        </nav>
     </header>
+    <nav class="activity-shortcuts shell" aria-label="Browse work by category">
+        <a class="arcade-key" href="#Projects"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6m6-12 6 6-6 6m-2-15-2 18"/></svg>Projects</a>
+        <a class="arcade-key" href="#Activities"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3 17 5-4 4 3 4-5 5 5"/></svg>Gallery</a>
+        <a class="arcade-key" href="#Games"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6h10c2 0 3 2 3.5 4l1.4 7c.4 2.6-2.2 3.5-3.6 2L15 16H9l-3.3 3c-1.4 1.5-4 .6-3.6-2l1.4-7C4 8 5 6 7 6ZM6 11h4m-2-2v4m7-1h.1M18 10h.1"/></svg>Game</a>
+    </nav>
 
     <section class="github-projects-section" id="Projects" aria-labelledby="projects-title" data-collection>
         <div class="shell">
-            <header class="projects-header">
-                <div>
-                    <h2 id="projects-title">Projects on GitHub</h2>
-                    <p>I’ve built apps for learning and following stocks, and experimented with computer vision.</p>
-                </div>
-                <a class="project-profile-link" href="https://github.com/lew280352-sudo" target="_blank" rel="noopener">View all projects on GitHub</a>
-            </header>
+            <h2 class="sr-only" id="projects-title">Projects on GitHub</h2>
             <div class="collection-tools" hidden>
                 <div class="collection-choices" role="group" aria-label="Filter projects">
                     <button type="button" data-filter="all" aria-pressed="true">All</button>
-                    <button type="button" data-filter="tech" aria-pressed="false">AI and data</button>
+                    <button type="button" data-filter="tech" aria-pressed="false">AI &amp; data</button>
                     <button type="button" data-filter="learn" aria-pressed="false">Learning tools</button>
                 </div>
                 <p class="collection-count" role="status" data-item="project">Showing 5 projects</p>
             </div>
             <div class="github-project-grid">
                 <article class="github-project-card project-feature" id="StockLens" data-category="tech">
+                    <svg class="chart" viewBox="0 0 440 260" preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                            <pattern id="mesh" width="34" height="34" patternUnits="userSpaceOnUse">
+                                <path d="M34 0H0V34" stroke="currentColor" opacity=".24" fill="none"/>
+                            </pattern>
+                            <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1">
+                                <stop stop-color="currentColor" stop-opacity=".33"/>
+                                <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="440" height="260" fill="url(#mesh)"/>
+                        <path d="M0 210 63 167 113 185 206 96 254 137 288 119 335 55 382 85 445 28V260H0Z" fill="url(#fade)"/>
+                        <path d="M0 210 63 167 113 185 206 96 254 137 288 119 335 55 382 85 445 28" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                        <circle cx="335" cy="55" r="16" fill="currentColor" opacity=".22"/>
+                        <circle cx="335" cy="55" r="6" fill="currentColor"/>
+                    </svg>
                     <div class="project-category"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V5m0 13h16M7 14l4-4 4 2 5-7"/></svg><span>Stock news and AI</span></div>
                     <h3>StockLens</h3>
                     <p class="project-description">Follow U.S. companies and look up past prices and charts. You can read AI summaries and ask about the news in Thai.</p>
                     <ul class="project-technologies" aria-label="Technologies used"><li>JavaScript</li><li>Node.js</li><li>PWA</li></ul>
-                    <div class="project-actions"><a class="project-live" href="https://stocklen-znwy.onrender.com/" target="_blank" rel="noopener" aria-label="Open StockLens website (new tab)">Open website</a>
-<a class="project-code" href="https://github.com/lew280352-sudo/StockLens" target="_blank" rel="noopener" aria-label="View StockLens code on GitHub (new tab)">View code on GitHub</a></div>
+                    <div class="project-actions">
+                        <a class="project-live arcade-key primary-key" href="https://stocklen-znwy.onrender.com/" target="_blank" rel="noopener" aria-label="Open app for StockLens (new tab)">Open app<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+                        <a class="project-code" href="https://github.com/lew280352-sudo/StockLens" target="_blank" rel="noopener" aria-label="View code for StockLens on GitHub (new tab)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>View code</a>
+                    </div>
                 </article>
                 <article class="github-project-card" id="KnowledgeHub" data-category="learn">
                     <div class="project-category"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15M12 6C9 3 5 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-2-9 1Z"/></svg><span>Learning platform</span></div>
@@ -82,15 +95,19 @@
                             <label>Wavelength <input type="range" min="25" max="100" value="58" step="1" disabled></label>
                         </div>
                     </details>
-                    <div class="project-actions"><a class="project-code" href="https://github.com/lew280352-sudo/Knowledge_Hub" target="_blank" rel="noopener" aria-label="View Knowledge Hub code on GitHub (new tab)">View code on GitHub</a></div>
+                    <div class="project-actions">
+                        <a class="project-code" href="https://github.com/lew280352-sudo/Knowledge_Hub" target="_blank" rel="noopener" aria-label="View code for Knowledge Hub on GitHub (new tab)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>View code</a>
+                    </div>
                 </article>
                 <article class="github-project-card" id="OlympicTutor" data-category="learn">
                     <div class="project-category"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v5a4 4 0 0 1-8 0V3Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v6m-4 3h8m-6-3h4"/></svg><span>Problem practice and test prep</span></div>
                     <h3>Olympic Tutor</h3>
                     <p class="project-description">Practice for ASMO, POSN Math, and SAT Math. Review formulas, work through exercises, and check your past attempts and progress.</p>
                     <ul class="project-technologies" aria-label="Technologies used"><li>React</li><li>TypeScript</li><li>Vite</li></ul>
-                    <div class="project-actions"><a class="project-live" href="https://lew280352-sudo.github.io/olympic-tutor/" target="_blank" rel="noopener" aria-label="Open Olympic Tutor website (new tab)">Open website</a>
-<a class="project-code" href="https://github.com/lew280352-sudo/olympic-tutor" target="_blank" rel="noopener" aria-label="View Olympic Tutor code on GitHub (new tab)">View code on GitHub</a></div>
+                    <div class="project-actions">
+                        <a class="project-live arcade-key primary-key" href="https://lew280352-sudo.github.io/olympic-tutor/" target="_blank" rel="noopener" aria-label="Open app for Olympic Tutor (new tab)">Open app<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+                        <a class="project-code" href="https://github.com/lew280352-sudo/olympic-tutor" target="_blank" rel="noopener" aria-label="View code for Olympic Tutor on GitHub (new tab)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>View code</a>
+                    </div>
                 </article>
                 <article class="github-project-card mandarin-card" id="LittleMandarin" data-category="learn">
                     <div class="mandarin-mini" aria-hidden="true" lang="zh-Hans">你好</div>
@@ -98,8 +115,8 @@
                     <h3>Little Mandarin</h3>
                     <p class="project-description">A site for kids learning Mandarin. Hear words on audio cards, try the pinyin and tone games, or practice introducing yourself.</p>
                     <div class="project-actions">
-                        <a class="project-live" href="https://lew280352-sudo.github.io/teaching_easychina/" target="_blank" rel="noopener">Try it</a>
-                        <a class="project-code" href="https://github.com/lew280352-sudo/teaching_easychina" target="_blank" rel="noopener">View code on GitHub</a>
+                        <a class="project-live arcade-key primary-key" href="https://lew280352-sudo.github.io/teaching_easychina/" target="_blank" rel="noopener">Open app<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg></a>
+                        <a class="project-code" href="https://github.com/lew280352-sudo/teaching_easychina" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>View code</a>
                     </div>
                 </article>
                 <article class="github-project-card" id="ComputerVision" data-category="tech">
@@ -107,14 +124,16 @@
                     <h3>Computer Vision Lab</h3>
                     <p class="project-description">I used OpenCV to detect faces with a webcam, collect training images for an LBPH model, and record the processed video.</p>
                     <ul class="project-technologies" aria-label="Technologies used"><li>Python</li><li>OpenCV</li><li>NumPy</li></ul>
-                    <div class="project-actions"><a class="project-code" href="https://github.com/lew280352-sudo/work-m.5" target="_blank" rel="noopener" aria-label="View Computer Vision Lab code on GitHub (new tab)">View code on GitHub</a></div>
+                    <div class="project-actions">
+                        <a class="project-code" href="https://github.com/lew280352-sudo/work-m.5" target="_blank" rel="noopener" aria-label="View code for Computer Vision Lab on GitHub (new tab)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>View code</a>
+                    </div>
                 </article>
             </div>
         </div>
     </section>
 
     <section class="shell gallery-section" id="Activities" aria-labelledby="gallery-title">
-        <h2 id="gallery-title">Activity gallery</h2>
+        <h2 id="gallery-title" class="sr-only">Activity gallery</h2>
         <div class="gallery-grid">
 
                 <!-- ส่วนข้อความเยื้องซ้าย -->
@@ -169,8 +188,8 @@
 
                     <!-- Buttons -->
                     <div class="carousel-btns">
-                        <button class="carousel-btn prev" id="prev-btn" type="button" hidden aria-label="Previous photo">Previous</button>
-                        <button class="carousel-btn next" id="next-btn" type="button" hidden aria-label="Next photo">Next</button>
+                        <button class="arcade-key carousel-btn prev" id="prev-btn" type="button" hidden aria-label="Previous photo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Previous</button>
+                        <button class="arcade-key carousel-btn next" id="next-btn" type="button" hidden aria-label="Next photo">Next<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
                     </div>
 
                 </div>
@@ -195,7 +214,7 @@
                     <p class="game-platform">Unity / Windows 64-bit</p>
                     <h2 id="games-title">GameSCICAMPSHOOTER</h2>
                     <p>I built this shooting game in Unity for Windows PCs.</p>
-                    <a class="game-download" href="https://github.com/lew280352-sudo/My-web/releases/download/scicamp-windows-v1/GameSCICAMPSHOOTER-Windows.zip">Download for Windows</a>
+                    <a class="game-download arcade-key primary-key" href="https://github.com/lew280352-sudo/My-web/releases/download/scicamp-windows-v1/GameSCICAMPSHOOTER-Windows.zip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3H5v18h14V9zm0 0v6h6M9 13h6m-6 4h5"/></svg>Download for Windows</a>
                     <p class="game-file-info">50.3 MB ZIP file</p>
                     <ol class="game-instructions" aria-label="Game setup instructions">
                         <li>Download and extract the entire ZIP file.</li>
@@ -210,7 +229,7 @@
     <dialog class="image-viewer" id="image-viewer" aria-labelledby="viewer-title">
         <div class="viewer-toolbar">
             <p id="viewer-title"></p>
-            <form method="dialog"><button class="viewer-close" autofocus>Close photo</button></form>
+            <form method="dialog"><button class="viewer-close arcade-key" autofocus>Close photo</button></form>
         </div>
         <img id="viewer-image" alt="">
     </dialog>
@@ -293,11 +312,28 @@
                 goTo(current + (event.key === 'ArrowRight' ? 1 : -1));
             }
         });
+        const track = document.getElementById('carousel-track');
+        let swipe;
+        track.addEventListener('touchstart', event => {
+            swipe = event.touches.length === 1 ? event.touches[0] : null;
+        }, { passive: true });
+        track.addEventListener('touchcancel', () => { swipe = null; });
+        track.addEventListener('touchend', event => {
+            if (!swipe) return;
+            const dx = event.changedTouches[0].clientX - swipe.clientX;
+            const dy = event.changedTouches[0].clientY - swipe.clientY;
+            swipe = null;
+            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                if (event.cancelable) event.preventDefault();
+                goTo(current + (dx < 0 ? 1 : -1));
+            }
+        }, { passive: false });
+
         function openLinkedPhoto() {
             const index = slides.findIndex(slide => slide.id && '#' + slide.id === window.location.hash);
             if (index === -1) return;
             goTo(index);
-            const heading = document.getElementById('gallery-title');
+            const heading = document.getElementById('Activities');
             // Wait for the browser's initial fragment jump before aligning the caption.
             if (document.readyState === 'complete') heading.scrollIntoView();
             else window.addEventListener('load', () => {

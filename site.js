@@ -1,4 +1,72 @@
 (() => {
+    function initMenu() {
+        const menu = document.querySelector('.site-menu');
+        const trigger = document.querySelector('.menu-trigger');
+        if (!trigger) return;
+        const compact = matchMedia('(max-width: 64rem)');
+
+        function closeMenu() {
+            trigger.setAttribute('aria-expanded', 'false');
+            menu.classList.remove('open');
+        }
+
+        trigger.hidden = false;
+        trigger.addEventListener('click', () => {
+            if (menu.classList.contains('open')) {
+                closeMenu();
+            } else {
+                trigger.setAttribute('aria-expanded', 'true');
+                menu.classList.add('open');
+            }
+        });
+        compact.addEventListener('change', closeMenu);
+        document.addEventListener('click', event => {
+            if (!trigger.contains(event.target)) closeMenu();
+        });
+        document.addEventListener('focusin', event => {
+            if (!menu.contains(event.target) && !trigger.contains(event.target)) closeMenu();
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && menu.classList.contains('open')) {
+                closeMenu();
+                trigger.focus();
+            }
+        });
+    }
+
+    initMenu();
+
+    const shortcuts = document.querySelector('.activity-shortcuts');
+    if (shortcuts) {
+        const links = [...shortcuts.querySelectorAll('a')];
+        const panels = links.map(link => document.getElementById(link.hash.slice(1)));
+
+        // A bookmark can point to a nested project or an individual gallery photo.
+        function choosePanel() {
+            const target = document.getElementById(location.hash.slice(1));
+            const active = panels.find(panel => panel.contains(target)) || panels[0];
+            panels.forEach((panel, i) => {
+                panel.hidden = panel !== active;
+                if (panel === active) links[i].setAttribute('aria-current', 'location');
+                else links[i].removeAttribute('aria-current');
+            });
+        }
+
+        shortcuts.addEventListener('click', event => {
+            const link = event.target.closest('a');
+            if (!link || event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+            event.preventDefault();
+            const top = document.querySelector('.page-intro').getBoundingClientRect().bottom + scrollY;
+            const pinned = scrollY >= top - 1;
+            if (link.hash !== location.hash) history.pushState(null, '', link.hash);
+            choosePanel();
+            if (pinned) window.scrollTo(0, top);
+        });
+        window.addEventListener('hashchange', choosePanel, true);
+        window.addEventListener('popstate', choosePanel);
+        choosePanel();
+    }
+
     document.querySelectorAll('[data-collection]').forEach(section => {
         const tools = section.querySelector('.collection-tools');
         const count = tools.querySelector('.collection-count');

@@ -6,23 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Certifications | Kantniti</title>
     <script src="theme.js?v=4"></script>
-    <script src="site.js?v=certs" defer></script>
-    <link rel="stylesheet" href="mainstyle.css?v=certs">
+    <script src="site.js?v=arcade" defer></script>
+    <link rel="stylesheet" href="mainstyle.css?v=arcade">
 </head>
 <body class="certificates-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
         <nav class="shell nav-inner" aria-label="Main navigation">
-            <a class="site-brand" href="index.html?v=rooftop">
+            <a class="site-brand" href="index.html?v=arcade">
                 <img src="logo.jpg" width="40" height="40" alt="">
                 <span class="site-wordmark">Lew<span class="brand-mark" aria-hidden="true">.</span></span>
             </a>
-            <ul class="site-menu">
-            <li><a href="index.html?v=rooftop">Home</a></li>
-            <li><a href="Activities.html?v=camp">Activities</a></li>
-            <li><a href="Certifications.html?v=certs" aria-current="page">Certifications</a></li>
-            <li><a href="Education.html?v=rooftop">Education</a></li>
-            <li><a href="Transcript.html?v=rooftop">Transcript</a></li>
+            <button type="button" class="menu-trigger" aria-label="Site menu" aria-controls="main-menu" aria-expanded="false" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+            <ul class="site-menu" id="main-menu">
+            <li><a href="index.html?v=arcade">Home</a></li>
+            <li><a href="Activities.html?v=arcade">Activities</a></li>
+            <li><a href="Certifications.html?v=arcade" aria-current="page">Certifications</a></li>
+            <li><a href="Education.html?v=arcade">Education</a></li>
+            <li><a href="Transcript.html?v=arcade">Transcript</a></li>
             </ul>
             <div class="nav-tools">
                 <a class="header-github" href="https://github.com/lew280352-sudo" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
@@ -43,8 +44,8 @@
             <div class="collection-tools" hidden>
                 <div class="collection-choices" role="group" aria-label="Filter certificates">
                     <button type="button" data-filter="all" aria-pressed="true">All</button>
-                    <button type="button" data-filter="event" aria-pressed="false">Competitions and activities</button>
-                    <button type="button" data-filter="course" aria-pressed="false">Courses and training</button>
+                    <button type="button" data-filter="event" aria-pressed="false">Events</button>
+                    <button type="button" data-filter="course" aria-pressed="false">Courses</button>
                 </div>
             </div>
             <div class="certificates-grid">
@@ -56,7 +57,7 @@
                         <h2>U-Hackathon (AI Track)</h2>
                         <p>Participation certificate for the U-Hackathon AI Track.</p>
                         <p class="certificate-date">16 October 2026</p>
-                        <a class="certificate-link" href="assets/certificates/u-hackathon-ai.pdf" target="_blank" rel="noopener">Open full PDF<span class="sr-only"> for U-Hackathon AI Track (new tab)</span></a>
+                        <a class="certificate-link arcade-key" href="assets/certificates/u-hackathon-ai.pdf" target="_blank" rel="noopener">Open PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg><span class="sr-only"> for U-Hackathon AI Track (new tab)</span></a>
                     </div>
                 </article>
                 <article class="certificate-card" id="CertificateSamsung" data-category="event">
@@ -67,7 +68,7 @@
                         <h2>Samsung Solve for Tomorrow 2026</h2>
                         <p>I took part in a workshop on design thinking and entrepreneurship.</p>
                         <p class="certificate-date">2026</p>
-                        <a class="certificate-link" href="assets/certificates/samsung-solve-for-tomorrow.pdf" target="_blank" rel="noopener">Open full PDF<span class="sr-only"> for Samsung Solve for Tomorrow 2026 (new tab)</span></a>
+                        <a class="certificate-link arcade-key" href="assets/certificates/samsung-solve-for-tomorrow.pdf" target="_blank" rel="noopener">Open PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg><span class="sr-only"> for Samsung Solve for Tomorrow 2026 (new tab)</span></a>
                     </div>
                 </article>
                 <article class="certificate-card" id="CertificateDesign" data-category="course">
@@ -78,7 +79,7 @@
                         <h2>Design Thinking</h2>
                         <p>Online course from the Stock Exchange of Thailand (1 hour, 2 minutes).</p>
                         <p class="certificate-date">11 June 2026</p>
-                        <a class="certificate-link" href="assets/certificates/design-thinking.pdf" target="_blank" rel="noopener">Open full PDF<span class="sr-only"> for Design Thinking (new tab)</span></a>
+                        <a class="certificate-link arcade-key" href="assets/certificates/design-thinking.pdf" target="_blank" rel="noopener">Open PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg><span class="sr-only"> for Design Thinking (new tab)</span></a>
                     </div>
                 </article>
                 <article class="certificate-card" id="CertificateBusiness" data-category="course">
@@ -89,7 +90,7 @@
                         <h2>Business Model Canvas</h2>
                         <p>Online course from the Stock Exchange of Thailand (1 hour, 36 minutes).</p>
                         <p class="certificate-date">21 June 2026</p>
-                        <a class="certificate-link" href="assets/certificates/business-model-canvas.pdf" target="_blank" rel="noopener">Open full PDF<span class="sr-only"> for Business Model Canvas (new tab)</span></a>
+                        <a class="certificate-link arcade-key" href="assets/certificates/business-model-canvas.pdf" target="_blank" rel="noopener">Open PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 18 6M6 6h12v12"/></svg><span class="sr-only"> for Business Model Canvas (new tab)</span></a>
                     </div>
                 </article>
             </div>
