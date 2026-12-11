@@ -111,3 +111,31 @@
     #reef-pause svg { display: none; }
     #reef-finish { font-size: .78rem; }
 }
+
+#reef-sound {
+    display: inline-flex;
+    gap: .45rem;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    margin: -.55rem 0 -.55rem auto;
+    padding-inline: .65rem;
+    border: 1px solid transparent;
+    border-radius: .65rem;
+    background: transparent;
+    color: var(--muted);
+    font: 700 .85rem var(--body);
+    cursor: pointer;
+}
+#reef-sound[aria-pressed="true"] { color: var(--accent); }
+#reef-sound:hover, #reef-sound:focus-visible { border-color: var(--line); background: var(--paper-deep); }
+#reef-sound[aria-pressed="true"] .sound-mute, #reef-sound[aria-pressed="false"] .sound-waves { display: none; }
+#reef-target { min-width: 8.8em; text-align: right; }
+@media (max-width: 42rem) {
+    #reef-sound { margin-block: -.45rem; padding-inline: .35rem; }
+    #reef-sound span { display: none; }
+    .reef-stage { gap: .15rem; }
+    #reef-target { min-width: auto; }
+    .reef-route { padding-top: .65rem; }
+}
