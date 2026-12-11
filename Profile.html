@@ -6,22 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile | Kantniti</title>
     <script src="theme.js?v=4"></script>
-    <script src="site.js?v=profile1" defer></script>
-    <link rel="stylesheet" href="mainstyle.css?v=profile1">
-    <link rel="stylesheet" href="profile.css?v=1">
+    <script src="site.js?v=profile2" defer></script>
+    <link rel="stylesheet" href="mainstyle.css?v=profile2">
+    <link rel="stylesheet" href="profile.css?v=2">
 </head>
 <body class="profile-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
         <nav class="shell nav-inner" aria-label="Main navigation">
-            <a class="site-brand" href="./">
+            <a class="site-brand" href="Profile.html" aria-label="Lew’s profile" title="View profile" aria-current="page">
                 <img src="logo.jpg" width="40" height="40" alt="">
+                <svg class="menu-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C13.7 8.4 15.6 10.3 24 12 15.6 13.7 13.7 15.6 12 24 10.3 15.6 8.4 13.7 0 12 8.4 10.3 10.3 8.4 12 0Z"/></svg>
                 <span class="site-wordmark">Lew<span class="brand-mark" aria-hidden="true">.</span></span>
             </a>
             <button type="button" class="menu-trigger" aria-label="Site menu" aria-controls="main-menu" aria-expanded="false" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
             <ul class="site-menu" id="main-menu">
             <li><a href="./">Home</a></li>
-            <li><a href="Profile.html" aria-current="page"><svg class="menu-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C13.7 8.4 15.6 10.3 24 12 15.6 13.7 13.7 15.6 12 24 10.3 15.6 8.4 13.7 0 12 8.4 10.3 10.3 8.4 12 0Z"/></svg>Profile</a></li>
             <li><a href="Activities.html">Activities</a></li>
             <li><a href="Certifications.html">Certifications</a></li>
             <li><a href="Education.html">Education</a></li>
@@ -49,9 +49,20 @@
                 <g color="#ffc265"><use href="#spark" x="1308" y="336" width="42" height="42"/><use href="#spark" x="1260" y="566" width="47" height="47"/><use href="#spark" x="376" y="284" width="24" height="24"/></g>
                 </svg>
                 <h1 class="word" aria-label="Profile"><svg viewBox="0 0 1200 220" aria-hidden="true"><text x="0" y="191" textLength="1190" lengthAdjust="spacingAndGlyphs">PROFILE</text></svg></h1>
-                <img class="portrait" src="assets/lew-mae-chaem.webp" width="495" height="1335" fetchpriority="high" alt="Lew in his red school shirt in Mae Chaem">
+                <div class="portrait-stage">
+                    <svg class="platform" aria-hidden="true" viewBox="0 0 400 444">
+                        <g stroke="#fff" stroke-linejoin="round" stroke-width="1.5">
+                            <path fill="var(--sky-center)" d="M183 345l74 35v53l-74-35z"/>
+                            <path fill="var(--sky-edge)" d="M257 380l57-19v53l-57 19z"/>
+                            <path fill="var(--sky-light)" d="M183 345l57-19 74 35-57 19z"/>
+                        </g>
+                        <path fill="none" stroke="var(--starlight)" stroke-width="3" d="M190 357l60 28m14 0 43-14"/>
+                        <use href="#spark" x="272" y="381" width="26" height="26" color="var(--starlight)" stroke="none"/>
+                    </svg>
+                    <img class="portrait" src="assets/lew-mae-chaem.webp" width="495" height="1335" fetchpriority="high" alt="Lew in his red school shirt in Mae Chaem">
+                </div>
                 <div class="bio">
-                    <p class="kicker">About me</p>
+                    <p class="kicker">Kantniti Saksriyuttana</p>
                     <h2>Hi, I’m Lew<span>.</span></h2>
                     <p>I make web apps and games. I also compete in A-Math and take part in robotics events.</p>
                     <a class="arcade-key primary-key" href="Activities.html#Projects">View projects <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -70,6 +81,28 @@
                     </div>
                 </aside>
             </section>
+            <blockquote class="profile-quote">
+                <p>It’s going to happen because <strong>I am going to make it happen.</strong></p>
+            </blockquote>
+            <section class="about-section" aria-labelledby="about-title">
+                <div class="about-grid">
+                    <div class="about-profile">
+                        <img src="lew.jpg" width="1108" height="1477" alt="Lew at the A-Math competition">
+                        <div>
+                            <h2 id="about-title">About me</h2>
+                            <a class="text-link" href="Certifications.html">See certificates</a>
+                        </div>
+                    </div>
+                    <dl class="about-list">
+                        <div><dt>Nickname</dt><dd>Lew</dd></div>
+                        <div><dt>Date of birth</dt><dd>28 March 2009</dd></div>
+                        <div><dt>Interests</dt><dd>Web development, game design, and programming</dd></div>
+                        <div><dt>Hobbies</dt><dd>Coding, following tech news, and <a href="Activities.html#Games">playing games</a></dd></div>
+                        <div><dt>Other skills</dt><dd>Violin</dd></div>
+                    </dl>
+                </div>
+            </section>
+
             <nav class="jump" aria-label="Explore Lew’s portfolio">
             <a href="Activities.html#Activities"><svg aria-hidden="true"><use href="#images"/></svg>Gallery<svg aria-hidden="true"><use href="#external"/></svg></a>
             <a href="Certifications.html"><svg aria-hidden="true"><use href="#cup"/></svg>Certificates<svg aria-hidden="true"><use href="#external"/></svg></a>

@@ -235,6 +235,7 @@ button { color: inherit; font: inherit; }
 }
 .menu-trigger[aria-expanded="true"] { background: var(--tinted-panel); color: var(--accent); }
 .site-brand {
+    position: relative;
     display: inline-flex;
     width: fit-content;
     align-items: center;
@@ -247,7 +248,21 @@ button { color: inherit; font: inherit; }
     text-decoration: none;
     letter-spacing: -.065em;
 }
-.site-brand img { width: 2rem; height: 2rem; object-fit: cover; border-radius: .55rem; }
+.site-brand img {
+    width: 2.375rem;
+    height: 2.375rem;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--line);
+}
+.site-brand:is(:hover, :focus-visible, [aria-current]) img {
+    box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
+}
+.site-brand .menu-star { left: 1.78rem; top: 1.54rem; }
+@media (prefers-reduced-motion: no-preference) {
+    .site-brand img { transition: box-shadow .18s ease, transform .18s ease; }
+    .site-brand:hover img { transform: rotate(-6deg); }
+}
 .brand-mark { color: var(--accent); }
 .site-menu { display: flex; flex-wrap: wrap; gap: .32rem; padding: 0; list-style: none; }
 .site-menu a, .header-github {
@@ -648,7 +663,7 @@ button { color: inherit; font: inherit; }
     margin-bottom: .85rem;
 }
 .section-heading h2 { font: 750 clamp(1.65rem, 3.2vw, 2.8rem)/1.1 var(--display); letter-spacing: -.055em; }
-.about-grid h2, .tama-heading { font: 800 clamp(2.05rem, 4.2vw, 3.4rem)/1.05 var(--display); letter-spacing: -.055em; }
+.tama-heading { font: 800 clamp(2.05rem, 4.2vw, 3.4rem)/1.05 var(--display); letter-spacing: -.055em; }
 .work-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) repeat(2, minmax(0, 1fr)); gap: .85rem; }
 .work-tile {
     position: relative;
@@ -778,20 +793,6 @@ button { color: inherit; font: inherit; }
 .spotlight-copy { align-self: center; padding: clamp(1.3rem, 4vw, 3.4rem); }
 .spotlight-copy h2 { color: var(--accent); font-size: clamp(2.1rem, 4.2vw, 4rem); line-height: 1.15; }
 .spotlight-copy p { max-width: 37ch; margin-top: .55rem; color: var(--muted); }
-
-.about-section { padding-block: var(--section-space); background: var(--paper-deep); }
-.about-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2rem; }
-.about-grid .text-link { margin-top: .45rem; }
-.about-profile { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; align-self: start; }
-.about-profile img { width: 5.2rem; height: 5.2rem; border-radius: .7rem; object-fit: cover; object-position: center 33%; }
-.about-list div {
-    display: grid;
-    grid-template-columns: minmax(6rem, .42fr) minmax(0, 1fr);
-    gap: .75rem;
-    padding-block: .85rem;
-    border-top: 1px solid var(--line);
-}
-.about-list dt { color: var(--muted); font-weight: 650; }
 
 .tama-section {
     padding-block: var(--section-space);
@@ -1170,7 +1171,7 @@ button { color: inherit; font: inherit; }
     .home-hero { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 1.4rem; }
     .hero-copy h1 { font-size: clamp(3.15rem, 7vw, 4.65rem); }
 }
-@media (max-width: 70rem) {
+@media (max-width: 64rem) {
     .nav-inner { gap: .35rem; }
     .nav-tools { margin-left: auto; }
     .menu-trigger { display: grid; order: 1; place-items: center; }
@@ -1232,7 +1233,7 @@ button { color: inherit; font: inherit; }
     .project-code { font-size: .87rem; }
     .project-actions .ico { width: 1.05rem; }
     .project-live { font-size: .9rem; padding-inline: .9rem; }
-    .home-hero, .about-grid, .gallery-grid,
+    .home-hero, .gallery-grid,
     .github-project-grid, .game-project, .certificates-grid { grid-template-columns: minmax(0, 1fr); }
     .home-hero { gap: 1.6rem; padding-block: 2.3rem 3.25rem; }
     .hero-copy h1 { font-size: clamp(3.8rem, 13vw, 5.65rem); }
@@ -1247,11 +1248,11 @@ button { color: inherit; font: inherit; }
     .work-tile-project { grid-column: 1 / -1; min-height: 12rem; }
     .work-tile-photo .work-tile-copy { padding: .65rem .85rem; }
     .work-tile-photo h3 { font-size: clamp(1.24rem, 4.5vw, 1.85rem); }
-    .about-grid { gap: 1rem; }
     .game-art { min-height: 13rem; }
 }
 @media (max-width: 23rem) {
-    .site-brand img { display: none; }
+    .site-wordmark { display: none; }
+    .site-brand { min-width: 44px; justify-content: center; }
     .project-actions { gap: .5rem; }
     .project-code { font-size: .81rem; }
     .chart { opacity: .28; }

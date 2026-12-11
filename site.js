@@ -3,7 +3,7 @@
         const menu = document.querySelector('.site-menu');
         const trigger = document.querySelector('.menu-trigger');
         if (!trigger) return;
-        const compact = matchMedia('(max-width: 70rem)');
+        const compact = matchMedia('(max-width: 64rem)');
 
         initStar(menu, compact);
 
@@ -37,7 +37,7 @@
     }
 
     function initStar(menu, compact) {
-        const current = menu.querySelector('[aria-current="page"]');
+        const current = menu.closest('nav').querySelector('[aria-current="page"]');
         const star = current?.querySelector('.menu-star');
         if (!star) return;
         const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -48,8 +48,13 @@
             const from = star.getBoundingClientRect();
             motion?.cancel();
             target = link;
-            const x = link.offsetLeft - current.offsetLeft;
-            const y = link.offsetTop - current.offsetTop;
+            // Profile's star starts on the avatar, outside the collapsible menu.
+            star.style.transform = 'none';
+            const origin = star.getBoundingClientRect();
+            const box = link.getBoundingClientRect();
+            const inset = parseFloat(getComputedStyle(document.documentElement).fontSize) * .92;
+            const x = link === current ? 0 : box.left + inset - origin.left - origin.width / 2;
+            const y = link === current ? 0 : box.top + (box.height - origin.height) / 2 - origin.top;
             star.style.transform = 'translate(' + x + 'px,' + y + 'px)';
             if (!animate || reduced.matches || !star.animate || !from.width) return;
 
@@ -80,7 +85,10 @@
             if (!menu.contains(event.relatedTarget)) move(current);
         });
         window.addEventListener('pageshow', () => move(current, false));
-        new ResizeObserver(() => move(current, false)).observe(menu);
+        new ResizeObserver(() => {
+            // Opening the mobile menu can immediately focus a link.
+            move(menu.contains(target) && target.getClientRects().length ? target : current, false);
+        }).observe(menu);
         reduced.addEventListener('change', () => move(target, false));
     }
 

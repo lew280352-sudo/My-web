@@ -32,7 +32,7 @@
 .stage { max-width: 90rem; margin: auto; container-type: inline-size; }
 .stage a { text-decoration: none; }
 .stage :focus-visible { outline-color: currentColor; outline-offset: 5px; }
-.stage svg:not(.word svg, .sky) { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.stage svg:not(.word svg, .sky, .platform) { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .poster {
     position: relative;
     isolation: isolate;
@@ -42,8 +42,8 @@
                 linear-gradient(125deg, var(--sky-edge), var(--sky-center) 50%, var(--sky-edge));
     display: grid;
     grid-template-columns: 31% 1fr 24%;
-    padding: 21cqw 7% 4cqw 6%;
-    min-height: 48.8cqw;
+    padding: 17cqw 7% 3.8cqw 6%;
+    min-height: max(42cqw, 27rem);
     align-items: center;
 }
 .poster::before {
@@ -55,7 +55,7 @@
     opacity: .14;
     z-index: -2;
 }
-.sky, .word, .portrait { position: absolute; pointer-events: none; }
+.sky, .word, .portrait-stage { position: absolute; pointer-events: none; }
 .sky { inset: 0; width: 100%; height: 100%; z-index: -1; }
 .sky g:first-child { mask-image: linear-gradient(90deg, transparent 25%, black 42%); }
 .sky g:last-child { color: var(--starlight); }
@@ -68,12 +68,32 @@
     stroke: currentColor;
     stroke-width: 3;
 }
+.portrait-stage {
+    inset: auto 32% 4% 32%;
+    height: min(87%, 444px);
+    display: grid;
+    justify-items: center;
+    align-items: end;
+}
+.portrait-stage::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 76%;
+    height: 8%;
+    border-radius: 50%;
+    border: 1px solid #ffffff87;
+    background: radial-gradient(ellipse, #10296580, #97cfff45 62%, #ffffff73);
+    box-shadow: 0 0 0 .5cqw #ffffff1a;
+}
+.platform { position: absolute; width: auto; height: 100%; aspect-ratio: 400 / 444; }
 .portrait {
-    width: 29%;
-    height: auto;
-    left: 36%;
-    top: 5%;
-    filter: drop-shadow(3px 0 #fffaf0) drop-shadow(-3px 0 #fffaf0) drop-shadow(0 -3px #fffaf0) drop-shadow(0 12px 24px #02134055);
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(2px 0 #fffaf0) drop-shadow(-2px 0 #fffaf0) drop-shadow(0 -2px #fffaf0) drop-shadow(0 2px #fffaf0) drop-shadow(0 9px 14px #02134055);
 }
 .bio, .diary { position: relative; }
 .kicker {
@@ -136,6 +156,52 @@
     .arrows span { display: none; }
     .arrows { gap: 2cqw; }
 }
+.profile-quote {
+    margin: 0 auto;
+    width: 88%;
+    text-align: center;
+    padding: clamp(1.85rem, 3.5cqw, 3.5rem) 0;
+    font: italic 500 clamp(1.5rem, 2.5cqw, 2.35rem)/1.25 Georgia, serif;
+    letter-spacing: -.032em;
+    text-wrap: balance;
+}
+.profile-quote p::before { content: "“"; }
+.profile-quote p::after { content: "”"; }
+.profile-quote strong, .profile-quote p::before, .profile-quote p::after { color: var(--sky-center); }
+.about-grid {
+    width: 88%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: 3cqw;
+    align-items: center;
+    border-block: 1px solid #15244930;
+    padding: 2.2cqw 0;
+}
+.about-profile { display: flex; gap: 2.3cqw; align-items: center; }
+.about-profile img {
+    width: min(15cqw, 11.5rem);
+    height: auto;
+    border: .4rem solid white;
+    border-radius: .45rem;
+    box-shadow: 0 5px 14px #16234626;
+    rotate: -4deg;
+}
+.about-profile h2 {
+    font: 800 clamp(1.75rem, 3.35cqw, 3.3rem)/1.1 var(--display);
+    letter-spacing: -.055em;
+}
+.about-list div { display: grid; grid-template-columns: minmax(7rem, 27%) 1fr; gap: 1rem; padding: .75rem 0; }
+.about-list div + div { border-top: 1px solid #15244926; }
+.about-list dt { font-weight: 650; color: var(--sky-edge); }
+.about-section a { color: var(--sky-center); text-decoration: underline; }
+@media (max-width: 56rem) {
+    .about-grid { grid-template-columns: 1fr; padding: 1.5rem 0 .7rem; width: 90%; gap: 1.25rem; }
+    .about-profile { gap: 1.5rem; }
+    .about-profile img { width: clamp(5.5rem, 20cqw, 8rem); border-width: .26rem; }
+    .about-profile h2 { font-size: clamp(2rem, 6cqw, 3rem); }
+    .about-list div { grid-template-columns: minmax(5.9rem, 28%) 1fr; gap: .6rem; font-size: .94rem; }
+}
 .jump { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.35cqw; width: 88%; margin: auto; padding: 2.2cqw 0 2.6cqw; }
 .jump a {
     display: flex;
@@ -162,17 +228,18 @@
     .arrows button:active { transform: scale(.92); }
 }
 @media (max-width: 50rem) {
-    .poster { grid-template-columns: 56% 36%; justify-content: space-between; padding: 90cqw 5% 6cqw; }
+    .poster { grid-template-columns: 56% 36%; justify-content: space-between; padding: 90cqw 5% 6cqw; min-height: 0; }
     .poster::before, .sky { height: 86cqw; }
     .poster::after { content: ""; position: absolute; inset: 80cqw 0 0; background: var(--page); clip-path: polygon(0 5cqw, 100% 0, 100% 100%, 0 100%); }
     .word { top: 2cqw; left: 3%; width: 94%; }
-    .portrait { width: 48%; left: 27%; top: 6cqw; }
+    .portrait-stage { inset: auto 20% auto; top: max(9cqw, calc(77cqw - 444px)); height: min(68cqw, 444px); }
     .bio, .diary { z-index: 1; color: var(--print); }
     .kicker, .bio h2 span { color: var(--sky-center); }
     .bio h2 { font-size: 7.6cqw; margin: 2cqw 0; }
     .bio p:not(.kicker) { font-size: clamp(.875rem, 3.55cqw, 1.125rem); line-height: 1.4; }
     .bio a { margin-top: 3cqw; font-size: clamp(.82rem, 3.25cqw, 1rem); padding-inline: .85em; gap: .45em; }
     .bio a:focus-visible { outline-color: var(--print); }
+    .profile-quote { padding-top: 1.4rem; }
     .diary { grid-column: 2; }
     .stack figure { padding: 1cqw 1cqw 0; }
     .stack img { aspect-ratio: 1; }
@@ -181,6 +248,6 @@
     .stack figcaption span:last-child, .arrows span, .jump a svg:last-child { display: none; }
     .arrows { margin-top: 4cqw; gap: 2cqw; }
     .arrows button:hover { background: #101d4415; }
-    .jump { width: 90%; gap: 2cqw; padding: 2cqw 0 6cqw; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .jump { width: 90%; gap: 2cqw; padding: 5cqw 0 6cqw; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .jump a { min-height: 18cqw; flex-direction: column; justify-content: center; font-size: clamp(.75rem, 3.3cqw, 1.2rem); gap: 1cqw; border-radius: 3cqw; padding: 2cqw; box-shadow: 0 3px #c7cbdb; }
 }
