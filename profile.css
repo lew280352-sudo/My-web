@@ -32,7 +32,7 @@
 .stage { max-width: 90rem; margin: auto; container-type: inline-size; }
 .stage a { text-decoration: none; }
 .stage :focus-visible { outline-color: currentColor; outline-offset: 5px; }
-.stage svg:not(.word svg, .sky, .portrait) { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.stage svg:not(.word svg, .sky, .portrait, .pet-link svg) { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .poster {
     --person: clamp(340px, 35cqw, 450px);
     isolation: isolate;
@@ -266,4 +266,69 @@
     .arrows button:hover { background: #101d4415; }
     .jump { width: 90%; gap: 2cqw; padding: 5cqw 0 6cqw; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .jump a { min-height: 18cqw; flex-direction: column; justify-content: center; font-size: clamp(.75rem, 3.3cqw, 1.2rem); gap: 1cqw; border-radius: 3cqw; padding: 2cqw; box-shadow: 0 3px #c7cbdb; }
+}
+
+/* A desktop shortcut to the two virtual pets below the poster. */
+.pet-link { display: none; }
+@media (min-width: 50.01rem) {
+    .pet-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: absolute;
+        width: 32cqw;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(var(--person) * .51 + 1.6cqw);
+        color: #191b35;
+        border-radius: 2cqw;
+        outline-color: white;
+        --fur: #ffb0c5;
+        --shade: #e9739a;
+    }
+    .pet-link svg { shape-rendering: crispEdges; }
+    .pet-link:focus-visible { outline-color: white; }
+    .buddy {
+        position: relative;
+        top: 4cqw;
+        width: 8cqw;
+        aspect-ratio: 30 / 25;
+        filter: drop-shadow(0 .34cqw 0 #10103540);
+        rotate: -10deg;
+    }
+    .kuri { --fur: #a9e5ff; --shade: #5b9ee1; scale: -1 1; top: 5.25cqw; rotate: 10deg; }
+    .pet-bubble {
+        display: grid;
+        place-items: center;
+        position: relative;
+        width: 13.7cqw;
+        height: 5.1cqw;
+        background: #fffdf3;
+        border: .3cqw solid #1b1b34;
+        box-shadow: 0 .34cqw 0 #1b1b34, inset 0 -.4cqw 0 #e7dcf1;
+        border-radius: 1.2cqw;
+    }
+    .pet-bubble::before {
+        content: "";
+        position: absolute;
+        top: calc(100% - .4cqw);
+        width: 1.15cqw;
+        height: 1.15cqw;
+        background: #e7dcf1;
+        transform: rotate(45deg);
+        border: solid #1b1b34;
+        border-width: 0 .3cqw .3cqw 0;
+        box-shadow: .22cqw .22cqw #1b1b34;
+    }
+    .lives { display: flex; gap: .7cqw; }
+    .lives svg { width: 2.45cqw; aspect-ratio: 13 / 12; }
+    .pet-invite { display: none; font: 800 1.2cqw/1.2 Consolas, monospace; }
+    .pet-link:is(:hover, :focus-visible) .lives { display: none; }
+    .pet-link:is(:hover, :focus-visible) .pet-invite { display: block; }
+}
+@media (min-width: 50.01rem) and (prefers-reduced-motion: no-preference) {
+    .buddy { animation: pet-hover 3.8s ease-in-out infinite alternate; transition: transform .18s; }
+    .kuri { animation-delay: -2.6s; }
+    .pet-link:is(:hover, :focus-visible) .buddy { transform: scale(1.1) translateY(-.4cqw); }
+    @keyframes pet-hover { to { translate: 0 -.75cqw; } }
 }

@@ -8,7 +8,7 @@
     <script src="theme.js?v=4"></script>
     <script src="site.js?v=profile2" defer></script>
     <link rel="stylesheet" href="mainstyle.css?v=profile2">
-    <link rel="stylesheet" href="profile.css?v=3">
+    <link rel="stylesheet" href="profile.css?v=4">
 </head>
 <body class="profile-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -40,7 +40,29 @@
 <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 <symbol id="images" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9" r="1.6"/><path d="m3 17 5-4 4 3 4-5 5 5"/></symbol>
 <symbol id="cup" viewBox="0 0 24 24"><path d="M7 3h10v7a5 5 0 1 1-10 0zM7 6H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4M12 15v6m-5 0h10"/></symbol>
-<symbol id="game" viewBox="0 0 24 24"><path d="M7 6h10c2 0 3 2 3.5 4l1.4 7c.4 2.6-2.2 3.5-3.6 2L15 16H9l-3.3 3c-1.4 1.5-4 .6-3.6-2l1.4-7C4 8 5 6 7 6ZM6 11h4m-2-2v4m7-1h.1M18 10h.1"/></symbol></svg>
+<symbol id="game" viewBox="0 0 24 24"><path d="M7 6h10c2 0 3 2 3.5 4l1.4 7c.4 2.6-2.2 3.5-3.6 2L15 16H9l-3.3 3c-1.4 1.5-4 .6-3.6-2l1.4-7C4 8 5 6 7 6ZM6 11h4m-2-2v4m7-1h.1M18 10h.1"/></symbol>
+<symbol id="companion" viewBox="0 0 30 25">
+    <g fill="#17182f">
+        <path d="M8 3h3v1h2v1h2v1h4V5h2V4h2V3h3v5h1v4h1v5h-1v2h-2v1h-1v3h-4v-1h-6v1h-4v-2H7v-1H5v-1H3v-2H2v-5h1v-1h3v1h1v4h1v-3h1V9H8Z"/>
+        <path d="M1 12h1v4H1z"/>
+    </g>
+    <path fill="var(--fur)" d="M9 4h2v1h2v1h2v1h4V6h2V5h2V4h2v5h1v3h1v5h-1v1h-2v1H12v-1h-2v-2H9v-3h1V9H9Z"/>
+    <path fill="var(--shade)" d="M10 10h1v4h-1zM10 15h2v2h3v1h8v-1h2v-1h2v1h-1v1h-2v1H12v-1h-2zM14 7h2v2h-2zM18 7h2v2h-2z"/>
+    <path fill="#fff9ea" d="M10 5h1v1h1v1h1v1h-3zM24 5v3h-3V7h1V6h1V5zM14 14h2v-1h5v1h3v3h-2v1h-7v-1h-2v-2h1z"/>
+    <path fill="#22182e" d="M13 11h2v3h-2zM22 11h2v3h-2zM17 14h3v1h-1v1h-1v-1h-1z"/>
+    <path fill="#ff8194" d="M11 14h3v1h-3zM23 14h3v1h-3z"/>
+    <path fill="var(--fur)" d="M3 12h3v5h3v-1h1v2h2v1h3v2h-2v1h-2v-2H7v-1H5v-1H4v-2H3zM21 20h2v2h-2z"/>
+    <path fill="#fff9ea" d="M3 12h3v2H3zM11 21h2v1h-2zM21 21h2v1h-2z"/>
+    <path fill="#ffc544" d="M16 19h3v2h-3z"/>
+    <path fill="white" d="M11 9h2v1h-2zM13 8h1v1h-1zM16 19h1v1h-1z"/>
+</symbol>
+<symbol id="life" viewBox="0 0 13 12">
+    <path fill="#381731" d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1z"/>
+    <path fill="#ff536a" d="M2 1h3v1h1v1h1V2h1V1h3v1h1v4h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V2h1z"/>
+    <path fill="#ba2855" d="M11 3h1v3h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9h2V8h1V7h1V6h1V5h1z"/>
+    <path fill="#fff6cc" d="M2 3h1V2h2v1H4v1H3v1H2z"/>
+</symbol>
+</svg>
         <div class="stage">
             <section class="poster" aria-label="About Lew">
                 <div class="sky-panel">
@@ -50,6 +72,14 @@
                     <g color="#ffc265"><use href="#spark" x="1308" y="336" width="42" height="42"/><use href="#spark" x="1260" y="566" width="47" height="47"/><use href="#spark" x="376" y="284" width="24" height="24"/></g>
                     </svg>
                     <h1 class="word" aria-label="Profile"><svg viewBox="0 0 1200 220" aria-hidden="true"><text x="0" y="191" textLength="1190" lengthAdjust="spacingAndGlyphs">PROFILE</text></svg></h1>
+                    <a class="pet-link" href="#pets" aria-label="Meet Mochi and Kuri, my virtual pets">
+                        <svg class="buddy mochi" aria-hidden="true"><use href="#companion"/></svg>
+                        <span class="pet-bubble" aria-hidden="true">
+                            <span class="lives"><svg><use href="#life"/></svg><svg><use href="#life"/></svg><svg><use href="#life"/></svg></span>
+                            <span class="pet-invite">Meet my pets ↓</span>
+                        </span>
+                        <svg class="buddy kuri" aria-hidden="true"><use href="#companion"/></svg>
+                    </a>
                 </div>
                 <div class="bio">
                     <p class="kicker">Kantniti Saksriyuttana</p>
