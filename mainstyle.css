@@ -850,7 +850,7 @@ button { color: inherit; font: inherit; }
 .counter-sep { width: 1rem; height: 1px; background: var(--line); }
 .dots {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     width: min(100%, 24rem);
     gap: .4rem;
 }
@@ -1129,6 +1129,9 @@ button { color: inherit; font: inherit; }
     .home-hero { gap: 1.6rem; padding-block: 2.3rem 3.25rem; }
     .hero-copy h1 { font-size: clamp(3.8rem, 13vw, 5.65rem); }
     .map-scene { min-height: min(11rem, 52vw); }
+    .gallery-grid { gap: .85rem; }
+    .maincontent-info { display: contents; }
+    .dots { order: 1; }
     .project-spotlight { grid-template-columns: minmax(0, 1fr); }
     .mandarin-art { border-radius: var(--radius) var(--radius) 0 0; min-height: 11rem; }
     .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

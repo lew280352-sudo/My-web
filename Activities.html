@@ -8,7 +8,7 @@
     <script src="theme.js?v=4"></script>
     <script src="site.js?v=4" defer></script>
     <script src="showcase.js?v=rooftop" defer></script>
-    <link rel="stylesheet" href="mainstyle.css?v=rooftop">
+    <link rel="stylesheet" href="mainstyle.css?v=camp">
 </head>
 <body class="work-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -20,7 +20,7 @@
             </a>
             <ul class="site-menu">
             <li><a href="index.html?v=rooftop">Home</a></li>
-            <li><a href="Activities.html?v=rooftop" aria-current="page">Activities</a></li>
+            <li><a href="Activities.html?v=camp" aria-current="page">Activities</a></li>
             <li><a href="Certifications.html?v=rooftop">Certifications</a></li>
             <li><a href="Education.html?v=rooftop">Education</a></li>
             <li><a href="Transcript.html?v=rooftop">Transcript</a></li>
@@ -35,7 +35,7 @@
     <header class="page-intro shell">
         <div>
             <h1>Projects and activities</h1>
-            <p>Browse my coding projects or see photos from A-Math and robotics events.</p>
+            <p>Explore my coding projects and photos from camp, volunteer teaching, A-Math, and robotics.</p>
         </div>
         <nav class="activity-shortcuts" aria-label="Browse work by category">
             <a href="#Projects">GitHub projects</a>
@@ -119,14 +119,14 @@
 
                 <!-- ส่วนข้อความเยื้องซ้าย -->
                 <div class="maincontent-info">
-                    <h3 class="slide-title" id="slide-title">A-Math at the 2025 Ongkharak Games</h3>
-                    <p class="slide-desc" id="slide-desc">I competed in A-Math at the 48th Demonstration School Games, the Ongkharak Games. The event ran from 18 to 24 December 2025 at Srinakharinwirot University Ongkharak Demonstration School in Nakhon Nayok.</p>
+                    <h3 class="slide-title" id="slide-title">POSN Computer Science Camp 1</h3>
+                    <p class="slide-desc" id="slide-desc">I qualified for Camp 1 of the POSN Computer Science Olympiad program.</p>
                     <!-- Counter -->
                     <div class="slide-counter" aria-live="polite" aria-atomic="true">
                         <span id="current-num">01</span>
                         <span class="counter-sep"></span>
-                        <span id="total-num">08</span>
-                        <span class="sr-only" id="slide-announcement">A-Math at the 2025 Ongkharak Games</span>
+                        <span id="total-num">10</span>
+                        <span class="sr-only" id="slide-announcement">POSN Computer Science Camp 1</span>
                     </div>
                     <!-- Dots -->
                     <div class="dots" id="dots" role="group" aria-label="Select an activity photo"></div>
@@ -135,8 +135,14 @@
                 <!-- Carousel -->
                 <div class="carousel-wrap">
                     <div class="carousel-track" id="carousel-track">
-                        <div class="carousel-slide active" data-title="A-Math at the 2025 Ongkharak Games" data-description="I competed in A-Math at the 48th Demonstration School Games, the Ongkharak Games. The event ran from 18 to 24 December 2025 at Srinakharinwirot University Ongkharak Demonstration School in Nakhon Nayok." data-source="https://nakhonnayok.prd.go.th/th/content/category/detail/id/57/iid/444117">
-                            <img src="lew.jpg" alt="A-Math at the 48th Demonstration School Games, the 2025 Ongkharak Games" width="1108" height="1477">
+                        <div class="carousel-slide active" id="POSN" data-title="POSN Computer Science Camp 1" data-description="I qualified for Camp 1 of the POSN Computer Science Olympiad program.">
+                            <img src="assets/activities/posn-camp-1.webp" alt="Lew holding a certificate behind the POSN Camp 1 sign" width="1567" height="1045" loading="lazy">
+                        </div>
+                        <div class="carousel-slide" id="MaeChaem" data-title="Volunteer teaching in Mae Chaem" data-description="I volunteered to teach students during a study visit to Srinakharinwirot University’s Somdet Ya Learning Community Demonstration School in Mae Chaem.">
+                            <img src="assets/activities/mae-chaem.webp" alt="Lew in a red shirt beside the school entrance sign in Mae Chaem" width="1706" height="960" loading="lazy">
+                        </div>
+                        <div class="carousel-slide" data-title="A-Math at the 2025 Ongkharak Games" data-description="I competed in A-Math at the 48th Demonstration School Games, the Ongkharak Games. The event ran from 18 to 24 December 2025 at Srinakharinwirot University Ongkharak Demonstration School in Nakhon Nayok." data-source="https://nakhonnayok.prd.go.th/th/content/category/detail/id/57/iid/444117">
+                            <img src="lew.jpg" alt="A-Math at the 48th Demonstration School Games, the 2025 Ongkharak Games" width="1108" height="1477" loading="lazy">
                         </div>
                         <div class="carousel-slide" id="AMath" data-title="A-Math match" data-description="An A-Math match. Players use tiles to build equations on the board.">
                             <img src="assets/activities/amath-match.jpg" alt="A-Math match" width="1108" height="1477" loading="lazy">
@@ -253,7 +259,6 @@
             thumbnail.src = slide.querySelector('img').getAttribute('src');
             thumbnail.alt = '';
             thumbnail.loading = 'lazy';
-            thumbnail.decoding = 'async';
             dot.appendChild(thumbnail);
             dot.setAttribute('aria-label', 'Photo ' + (index + 1) + ' (' + slide.dataset.title + ')');
             dot.addEventListener('click', () => goTo(index));
@@ -292,7 +297,12 @@
             const index = slides.findIndex(slide => slide.id && '#' + slide.id === window.location.hash);
             if (index === -1) return;
             goTo(index);
-            document.getElementById('Activities').scrollIntoView();
+            const heading = document.getElementById('gallery-title');
+            // Wait for the browser's initial fragment jump before aligning the caption.
+            if (document.readyState === 'complete') heading.scrollIntoView();
+            else window.addEventListener('load', () => {
+                if (slides[current] === slides[index] && location.hash === '#' + slides[index].id) heading.scrollIntoView();
+            }, { once: true });
         }
 
         goTo(0);
