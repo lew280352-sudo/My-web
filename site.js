@@ -12,6 +12,7 @@
                 card.hidden = category !== 'all' && category !== card.dataset.category;
                 if (!card.hidden) visible++;
             });
+            if (!count) return;
             const item = count.dataset.item;
             count.textContent = 'Showing ' + visible + ' ' + item + (visible === 1 ? '' : 's');
         }

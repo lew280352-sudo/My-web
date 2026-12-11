@@ -1048,7 +1048,7 @@ button { color: inherit; font: inherit; }
 .certificate-section h1 { margin-bottom: .55rem; }
 .certificates-heading { margin-bottom: 1.55rem; }
 .certificates-heading p, .record-section p { max-width: 55ch; color: var(--muted); }
-.certificates-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.certificates-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .certificate-card {
     display: flex;
     flex-direction: column;
@@ -1057,19 +1057,11 @@ button { color: inherit; font: inherit; }
     border-radius: var(--radius);
     background: var(--paper-light);
 }
-.certificate-feature {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-    background: var(--tinted-panel);
-}
 .certificate-preview { display: block; border-radius: var(--radius); background: var(--dark-alt); padding: clamp(.75rem, 2.5vw, 1.5rem); }
 .certificate-preview img { width: 100%; height: auto; aspect-ratio: 1.414 / 1; object-fit: contain; }
 .certificate-preview:hover { background: var(--tinted-panel); }
 .certificate-info { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: clamp(1rem, 2.5vw, 1.65rem); }
 .certificate-info h2 { margin-bottom: .45rem; font-size: 1.2rem; line-height: 1.45; }
-.certificate-feature .certificate-info { justify-content: center; padding: clamp(1.15rem, 4vw, 3rem); }
-.certificate-feature h2 { font-size: clamp(1.45rem, 3.1vw, 2.3rem); }
 .certificate-date { margin-block: .65rem .35rem; font-size: .88rem; }
 .certificate-link { display: inline-flex; min-height: 44px; align-items: center; margin-top: auto; font-weight: 650; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -1108,7 +1100,6 @@ button { color: inherit; font: inherit; }
 @media (max-width: 57rem) {
     .home-hero { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 1.4rem; }
     .hero-copy h1 { font-size: clamp(3.15rem, 7vw, 4.65rem); }
-    .certificates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 68rem) {
     :root { --toolbar-offset: 8.2rem; }
@@ -1125,7 +1116,7 @@ button { color: inherit; font: inherit; }
     .nav-tools { gap: .2rem; }
     .theme-trigger { gap: .3rem; padding-inline: .42rem; }
     .home-hero, .about-grid, .gallery-grid,
-    .github-project-grid, .game-project, .certificates-grid, .certificate-feature { grid-template-columns: minmax(0, 1fr); }
+    .github-project-grid, .game-project, .certificates-grid { grid-template-columns: minmax(0, 1fr); }
     .home-hero { gap: 1.6rem; padding-block: 2.3rem 3.25rem; }
     .hero-copy h1 { font-size: clamp(3.8rem, 13vw, 5.65rem); }
     .map-scene { min-height: min(11rem, 52vw); }
