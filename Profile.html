@@ -8,7 +8,7 @@
     <script src="theme.js?v=4"></script>
     <script src="site.js?v=profile2" defer></script>
     <link rel="stylesheet" href="mainstyle.css?v=profile2">
-    <link rel="stylesheet" href="profile.css?v=2">
+    <link rel="stylesheet" href="profile.css?v=3">
 </head>
 <body class="profile-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -43,23 +43,13 @@
 <symbol id="game" viewBox="0 0 24 24"><path d="M7 6h10c2 0 3 2 3.5 4l1.4 7c.4 2.6-2.2 3.5-3.6 2L15 16H9l-3.3 3c-1.4 1.5-4 .6-3.6-2l1.4-7C4 8 5 6 7 6ZM6 11h4m-2-2v4m7-1h.1M18 10h.1"/></symbol></svg>
         <div class="stage">
             <section class="poster" aria-label="About Lew">
-                <svg class="sky" aria-hidden="true" viewBox="0 0 1400 680" preserveAspectRatio="none">
-                <g fill="none" stroke="white" opacity=".4"><ellipse cx="713" cy="368" rx="780" ry="180" transform="rotate(-16 713 368)"/><ellipse cx="713" cy="368" rx="706" ry="302" transform="rotate(24 713 368)" stroke-dasharray="3 9"/></g>
-                <g color="#fff"><use href="#spark" x="52" y="320" width="27" height="27"/><use href="#spark" x="1230" y="268" width="23" height="23"/><use href="#spark" x="914" y="286" width="38" height="38"/><use href="#spark" x="1295" y="26" width="20" height="20"/><use href="#spark" x="240" y="591" width="14" height="14"/><use href="#spark" x="989" y="581" width="28" height="28"/><use href="#spark" x="429" y="328" width="32" height="32"/></g>
-                <g color="#ffc265"><use href="#spark" x="1308" y="336" width="42" height="42"/><use href="#spark" x="1260" y="566" width="47" height="47"/><use href="#spark" x="376" y="284" width="24" height="24"/></g>
-                </svg>
-                <h1 class="word" aria-label="Profile"><svg viewBox="0 0 1200 220" aria-hidden="true"><text x="0" y="191" textLength="1190" lengthAdjust="spacingAndGlyphs">PROFILE</text></svg></h1>
-                <div class="portrait-stage">
-                    <svg class="platform" aria-hidden="true" viewBox="0 0 400 444">
-                        <g stroke="#fff" stroke-linejoin="round" stroke-width="1.5">
-                            <path fill="var(--sky-center)" d="M183 345l74 35v53l-74-35z"/>
-                            <path fill="var(--sky-edge)" d="M257 380l57-19v53l-57 19z"/>
-                            <path fill="var(--sky-light)" d="M183 345l57-19 74 35-57 19z"/>
-                        </g>
-                        <path fill="none" stroke="var(--starlight)" stroke-width="3" d="M190 357l60 28m14 0 43-14"/>
-                        <use href="#spark" x="272" y="381" width="26" height="26" color="var(--starlight)" stroke="none"/>
+                <div class="sky-panel">
+                    <svg class="sky" aria-hidden="true" viewBox="0 0 1400 680" preserveAspectRatio="none">
+                    <g fill="none" stroke="white" opacity=".4"><ellipse cx="713" cy="368" rx="780" ry="180" transform="rotate(-16 713 368)"/><ellipse cx="713" cy="368" rx="706" ry="302" transform="rotate(24 713 368)" stroke-dasharray="3 9"/></g>
+                    <g color="#fff"><use href="#spark" x="52" y="320" width="27" height="27"/><use href="#spark" x="1230" y="268" width="23" height="23"/><use href="#spark" x="914" y="286" width="38" height="38"/><use href="#spark" x="1295" y="26" width="20" height="20"/><use href="#spark" x="240" y="591" width="14" height="14"/><use href="#spark" x="989" y="581" width="28" height="28"/><use href="#spark" x="429" y="328" width="32" height="32"/></g>
+                    <g color="#ffc265"><use href="#spark" x="1308" y="336" width="42" height="42"/><use href="#spark" x="1260" y="566" width="47" height="47"/><use href="#spark" x="376" y="284" width="24" height="24"/></g>
                     </svg>
-                    <img class="portrait" src="assets/lew-mae-chaem.webp" width="495" height="1335" fetchpriority="high" alt="Lew in his red school shirt in Mae Chaem">
+                    <h1 class="word" aria-label="Profile"><svg viewBox="0 0 1200 220" aria-hidden="true"><text x="0" y="191" textLength="1190" lengthAdjust="spacingAndGlyphs">PROFILE</text></svg></h1>
                 </div>
                 <div class="bio">
                     <p class="kicker">Kantniti Saksriyuttana</p>
@@ -80,10 +70,44 @@
                         <button type="button" aria-label="Next photo"><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></button>
                     </div>
                 </aside>
+                <blockquote class="profile-quote">
+                    <p class="sr-only">It’s going to happen because I am going to make it happen.</p>
+                    <div class="quote-start" aria-hidden="true">
+                        <span>“It’s going to happen</span>
+                        <strong>because</strong>
+                    </div>
+                    <div class="quote-end" aria-hidden="true">
+                        <strong>going</strong>
+                        <span>to make it happen.”</span>
+                    </div>
+                    <svg class="portrait" role="img" aria-label="Lew sitting on the edge of the poster, with one leg forming the letter I and his other foot on the word going." viewBox="48 -10 660 1820">
+                        <defs>
+                            <clipPath id="lew-silhouette">
+                                <path clip-rule="evenodd" d="M280 231 L281 207 Q253 210 247 170 Q245 159 260 162
+                                    C251 141 237 109 247 82 Q252 58 273 50
+                                    Q294 35 317 34 Q339 29 359 33 Q386 34 404 48
+                                    C435 70 441 108 427 150 Q448 150 430 186 L413 198 L400 236
+                                    L407 259 Q425 280 491 309 Q542 322 552 383 L589 469 L599 510
+                                    L568 523 L562 548 Q619 735 624 797 L635 853 L667 925
+                                    Q710 966 679 1045 L584 1304 L526 1281 L522 1318 L540 1341 L557 1350
+                                    L586 1418 Q639 1446 628 1470 Q612 1521 531 1491 Q502 1480 466 1430
+                                    L385 1388 Q344 1349 409 1297 L444 1285 L458 1251 L469 1254
+                                    Q505 1129 529 1029 L392 925 L376 925 Q338 1014 326 1106
+                                    Q323 1202 295 1282 L275 1585 L245 1600 L220 1656 Q219 1677 222 1717
+                                    Q215 1778 146 1792 Q82 1809 106 1723 L159 1615
+                                    Q147 1564 157 1475 Q138 1351 162 1232 L146 897 L143 879
+                                    L147 844 Q143 800 134 758 L155 596 L96 619 Q47 634 80 502
+                                    L117 355 Q128 305 164 297 L245 264 Z
+                                    M495 519 L509 559 Q524 591 534 666 L575 801 L566 814 L521 781
+                                    L517 746 L469 704 L480 666 Z"/>
+                            </clipPath>
+                        </defs>
+                        <g clip-path="url(#lew-silhouette)">
+                            <image href="assets/activities/mae-chaem.webp" x="-1640" y="-1880" width="6824" height="3840"/>
+                        </g>
+                    </svg>
+                </blockquote>
             </section>
-            <blockquote class="profile-quote">
-                <p>It’s going to happen because <strong>I am going to make it happen.</strong></p>
-            </blockquote>
             <section class="about-section" aria-labelledby="about-title">
                 <div class="about-grid">
                     <div class="about-profile">
