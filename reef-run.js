@@ -232,8 +232,29 @@
         ctx.restore();
     }
     // Cache the reef and the tunnel as a small, fixed pixel-art backdrop.
-    let reef;
+    let reef, reefGlass;
     function paintSea() {
+        // Use the last row of the metal rim to define the opening, at canvas resolution.
+        const span = Math.max(130, W * .44);
+        const rimAt = x => -31 + Math.pow(Math.abs(x - W / 2) / span, 2.8) * 54;
+        const glassTop = x => Math.max(0, Math.round(rimAt(x) + 13) + 1);
+        reefGlass = new Path2D();
+        let top = glassTop(0);
+        reefGlass.moveTo(0, top);
+        for (let x = 1; x < W; x++) {
+            const nextTop = glassTop(x);
+            if (nextTop === top) continue;
+            reefGlass.lineTo(x, top);
+            reefGlass.lineTo(x, nextTop);
+            top = nextTop;
+        }
+        reefGlass.lineTo(W, top);
+        reefGlass.lineTo(W, floor - 1);
+        reefGlass.lineTo(0, floor - 1);
+        reefGlass.closePath();
+        rect(0, 0, W, H, '#091e3d');
+        ctx.save();
+        ctx.clip(reefGlass);
         let seed = 121;
         const rnd = () => (seed = seed*16807%2147483647)/2147483647;
         const dirty=score<=9000;
@@ -255,18 +276,6 @@
                     line(x,y-h*.5,x-4,y-h*.85,2,col);
                     line(x,y-h*.3,x+4,y-h*.6,2,col);
                 }
-            }
-        }
-        // Curved metal ribs frame the glass, with the play lane kept clear.
-        const span = Math.max(130,W*.44);
-        for(let x=0; x<W; x++) {
-            const d=Math.abs(x-W/2)/span;
-            const y=-31+Math.pow(d,2.8)*54;
-            if(y>-18) {
-                rect(x,y-100,1,110,'#091e3d');
-                rect(x,y+5,1,4,'#20466c');
-                rect(x,y+10,1,3,'#061c37');
-                rect(x,y+13,1,1,'#7cdfec');
             }
         }
         for (let i=0;i<W/9;i++) {
@@ -292,6 +301,15 @@
             for(let i=0;i<W/5;i++)rect(rnd()*W,rnd()*12,3+rnd()*14,2,'#deeb3b80');
         }
         for(let i=0;i<130;i++) rect(rnd()*W,rnd()*floor,1,1,'#ccffff59');
+        ctx.restore();
+        // Draw the trim on top of the tunnel wall, just outside the glass opening.
+        for (let x = 0; x < W; x++) {
+            const y = rimAt(x);
+            if (y <= -14) continue;
+            rect(x,y+5,1,4,'#20466c');
+            rect(x,y+10,1,3,'#061c37');
+            rect(x,y+13,1,1,'#7cdfec');
+        }
         rect(0,floor-1,W,3,'#c0fff1'); rect(0,floor+2,W,2,'#32adbe');
         rect(0,floor+4,W,H-floor-4,'#091a36');
         rect(0,floor+6,W,6,'#23486b');rect(0,floor+13,W,1,'#43738b');
@@ -300,6 +318,8 @@
     }
     function ocean(travel, clock) {
         ctx.drawImage(reef,0,0);
+        ctx.save();
+        ctx.clip(reefGlass);
         const drift=motion.matches?0:clock;
         const tide=motion.matches?0:travel*.07;
         for(let i=0;i<16;i++){
@@ -317,6 +337,7 @@
             rect(x,y,1,2,'#b8ffffaa');rect(x+1,y-1,2,1,'#b8ffffaa');
             rect(x+3,y,1,2,'#9cfcff68');rect(x+1,y+2,2,1,'#9cfcff68');
         }
+        ctx.restore();
         for(let x=-(travel%36);x<W;x+=36){
             rect(x,floor+3,2,9,'#081d39');rect(x+5,floor+8,8,2,'#78fff2');
             rect(x+3,floor+16,31,8,'#122c4b');
