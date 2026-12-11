@@ -261,15 +261,23 @@ button { color: inherit; font: inherit; }
     font-size: .88rem;
     text-decoration: none;
 }
-.site-menu a:hover { background: var(--tinted-panel); color: var(--ink); }
-.site-menu a[aria-current="page"] { color: var(--ink); font-weight: 700; }
-.site-menu a[aria-current="page"]::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    transform: rotate(45deg);
-    background: var(--accent);
-    margin-right: .5rem;
+.site-menu a {
+    position: relative;
+    padding-inline: 1.78rem .62rem;
+    font-weight: 600;
+}
+.site-menu a:is(:hover, :focus-visible) { background: var(--tinted-panel); color: var(--ink); }
+.site-menu a[aria-current="page"] { color: var(--accent); }
+.menu-star {
+    position: absolute;
+    z-index: 1;
+    left: .36rem;
+    top: calc(50% - .56rem);
+    width: 1.12rem;
+    height: 1.12rem;
+    pointer-events: none;
+    color: var(--accent);
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 55%, transparent));
 }
 .header-github { gap: .25rem; color: var(--ink); font-weight: 650; }
 .header-github:hover { background: var(--tinted-panel); }
@@ -1175,6 +1183,13 @@ button { color: inherit; font: inherit; }
         box-shadow: 0 12px 30px #0004;
     }
     .menu-trigger:not([hidden]) + .site-menu.open { display: grid; }
+    @media (prefers-reduced-motion: no-preference) {
+        .site-menu.open .menu-star { animation: star-entry .32s ease-out; }
+        @keyframes star-entry {
+            from { translate: 0 -1.2rem; opacity: 0; }
+            to { translate: 0 0; opacity: 1; }
+        }
+    }
     .site-menu a { width: 100%; justify-content: flex-start; min-height: 46px; font-size: 1rem; }
     .nav-inner:has(.menu-trigger[hidden]) { flex-wrap: wrap; }
     .menu-trigger[hidden] + .site-menu { order: 1; width: 100%; }
