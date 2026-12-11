@@ -325,9 +325,12 @@
     }
     const wrap=(n,width)=>((n%width)+width)%width;
     function whale(t,dirty){
-        const x=Math.round(W*.55+Math.sin(t*.26+.5)*W*.22),y=Math.round(36+5*Math.sin(t*.85));
+        const phase=t*.26+.5;
+        const x=Math.round(W*.55+Math.sin(phase)*W*.22),y=Math.round(36+5*Math.sin(t*.85));
         const flick=Math.round(Math.sin(t*1.55)*7);
         ctx.save();ctx.translate(x,y);
+        // Face along the horizontal velocity, including the return trip.
+        if(Math.cos(phase)<0)ctx.scale(-1,1);
         const skin=dirty?'#113b3a':'#0a5277';
         poly(skin,-40,0,-64,-10+flick,-57,1+flick,-64,12+flick,-40,7,-22,9,-17,-3);
         poly(skin,-44,1,-18,-7,-12,-15,-6,-10,-4,-7,20,-13,43,-11,54,-6,57,4,49,12,30,16,3,15,-23,9,-44,7);
@@ -440,7 +443,6 @@
         }
         if(zone.scene==='reef')paintSea();
         else paintLandscape();
-        animateSound(true);
     }
     function sceneryGradient(colors, height=floor){
         const g=ctx.createLinearGradient(0,0,0,height);
@@ -497,15 +499,27 @@
                 rect(0,74,W,12,'#766968');
                 for(let i=0;i<W;i+=4)rect(i,72+rand()*3,5,3,['#382f43','#ba8a58','#635365'][i%3]);
             }else{
-                const boatX=W*.38;
+                const boatX=W*(world ? .68 : .38);
                 poly('#fbfaf1',boatX,56,boatX,86,boatX-19,86);
                 poly('#fd835f',boatX+2,63,boatX+2,86,boatX+16,86);
                 poly('#24416b',boatX-21,88,boatX+18,88,boatX+11,93,boatX-14,93);
                 if(world){
-                    for(let j=0;j<14;j++){
-                        const x=j*15,y=99+j*1.2;
-                        rect(x,y,16,43,'#328b60');rect(x,y,16,3,'#b0dc57');
-                        if(j%3===0) tree(x+6,y,12+rand()*10);
+                    // A grassy bank tapers into sand, then into a continuous foreground.
+                    const bank=x=>Math.round(99+34*(1-Math.cos(Math.PI*Math.min(1,x/(W*.56))))/2
+                        +2*Math.sin(x*.046));
+                    for(let x=0;x<W;x+=2){
+                        const y=bank(x);
+                        rect(x,y-3,2,floor-y+4,'#f9de93');
+                        rect(x,y,2,floor-y+1,'#328b60');
+                        rect(x,y,2,3,'#acdc60');
+                        if(rand()<.24)rect(x,y+3,2,2,'#5fa952');
+                    }
+                    for(let x=9;x<W*.43;x+=Math.round(W*.081)){
+                        tree(x,bank(x)+1,15+rand()*10);
+                    }
+                    for(let i=0;i<W/12;i++){
+                        const x=rand()*W*.35,y=bank(x)+6+rand()*10;
+                        rect(x,y,2,2,i%3?'#ffcf68':'#fff1d6');
                     }
                 }
             }
@@ -533,8 +547,9 @@
                 for(let i=0;i<W/3;i++)rect(rand()*W,115+rand()*20,5,2,['#bb8c5d','#724a36','#4a3735'][i%3]);
             }
         }
-        const tile=sky?'#cec7ff':sea||world?'#54eee2':'#9cbe6c';
-        rect(0,floor-1,W,3,tile);rect(0,floor+2,W,26,sky?'#373062':sea||world?'#143549':'#443548');
+        if(sky)buildSky();
+        const tile=world?'#b8e377':sky?'#cec7ff':sea?'#54eee2':'#9cbe6c';
+        rect(0,floor-1,W,3,tile);rect(0,floor+2,W,26,sky?'#373062':world?'#205642':sea?'#143549':'#443548');
         rect(0,floor+5,W,2,'#ffffff3a');
         for(let i=0;i<W;i+=12)rect(i,floor+12+rand()*10,6,2,'#ffffff1a');
         backdrop=document.createElement('canvas');backdrop.width=W;backdrop.height=H;
@@ -581,50 +596,62 @@
             rect(x,y,4+i%3,2,c[i%3]);rect(x+3,y+Math.sin(t*3+i)*2,2,2,c[i%3]);
         }
     }
-    function puff(x,y,r,color){
-        for(let i=-4;i<=4;i++){
-            const d=Math.round(Math.sqrt(21-i*i)*r/4.6);
-            rect(x-d,y+i*r/4,d*2,Math.ceil(r/4)+1,color);
+    // Bake the pixel clusters once. Each moving layer then costs one blit per puff.
+    let smokeSprites,cloudStrip,haze;
+    function buildSky(){
+        if(!smokeSprites){
+            const stamp=(width,height,paint)=>{
+                const tile=document.createElement('canvas');
+                tile.width=width;tile.height=height;
+                const brush=tile.getContext('2d');
+                const puff=(x,y,r,color)=>{
+                    brush.fillStyle=color;
+                    for(let i=-4;i<=4;i++){
+                        const d=Math.round(Math.sqrt(21-i*i)*r/4.6);
+                        brush.fillRect(x-d,Math.round(y+i*r/4),d*2,Math.ceil(r/4)+1);
+                    }
+                };
+                paint(puff,brush);
+                return tile;
+            };
+            smokeSprites=['#383441','#23202b','#10121b'].map((dark,layer)=>
+                stamp(80,80,puff=>{
+                    puff(40,40,27,['#665761','#433c4c','#262632'][layer]);
+                    puff(36,46,24,dark);puff(55,43,15,dark);puff(28,46,13,dark);
+                }));
+            cloudStrip=stamp(144,H-floor+5,(puff,brush)=>{
+                brush.fillStyle='#fff8ef';brush.fillRect(0,8,144,30);
+                for(let x=-48;x<=144;x+=48){
+                    puff(x,18,16,'#fff8ef');puff(x+22,21,16,'#fff8ef');
+                    puff(x+3,32,15,'#c5daef');puff(x+25,35,16,'#c5daef');
+                    brush.fillStyle='#96bad9';brush.fillRect(x+8,24,10,2);
+                    brush.fillRect(x+21,24,4,2);
+                }
+            });
         }
+        haze=ctx.createLinearGradient(0,72,0,floor);
+        haze.addColorStop(0,'#98849b00');haze.addColorStop(1,'#afa3b688');
     }
     function skyway(t,dirty){
         if(dirty){
-            // Distinct layers of soot rolling across open air, farthest first.
             for(let layer=0;layer<3;layer++){
-                const span=W+140;
-                const dark=['#383441','#23202b','#10121b'][layer];
-                const mid=['#665761','#433c4c','#262632'][layer];
-                const count=Math.ceil(span/32);
+                const span=W+140,count=Math.ceil(span/32);
                 for(let i=0;i<count;i++){
                     const phase=i*4.65+layer*2.4;
                     const x=wrap(span*i/count-t*(8+layer*7)+layer*93,span)-70;
                     const y=18+layer*37+18*Math.sin(phase+t*.36)+10*Math.cos(phase*1.7);
-                    const r=19+7*Math.sin(phase*.39+t*.55);
-                    puff(x,y,r+4,mid);
-                    puff(x-4,y+6,r+1,dark);
-                    puff(x+15,y+3,r*.63,dark);
-                    puff(x-12,y+6,r*.55,dark);
+                    const r=Math.round(34+10*Math.sin(phase*.39+t*.55));
+                    ctx.drawImage(smokeSprites[layer],Math.round(x)-r,Math.round(y)-r,r*2,r*2);
                 }
             }
-            // Leave a smoky but distinct silhouette behind the playable lane.
-            const haze=ctx.createLinearGradient(0,72,0,floor);
-            haze.addColorStop(0,'#98849b00');haze.addColorStop(1,'#afa3b688');
             rect(0,72,W,floor-72,haze);
-            for(let i=0;i<W/4;i++)rect(wrap(i*71-t*32,W),wrap(i*47-t*6,132),i%4?1:3,1,i%5?'#9b889666':'#ffa560ae');
+            for(let i=0;i<W/8;i++)rect(wrap(i*71-t*32,W),wrap(i*47-t*6,132),i%4?1:3,1,i%5?'#9b889666':'#ffa560ae');
         }else{
             for(let i=0;i<9;i++)cloud(wrap(i*119-t*9,W+80)-78,26+i*11,6+i%5,'#ffffffe0');
         }
-        // A continuous soft bank of cloud replaces the metal track.
-        rect(0,floor+3,W,H-floor,'#fff8ef');
-        for(let i=0;i<2;i++){
-            const offset=wrap(t*(32+i*14),46);
-            for(let x=-offset;x<W+46;x+=46){
-                const y=floor+13+i*13;
-                puff(x,y,16,i?'#d2e2f0':'#fff8ef');
-                puff(x+22,y+3,16,i?'#d2e2f0':'#fff8ef');
-                rect(x,y,46,18,i?'#d2e2f0':'#fff8ef');
-            }
-        }
+        // Use the same distance as the obstacles and the runner's stride.
+        const dx=motion.matches?0:Math.round(travel%cloudStrip.width);
+        for(let x=-dx;x<W;x+=cloudStrip.width)ctx.drawImage(cloudStrip,x,floor-5);
     }
     function paintWorld(){
         const t=motion.matches?0:elapsed,dirty=score<=9000;
@@ -647,7 +674,7 @@
                 line(x-4,y-1-flap,x,y,1,'#18344b');line(x,y,x+4,y-1-flap,1,'#18344b');
             }
         }
-        if(scene!=='sky'){
+        if(scene!=='sky' && scene!=='world'){
             for(let x=-(travel%36);x<W;x+=36){
                 rect(x,floor+1,2,7,'#1b1c37');rect(x+6,floor+9,18,2,'#ffffff65');
                 rect(x+1,floor+17,2,8,'#ffffff30');
@@ -679,7 +706,6 @@
             rect(x-3-y%11,y,2,2,'#ffffffac');
         }
     }
-    // Environmental sound only. Filtered noise gives each habitat its own texture.
     const soundButton=byId('reef-sound');
     const AudioEngine=window.AudioContext||window.webkitAudioContext;
     let audio, suspendTimer, soundOn=true;
@@ -687,32 +713,61 @@
     function soundLabel(){
         soundButton.hidden=!AudioEngine;
         soundButton.setAttribute('aria-pressed',String(soundOn));
-        soundButton.title=soundOn?'Mute background sound':'Turn on background sound';
-        soundButton.querySelector('span').textContent=soundOn?'Sound on':'Sound off';
+        soundButton.title=soundOn?'Mute music':'Turn on music';
+        soundButton.querySelector('span').textContent=soundOn?'Music on':'Music off';
     }
-    function createAmbience(){
-        const engine=new AudioEngine();
-        const buffer=engine.createBuffer(1,engine.sampleRate*6,engine.sampleRate);
-        const samples=buffer.getChannelData(0);
-        for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
-        const noise=engine.createBufferSource(),master=engine.createGain();
-        noise.buffer=buffer;noise.loop=true;
-        master.gain.value=0;master.connect(engine.destination);
-        const layers=['lowpass','bandpass','bandpass'].map(type=>{
-            const filter=engine.createBiquadFilter(),level=engine.createGain();
-            filter.type=type;filter.Q.value=type==='lowpass' ? .35 : 1.25;
-            level.gain.value=0;
-            noise.connect(filter).connect(level).connect(master);
-            return {filter,level};
-        });
-        noise.start();
-        return {engine,master,layers};
+    // Soft piano loop adapted from the opening of Erik Satie's Gymnopédie No. 1.
+    // Source: Paris, first edition (1888). No external recording or network request.
+    function createMusic(){
+        const engine=new AudioEngine(),master=engine.createGain();
+        const rate=22050, beat=60/72, bar=beat*3;
+        const music=engine.createBuffer(1,Math.round(16*bar*rate),rate);
+        const out=music.getChannelData(0),keys=new Map();
+        // Render each pitch once, with a soft attack and faster decay in the overtones.
+        function key(pitch){
+            if(keys.has(pitch))return keys.get(pitch);
+            const samples=new Float32Array(rate*6);
+            const step=2*Math.PI*440*2**((pitch-69)/12)/rate;
+            for(let i=0;i<samples.length;i++){
+                const t=i/rate,phase=i*step;
+                const tone=Math.sin(phase)+.19*Math.sin(phase*2.001)*Math.exp(-1.8*t)
+                    +.062*Math.sin(phase*3.003)*Math.exp(-3.2*t);
+                samples[i]=tone*(1-Math.exp(-85*t))*Math.exp(-t*1.08);
+            }
+            keys.set(pitch,samples);
+            return samples;
+        }
+        function note(at,pitch,beats,weight){
+            const start=Math.round(at*beat*rate),samples=key(pitch);
+            const end=Math.min(samples.length,Math.round((beats*beat+.62)*rate));
+            for(let i=0;i<end;i++){
+                const release=Math.min(1,(end-i)/(.62*rate));
+                out[(start+i)%out.length]+=samples[i]*weight*release;
+            }
+        }
+        for(let m=0;m<16;m++){
+            const [bass,...chord]=m%2?[38,57,61,66]:[43,59,62,66];
+            note(m*3,bass,3,.23);
+            for(const pitch of chord)note(m*3+1,pitch,2,.105);
+        }
+        // Two statements of the opening phrase, including the sustained resolution.
+        for(const start of [1,25]){
+            [78,81,79,78,73,71,73,74].forEach((pitch,i)=>note(start+i,pitch,1,.24));
+            note(start+8,69,6,.26);
+            note(start+15,66,5,.19);
+        }
+        const player=engine.createBufferSource();
+        player.buffer=music;player.loop=true;
+        master.gain.value=0;
+        player.connect(master).connect(engine.destination);
+        player.start();
+        return {engine,master};
     }
     function audioUnavailable(){soundOn=false;soundLabel();}
     function syncSound(){
         const play=mode==='running'&&soundOn&&AudioEngine;
         try{
-            if(play&&!audio)audio=createAmbience();
+            if(play&&!audio)audio=createMusic();
             if(!audio)return;
             const {engine,master}=audio;
             clearTimeout(suspendTimer);
@@ -720,40 +775,8 @@
                 if(mode!=='running'||!soundOn)engine.suspend().catch(()=>{});
             },220);
             if(play&&engine.state!=='running')engine.resume().catch(audioUnavailable);
-            master.gain.setTargetAtTime(play ? .32 : 0,engine.currentTime,play ? .12 : .025);
-            if(play)animateSound(true);
+            master.gain.setTargetAtTime(play ? .18 : 0,engine.currentTime,play ? .12 : .025);
         }catch{audioUnavailable();}
-    }
-    let nextMix=0;
-    function animateSound(force=false){
-        if(!audio||!soundOn||mode!=='running')return;
-        const {engine,layers}=audio,t=engine.currentTime;
-        if(!force&&t<nextMix)return;
-        nextMix=t+.10;
-        const swell=.5+.5*Math.sin(t*1.33+Math.sin(t*.76)),gust=Math.random();
-        const clean=score>9000;
-        let mix;
-        switch(zone.scene){
-            case 'reef':
-                // A muffled current with irregular, short bubble sounds.
-                mix=[[235,.9],[530+swell*180,.15],[1050+gust*760,0]];
-                if(4*gust<.36){
-                    const bubble=layers[2];
-                    bubble.filter.frequency.setValueAtTime(780+gust*4800,t);
-                    bubble.filter.frequency.exponentialRampToValueAtTime(1900+gust*5500,t+.08);
-                    bubble.level.gain.setValueAtTime(.23,t);
-                    bubble.level.gain.setTargetAtTime(0,t+.01,.024);
-                }
-                break;
-            case 'coast':mix=[[490,.49],[970,.16+.3*swell],[3900,.018+.14*swell*swell]];break;
-            case 'land':mix=[[320,.42],[880,.09+.09*swell],[3100,(gust**5)*(clean ? .05 : .14)]];break;
-            default:mix=[[285+110*swell,clean ? .34 : .85],[530+280*swell,.16+.15*swell],[1900,.04+.04*gust]];
-        }
-        mix.forEach(([frequency,gain],i)=>{
-            const {filter,level}=layers[i];
-            filter.frequency.setTargetAtTime(frequency,t,.14);
-            level.gain.setTargetAtTime(gain,t,zone.scene==='land'&&i===2 ? .036 : .14);
-        });
     }
     soundLabel();
     soundButton.addEventListener('click',()=>{
@@ -776,7 +799,7 @@
     function speed() { return Math.min(228, 115+elapsed*2.8); }
     function ducking() { return altitude===0 && (held||duckTime>0); }
     function startDuck(hold){
-        if(mode!=='running'||score>9000) return;
+        if(mode!=='running'||gate||score>9000) return;
         held=hold;
         duckTime=.62;
         buffer=0;
@@ -787,28 +810,89 @@
         duckTime=0;
         duck.classList.remove('is-down');
     }
+    // At the end of the sky, wait for a fresh jump. A missed cue never ends the run.
+    let gate=null, landingTime=-1;
+    const buttonX=playerX+86, buttonHeight=14;
+    function reachSwitch(){
+        travel=9000*distancePerPoint;
+        obstacles=[];buffer=0;releaseDuck();
+        gate={phase:'wait',x:playerX,queued:false,pressed:0};
+        duck.disabled=true;
+        target.textContent='Jump to restore';
+        const prompt='Jump onto the green button to bring back a cleaner world.';
+        byId('reef-tip').textContent=prompt;
+        byId('reef-status').textContent=prompt;
+        screen.setAttribute('aria-label','Jump onto the green button');
+    }
+    function updateSwitch(dt){
+        if(gate.phase==='wait' && altitude===0 && gate.queued){
+            gate.phase='jump';velocity=298;
+        }
+        if(gate.phase==='pressed'){
+            gate.pressed+=dt;
+            altitude=buttonHeight*Math.max(0,1-gate.pressed/.16);
+            if(gate.pressed>=.32){
+                landingTime=elapsed;
+                gate=null;
+                travel=9001*distancePerPoint;
+                displayScore(9001);
+                screen.setAttribute('aria-label','Jump');
+            }
+            return;
+        }
+        moveVertically(dt);
+        if(gate.phase!=='jump')return;
+        gate.x=Math.min(buttonX,gate.x+dt*130);
+        if(velocity<0 && altitude<=buttonHeight && Math.abs(gate.x-buttonX)<25){
+            gate.phase='pressed';gate.x=buttonX;altitude=buttonHeight;velocity=0;
+        }
+    }
+    function drawSwitch(){
+        const x=buttonX,y=floor;
+        const down=gate.phase==='pressed';
+        const h=down?Math.round(altitude):buttonHeight;
+        rect(x-29,y-5,58,7,ink);rect(x-26,y-4,52,4,'#94a8bf');
+        rect(x-23,y-h-4,46,h+2,ink);rect(x-21,y-h-2,42,h+1,'#078066');
+        rect(x-20,y-h-2,40,4,down?'#fbffa5':'#70ff99');
+        rect(x-17,y-h-2,34,1,'#f8ffdb');
+        if(gate.phase!=='wait')return;
+        const top=y-42+(motion.matches?0:Math.round(3*Math.sin(elapsed*5)));
+        // A two-leaf sprout marks the restoration switch.
+        line(x,top,x,top-9,4,ink);
+        poly('#6ffe94',x,top-7,x-10,top-9,x-13,top-17,x-4,top-15,x,top-10);
+        poly('#bef565',x,top-6,x+3,top-13,x+13,top-14,x+10,top-7);
+        rect(x-1,top-9,2,10,'#aaff76');
+        for(const [size,c] of [[6,ink],[3,'#aaff76']]){
+            line(x-8,top+5,x,top+11,size,c);line(x,top+11,x+8,top+5,size,c);
+        }
+    }
     function draw(){
         paintWorld();
-        if(!motion.matches)lastBrush.drawImage(canvas,0,0);
+        // Only cache the final frames of a scene for the next transition.
+        const upcoming=route.find(part=>part.from>score);
+        if(!motion.matches && upcoming && upcoming.from-score<=5)lastBrush.drawImage(canvas,0,0);
         transition();
         const preview=mode==='ready';
         const hazards=preview?[{x:W*.78,kind:0}]:obstacles;
         for(const hazard of hazards) drawWaste(hazard);
+        if(gate)drawSwitch();
+        const returning=landingTime>=0?Math.max(0,1-(elapsed-landingTime)/.85):0;
+        const runnerX=gate?gate.x:playerX+Math.round((buttonX-playerX)*returning);
         const shadow=14-altitude*.12;
-        rect(playerX-shadow,floor-1,Math.round(shadow*2),2,'#041731aa');
+        rect(runnerX-shadow,floor-1,Math.round(shadow*2),2,'#041731aa');
         if(ducking()) crouch(playerX,floor,travel*.095);
-        else runner(playerX,floor-altitude,preview?.75:travel*.095,altitude>0);
+        else runner(runnerX,floor-altitude,gate ? 0 : preview ? .75 : travel*.095,altitude>0);
     }
     function updateMode(value, message) {
         mode=value;
         syncSound();
         const label={ready:'Start run',running:'Jump',paused:'Resume',over:'Run again',won:'Play again'}[mode];
-        screen.setAttribute('aria-label',label);
+        screen.setAttribute('aria-label',gate&&mode==='running'?'Jump onto the green button':label);
         byId('reef-action').textContent=label;
         byId('reef-status').textContent=message;
         caption.hidden=mode==='running';
         pause.disabled=!['running','paused'].includes(mode);
-        duck.disabled=mode!=='running'||score>9000;
+        duck.disabled=mode!=='running'||!!gate||score>9000;
         pause.querySelector('span').textContent=mode==='paused'?'Resume':'Pause';
         pause.querySelector('svg').toggleAttribute('hidden',mode==='paused');
         byId('reef-finish').hidden=mode!=='won';
@@ -852,8 +936,13 @@
         setZone();
         if(score>9000) duck.disabled=true;
     }
+    function moveVertically(dt){
+        altitude=Math.max(0,altitude+velocity*dt-405*dt*dt);
+        velocity=altitude>0 ? velocity-810*dt : 0;
+    }
     function advance(dt){
         elapsed+=dt;
+        if(gate){updateSwitch(dt);return;}
         const step=speed()*dt;
         travel+=step;
         if(duckTime>0) {
@@ -865,16 +954,18 @@
             buffer=0;
         }
         buffer=Math.max(0,buffer-dt);
-        altitude=Math.max(0,altitude+velocity*dt-405*dt*dt);
-        velocity=altitude>0 ? velocity-810*dt : 0;
+        moveVertically(dt);
         for(const hazard of obstacles) hazard.x-=step;
         obstacles=obstacles.filter(o=>o.x>-48);
-        if(score<=9000){
+        if(score<9000){
             const last=obstacles.at(-1);
-            if(!last || last.x+nextGap<W+50) addHazard(last?last.x+nextGap:W+45);
+            const spawnX=last?last.x+nextGap:W+45;
+            // Leave the last stretch of cloud clear for the switch.
+            if((!last||spawnX<W+50) && travel+spawnX-playerX < 8950*distancePerPoint)addHazard(spawnX);
         }
         const total=Math.floor(travel/distancePerPoint);
         if(score!==total) displayScore(total);
+        if(score===9000)reachSwitch();
         if(score===finish || obstacles.some(collides))stopRun();
     }
     function loop(now) {
@@ -887,7 +978,6 @@
             dt-=slice;
         }
         draw();
-        animateSound();
         if(mode==='running') tick=requestAnimationFrame(loop);
     }
     function run(){
@@ -903,9 +993,13 @@
         updateMode('paused','Paused. Select Resume to continue.');
     }
     function act(){
-        if(mode==='running'){releaseDuck();buffer=.1;return;}
+        if(mode==='running'){
+            if(gate){if(gate.phase==='wait')gate.queued=true;return;}
+            releaseDuck();buffer=.1;return;
+        }
         if(mode==='paused'){run();return;}
         if(performance.now()-endedAt<320 && mode!=='ready') return;
+        gate=null;landingTime=-1;
         elapsed=travel=altitude=velocity=buffer=spawned=0;
         releaseDuck();
         obstacles=[];
@@ -915,7 +1009,7 @@
     }
     function resize(){
         const width=Math.min(560,Math.max(268,Math.round(screen.clientWidth/1.92)));
-        if(W===width && lastScenery.width===W) return;
+        if(W===width && lastScenery.width===W && lastScenery.height===H) return;
         if(Math.abs(W-width)>55) freeze();
         wipe=null;
         W=canvas.width=width;
