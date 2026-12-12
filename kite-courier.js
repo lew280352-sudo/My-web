@@ -17,6 +17,9 @@
     const reward = document.getElementById('kite-reward');
     const rewardTitle = document.getElementById('kite-reward-title');
     const replay = document.getElementById('kite-replay');
+    const checkpointStrip = section.querySelector('.kite-checkpoints');
+    const checkpoints = [...checkpointStrip.querySelectorAll('[data-at]')];
+    let activeCheckpoint;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const playerX = 88;
     const gateWidth = 31;
@@ -258,6 +261,14 @@
         reward.scrollIntoView({ block: 'nearest', behavior: motion.matches ? 'instant' : 'smooth' });
     }
 
+    function showCheckpoint() {
+        const next = checkpoints.findLast(link => score >= Number(link.dataset.at));
+        if (next === activeCheckpoint) return;
+        if (activeCheckpoint) activeCheckpoint.hidden = true;
+        next.hidden = false;
+        activeCheckpoint = next;
+    }
+
     function setMode(next) {
         mode = next;
         screen.classList.toggle('game-cover', next === 'ready');
@@ -270,6 +281,7 @@
         pause.textContent = next === 'paused' ? 'Resume' : 'Pause';
         result.hidden = next === 'ready' || next === 'playing';
         reward.hidden = next !== 'won';
+        checkpointStrip.hidden = next === 'ready' || next === 'won';
         if (next === 'over') {
             restartAt = performance.now() + 300;
             result.textContent = score + ' points';
@@ -287,6 +299,7 @@
     function passGate() {
         score += pointsPerGate;
         scoreLabel.textContent = score.toLocaleString('en-US');
+        showCheckpoint();
         if (score > best) {
             best = score;
             bestLabel.textContent = best.toLocaleString('en-US');
@@ -384,6 +397,7 @@
         cooldown = .12; gates = []; lastCenter = 99;
         flyer.y = 99; flyer.velocity = -86;
         scoreLabel.textContent = score;
+        showCheckpoint();
         spawnGate(playerX + 171);
         status.textContent = 'Flight started. Lift to pass between the lanterns.';
         run();
@@ -397,6 +411,7 @@
     }
 
     screen.addEventListener('click', lift);
+    checkpointStrip.addEventListener('focusin', pauseFlight);
     replay.addEventListener('click', () => {
         startFlight();
         screen.scrollIntoView({ block: 'nearest' });
