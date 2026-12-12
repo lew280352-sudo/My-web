@@ -43,20 +43,6 @@
 #kite-sound[aria-pressed="true"] .sound-mute, #kite-sound[aria-pressed="false"] .sound-waves { display: none; }
 .kite-related { display: flex; align-items: center; gap: 0 1.3rem; flex-wrap: wrap; margin-top: .68rem; }
 .kite-related .text-link { font-size: .86rem; }
-.kite-checkpoints { border-top: 1px solid var(--line); background: var(--paper-deep); }
-.kite-checkpoint { display: grid; grid-template-columns: clamp(6.15rem, 18vw, 11rem) minmax(0, 1fr) auto; align-items: center; gap: clamp(.62rem, 2.1vw, 1.25rem); min-height: 5.8rem; padding: .55rem clamp(.68rem, 3vw, 1.4rem); color: var(--ink); text-decoration: none; }
-.kite-checkpoint:hover { background: var(--paper-light); }
-.kite-checkpoint:focus-visible { outline-offset: -4px; }
-.kite-checkpoint img { width: 100%; height: 4.7rem; object-fit: cover; border-radius: .48rem; border: 1px solid var(--line); }
-.kite-checkpoint--project img { object-fit: contain; background: #292333; }
-.kite-checkpoint-caption { display: grid; gap: .12rem; line-height: 1.25; }
-.kite-checkpoint-caption small { color: var(--muted); font-size: .75rem; }
-.kite-checkpoint-caption strong { font-size: clamp(.9rem, 2.4vw, 1.22rem); }
-.kite-checkpoint > span:last-child { color: var(--accent); font-size: 1.15rem; }
-@media (prefers-reduced-motion: no-preference) {
-    .kite-checkpoint:not([hidden]) img { animation: kite-photo-in .35s ease-out both; }
-    @keyframes kite-photo-in { from { opacity: .3; } to { opacity: 1; } }
-}
 .kite-reward { display: grid; grid-template-columns: minmax(8rem, .65fr) minmax(0, 1fr); overflow: hidden; margin-top: 1rem; border: 1px solid var(--accent); border-radius: 1.2rem; background: var(--paper-light); }
 .kite-reward img { width: 100%; height: 100%; min-height: 13rem; max-height: 22rem; object-fit: cover; object-position: center 56%; }
 .kite-reward-copy { display: grid; align-content: center; gap: .6rem; padding: clamp(1rem, 4vw, 2.1rem); }

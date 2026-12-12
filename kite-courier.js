@@ -17,9 +17,41 @@
     const reward = document.getElementById('kite-reward');
     const rewardTitle = document.getElementById('kite-reward-title');
     const replay = document.getElementById('kite-replay');
-    const checkpointStrip = section.querySelector('.kite-checkpoints');
-    const checkpoints = [...checkpointStrip.querySelectorAll('[data-at]')];
-    let activeCheckpoint;
+    const checkpoints = [
+        { at: 0, title: 'Robot Soccer', photo: 'robot-soccer.jpg' },
+        {
+            at: 200, title: 'Knowledge Hub', photo: 'knowledge-hub-wave.png', file: 'physics-diagram.tsx',
+            // Formatted excerpt from Knowledge Hub's wavePath() in components/physics-diagram.tsx.
+            code: [
+                'return Array.from({length:201}, (_, i) =>',
+                '  `${i ? "L" : "M"}${40 + i * 2.8},${',
+                '    y - amp * Math.sin(i / 200 *',
+                '      Math.PI * 2 * cycles + phase)',
+                '  }`',
+                ").join(' ');",
+            ],
+        },
+        { at: 400, title: 'POSN Computer Science Camp', photo: 'posn-camp-1.webp' },
+        {
+            at: 600, title: 'Little Mandarin', photo: 'little-mandarin-tiles.png', file: 'app.js',
+            // The word-order shuffle from teaching_easychina, with line breaks for the display.
+            code: [
+                'function shuffled(items) {',
+                '  const copy = [...items];',
+                '  for (let index = copy.length - 1;',
+                '       index > 0; index -= 1) {',
+                '    const other = Math.floor(',
+                '      Math.random() * (index + 1));',
+                '    [copy[index], copy[other]] =',
+                '      [copy[other], copy[index]];',
+                '  }',
+                '  return copy;',
+                '}',
+            ],
+        },
+        { at: 800, title: 'A-Math Match', photo: 'amath-match.jpg', photoY: .58 },
+    ];
+    let activeCheckpoint, checkpointTravel = 0;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const playerX = 88;
     const gateWidth = 31;
@@ -246,12 +278,77 @@
         if (mode === 'playing') screen.focus({ preventScroll: true });
     });
 
+    const backdropCard = document.createElement('canvas');
+    backdropCard.width = 252;
+    backdropCard.height = 133;
+    const backdropBrush = backdropCard.getContext('2d');
+
+    function paintCheckpoint() {
+        const { title, file, code, image, photoY = .50 } = activeCheckpoint;
+        const brush = backdropBrush;
+        const { width: w, height: h } = backdropCard;
+        brush.clearRect(0, 0, w, h);
+        brush.fillStyle = '#242745';
+        brush.fillRect(0, 0, w, h);
+        brush.fillStyle = '#444a70';
+        brush.fillRect(2, 2, w - 4, h - 4);
+
+        if (code) {
+            brush.fillStyle = '#1e243d';
+            brush.fillRect(4, 25, w - 8, h - 29);
+            brush.font = '8px Consolas, monospace';
+            brush.textAlign = 'left';
+            code.forEach((line, i) => {
+                brush.fillStyle = /^(function|return|  const|  for)/.test(line) ? '#dfc5ff' : '#c3e9f2';
+                brush.fillText(line, 11, 37 + i * 8.8, w - 22);
+            });
+            if (image?.naturalWidth) {
+                const previewWidth = 71;
+                const previewHeight = previewWidth * image.naturalHeight / image.naturalWidth;
+                brush.drawImage(image, w - previewWidth - 8, h - previewHeight - 8, previewWidth, previewHeight);
+            }
+            brush.textAlign = 'right';
+            brush.fillStyle = '#d3d3ed';
+            brush.fillText(file, w - 8, 16, 109);
+        } else if (image?.naturalWidth) {
+            const targetWidth = w - 8, targetHeight = h - 8;
+            const scale = Math.max(targetWidth / image.naturalWidth, targetHeight / image.naturalHeight);
+            const sampleWidth = targetWidth / scale, sampleHeight = targetHeight / scale;
+            brush.drawImage(image, (image.naturalWidth - sampleWidth) / 2,
+                (image.naturalHeight - sampleHeight) * photoY, sampleWidth, sampleHeight,
+                4, 4, targetWidth, targetHeight);
+            brush.fillStyle = '#32295550';
+            brush.fillRect(4, 4, targetWidth, targetHeight);
+            brush.fillStyle = '#242745e8';
+            brush.fillRect(4, h - 24, targetWidth, 20);
+        }
+        const labelY = code ? 17 : h - 10;
+        brush.textAlign = 'left';
+        brush.font = 'bold 11px system-ui, sans-serif';
+        brush.fillStyle = '#ffe8b9';
+        brush.fillText(title, 10, labelY, code ? 137 : w - 20);
+        brush.fillStyle = '#abcfdf';
+        brush.fillRect(1, 0, 23, 2);
+        brush.fillRect(w - 24, h - 2, 23, 2);
+    }
+
+    function drawCheckpoint() {
+        if (!activeCheckpoint) return;
+        const offset = motion.matches ? 0 : Math.round(6 * Math.sin(travel / 142));
+        const fade = motion.matches ? 1 : Math.min(1, .35 + (travel - checkpointTravel) / 52);
+        ctx.save();
+        ctx.globalAlpha = .78 * fade;
+        ctx.drawImage(backdropCard, width - backdropCard.width - 22 - offset, 30);
+        ctx.restore();
+    }
+
     function render() {
         if (mode === 'ready') {
             drawCover();
             return;
         }
         drawSky(travel);
+        drawCheckpoint();
         for (const gate of gates) drawGate(gate);
         drawCourier(playerX, flyer.y, Math.max(-.25, Math.min(.27, flyer.velocity / 380)), .58);
     }
@@ -262,11 +359,22 @@
     }
 
     function showCheckpoint() {
-        const next = checkpoints.findLast(link => score >= Number(link.dataset.at));
+        const next = checkpoints.findLast(entry => score >= entry.at);
         if (next === activeCheckpoint) return;
-        if (activeCheckpoint) activeCheckpoint.hidden = true;
-        next.hidden = false;
         activeCheckpoint = next;
+        checkpointTravel = travel;
+        if (!next.image) {
+            const image = new Image();
+            image.decoding = 'async';
+            image.addEventListener('load', () => {
+                if (activeCheckpoint !== next) return;
+                paintCheckpoint();
+                if (mode !== 'playing') render();
+            }, { once: true });
+            next.image = image;
+            image.src = 'assets/activities/' + next.photo;
+        }
+        paintCheckpoint();
     }
 
     function setMode(next) {
@@ -281,7 +389,6 @@
         pause.textContent = next === 'paused' ? 'Resume' : 'Pause';
         result.hidden = next === 'ready' || next === 'playing';
         reward.hidden = next !== 'won';
-        checkpointStrip.hidden = next === 'ready' || next === 'won';
         if (next === 'over') {
             restartAt = performance.now() + 300;
             result.textContent = score + ' points';
@@ -411,7 +518,6 @@
     }
 
     screen.addEventListener('click', lift);
-    checkpointStrip.addEventListener('focusin', pauseFlight);
     replay.addEventListener('click', () => {
         startFlight();
         screen.scrollIntoView({ block: 'nearest' });
