@@ -18,38 +18,16 @@
     const rewardTitle = document.getElementById('kite-reward-title');
     const replay = document.getElementById('kite-replay');
     const checkpoints = [
-        { at: 0, title: 'Robot Soccer', photo: 'robot-soccer.jpg' },
-        {
-            at: 200, title: 'Knowledge Hub', photo: 'knowledge-hub-wave.png', file: 'physics-diagram.tsx',
-            // Formatted excerpt from Knowledge Hub's wavePath() in components/physics-diagram.tsx.
-            code: [
-                'return Array.from({length:201}, (_, i) =>',
-                '  `${i ? "L" : "M"}${40 + i * 2.8},${',
-                '    y - amp * Math.sin(i / 200 *',
-                '      Math.PI * 2 * cycles + phase)',
-                '  }`',
-                ").join(' ');",
-            ],
-        },
-        { at: 400, title: 'POSN Computer Science Camp', photo: 'posn-camp-1.webp' },
-        {
-            at: 600, title: 'Little Mandarin', photo: 'little-mandarin-tiles.png', file: 'app.js',
-            // The word-order shuffle from teaching_easychina, with line breaks for the display.
-            code: [
-                'function shuffled(items) {',
-                '  const copy = [...items];',
-                '  for (let index = copy.length - 1;',
-                '       index > 0; index -= 1) {',
-                '    const other = Math.floor(',
-                '      Math.random() * (index + 1));',
-                '    [copy[index], copy[other]] =',
-                '      [copy[other], copy[index]];',
-                '  }',
-                '  return copy;',
-                '}',
-            ],
-        },
-        { at: 800, title: 'A-Math Match', photo: 'amath-match.jpg', photoY: .58 },
+        { at: 0, title: 'Robot Soccer', photo: 'assets/activities/robot-soccer.jpg' },
+        { at: 100, title: 'Little Mandarin', photo: 'assets/projects/little-mandarin-home.jpg', web: true, photoY: .35 },
+        { at: 200, title: 'POSN Computer Science Camp', photo: 'assets/activities/posn-camp-1.webp' },
+        { at: 300, title: 'Olympic Tutor', photo: 'assets/projects/olympic-tutor.jpg', web: true, photoY: .26 },
+        { at: 400, title: 'Volunteer Teaching in Mae Chaem', photo: 'assets/activities/mae-chaem.webp' },
+        { at: 500, title: 'StockLens', photo: 'assets/projects/stocklens.jpg', web: true, photoY: .21 },
+        { at: 600, title: 'A-Math Match', photo: 'assets/activities/amath-match.jpg', photoY: .58 },
+        { at: 700, title: 'Little Mandarin · Matching Game', photo: 'assets/projects/little-mandarin-matching.jpg', web: true, photoY: .30 },
+        { at: 800, title: 'Robotics Demonstration', photo: 'assets/activities/robot-demonstration.jpg' },
+        { at: 900, title: 'My-web · 3D Project Showcase', photo: 'assets/projects/portfolio-rover.jpg', web: true },
     ];
     let activeCheckpoint, checkpointTravel = 0;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -284,49 +262,30 @@
     const backdropBrush = backdropCard.getContext('2d');
 
     function paintCheckpoint() {
-        const { title, file, code, image, photoY = .50 } = activeCheckpoint;
+        const { title, image, web, photoY = .50 } = activeCheckpoint;
         const brush = backdropBrush;
         const { width: w, height: h } = backdropCard;
-        brush.clearRect(0, 0, w, h);
         brush.fillStyle = '#242745';
         brush.fillRect(0, 0, w, h);
         brush.fillStyle = '#444a70';
         brush.fillRect(2, 2, w - 4, h - 4);
 
-        if (code) {
-            brush.fillStyle = '#1e243d';
-            brush.fillRect(4, 25, w - 8, h - 29);
-            brush.font = '8px Consolas, monospace';
-            brush.textAlign = 'left';
-            code.forEach((line, i) => {
-                brush.fillStyle = /^(function|return|  const|  for)/.test(line) ? '#dfc5ff' : '#c3e9f2';
-                brush.fillText(line, 11, 37 + i * 8.8, w - 22);
-            });
-            if (image?.naturalWidth) {
-                const previewWidth = 71;
-                const previewHeight = previewWidth * image.naturalHeight / image.naturalWidth;
-                brush.drawImage(image, w - previewWidth - 8, h - previewHeight - 8, previewWidth, previewHeight);
-            }
-            brush.textAlign = 'right';
-            brush.fillStyle = '#d3d3ed';
-            brush.fillText(file, w - 8, 16, 109);
-        } else if (image?.naturalWidth) {
-            const targetWidth = w - 8, targetHeight = h - 8;
-            const scale = Math.max(targetWidth / image.naturalWidth, targetHeight / image.naturalHeight);
-            const sampleWidth = targetWidth / scale, sampleHeight = targetHeight / scale;
+        const imageWidth = w - 8, imageHeight = h - 27;
+        if (image?.naturalWidth) {
+            const scale = Math.max(imageWidth / image.naturalWidth, imageHeight / image.naturalHeight);
+            const sampleWidth = imageWidth / scale, sampleHeight = imageHeight / scale;
             brush.drawImage(image, (image.naturalWidth - sampleWidth) / 2,
                 (image.naturalHeight - sampleHeight) * photoY, sampleWidth, sampleHeight,
-                4, 4, targetWidth, targetHeight);
-            brush.fillStyle = '#32295550';
-            brush.fillRect(4, 4, targetWidth, targetHeight);
-            brush.fillStyle = '#242745e8';
-            brush.fillRect(4, h - 24, targetWidth, 20);
+                4, 4, imageWidth, imageHeight);
+            brush.fillStyle = web ? '#20294725' : '#32295546';
+            brush.fillRect(4, 4, imageWidth, imageHeight);
         }
-        const labelY = code ? 17 : h - 10;
+        brush.fillStyle = '#242745';
+        brush.fillRect(4, h - 23, imageWidth, 19);
         brush.textAlign = 'left';
         brush.font = 'bold 11px system-ui, sans-serif';
         brush.fillStyle = '#ffe8b9';
-        brush.fillText(title, 10, labelY, code ? 137 : w - 20);
+        brush.fillText(title, 10, h - 10, w - 20);
         brush.fillStyle = '#abcfdf';
         brush.fillRect(1, 0, 23, 2);
         brush.fillRect(w - 24, h - 2, 23, 2);
@@ -372,7 +331,7 @@
                 if (mode !== 'playing') render();
             }, { once: true });
             next.image = image;
-            image.src = 'assets/activities/' + next.photo;
+            image.src = next.photo;
         }
         paintCheckpoint();
     }
