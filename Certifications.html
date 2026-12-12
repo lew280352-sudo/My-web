@@ -9,7 +9,7 @@
     <script src="site.js?v=profile2" defer></script>
     <link rel="stylesheet" href="mainstyle.css?v=profile2">
     <link rel="stylesheet" href="certificate-catch.css?v=1">
-    <script src="certificate-catch.js?v=1" defer></script>
+    <script src="certificate-catch.js?v=2" defer></script>
 </head>
 <body class="certificates-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -104,10 +104,10 @@
         <header class="catch-heading">
             <div>
                 <h2 id="catch-title">Certificate Catch<span aria-hidden="true">.</span></h2>
-                <p id="catch-goal">Move Lew to catch the flying certificates. Three misses end the round.</p>
+                <p id="catch-goal">Reach for certificates and let other objects pass. A missed certificate or a wrong grab costs a chance.</p>
             </div>
             <dl class="catch-scores">
-                <div><dt>Caught</dt><dd id="catch-score">0</dd></div>
+                <div><dt>Score</dt><dd id="catch-score">0</dd></div>
                 <div><dt>Best</dt><dd id="catch-best">0</dd></div>
                 <div><dt>Chances</dt><dd id="catch-chances">3</dd></div>
             </dl>
@@ -121,12 +121,12 @@
                 </div>
             </div>
             <div class="catch-controls">
-                <p id="catch-keys">Use the arrow keys or direction buttons to move.</p>
-                <div class="catch-pad" role="group" aria-label="Move Lew">
-                    <button type="button" class="arcade-key" data-move="ArrowLeft" aria-label="Move left">←</button>
-                    <button type="button" class="arcade-key" data-move="ArrowUp" aria-label="Move up">↑</button>
-                    <button type="button" class="arcade-key" data-move="ArrowDown" aria-label="Move down">↓</button>
-                    <button type="button" class="arcade-key" data-move="ArrowRight" aria-label="Move right">→</button>
+                <p id="catch-keys">Tap as an item reaches the brackets. ↑ high · → front · ↓ low · ← bonus gift behind you.</p>
+                <div class="catch-pad" role="group" aria-label="Reach with Lew’s hand">
+                    <button type="button" class="arcade-key" data-reach="ArrowLeft" aria-label="Reach behind for a bonus" title="Bonus behind">←</button>
+                    <button type="button" class="arcade-key" data-reach="ArrowUp" aria-label="Reach up" title="Reach up">↑</button>
+                    <button type="button" class="arcade-key" data-reach="ArrowDown" aria-label="Reach down" title="Reach down">↓</button>
+                    <button type="button" class="arcade-key" data-reach="ArrowRight" aria-label="Reach forward" title="Reach forward">→</button>
                 </div>
                 <button type="button" class="arcade-key" id="catch-pause" disabled>Pause</button>
             </div>

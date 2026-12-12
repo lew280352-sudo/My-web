@@ -118,14 +118,24 @@
         }
     }
 
-    function drawStudent(x, y, stride) {
+    const studentX = 102;
+    const studentY = 101;
+    const reachPoints = {
+        ArrowUp: { x: 130, y: 38, label: '↑' },
+        ArrowRight: { x: 145, y: 75, label: '→' },
+        ArrowDown: { x: 130, y: 114, label: '↓' },
+        ArrowLeft: { x: 66, y: 75, label: '←' },
+    };
+    const reachDuration = .28;
+
+    function drawStudent() {
+        const x = studentX, y = studentY;
         const dark = '#121a33';
         const warm = '#f1b085';
         const cuff = '#bacce5';
-        const step = Math.round(stride * 3);
         rect(x - 11, y + 25, 24, 2, '#182238bd');
         for (const side of [-1, 1]) {
-            const leg = x + side * 4 + step * side;
+            const leg = x + side * 4;
             rect(leg - 2, y + 10, 5, 13, dark);
             rect(leg - 1, y + 12, 3, 8, warm);
             rect(leg - 1, y + 17, 3, 4, '#fff9eb');
@@ -137,18 +147,70 @@
         rect(x-4,y+8,4,5,'#3f517d');
         rect(x-7,y-3,15,3,'#25203a');
         rect(x-4,y-2,4,2,'#dfba66');
-
         poly(dark, x-6,y-17, x+5,y-17, x+11,y-9, x+8,y, x-7,y, x-10,y-10);
         poly('#fff5e8',x-5,y-16,x+4,y-16,x+8,y-9,x+6,y-3,x-6,y-3,x-8,y-10);
         poly(cuff,x-5,y-17,x,y-14,x+4,y-17,x+2,y-11,x-2,y-12);
         rect(x,y-12,1,8,'#9aa9c5');
         rect(x+3,y-10,3,2,'#7796b6');
         rect(x+3,y-7,3,2,'#bccbe4');
-        line(x+6,y-12,x+12,y-7,6,dark);
-        line(x+6,y-12,x+12,y-7,4,'#fff4e6');
-        line(x+12,y-7,x+18,y-12,6,dark);
-        line(x+12,y-7,x+18,y-12,4,warm);
         ctx.drawImage(head, x - 12, y - 37);
+
+        const shoulderX = x + (reach?.direction === 'ArrowLeft' ? -3 : 6);
+        const shoulderY = y - 12;
+        const idleX = x + 19, idleY = y - 13;
+        let handX = idleX, handY = idleY;
+        if (reach) {
+            const age = reachDuration - reach.remaining;
+            const extension = Math.max(0, Math.min(1, age / .09, reach.remaining / .10));
+            const { x: targetX, y: targetY } = reachPoints[reach.direction];
+            handX += (targetX - idleX) * extension;
+            handY += (targetY - idleY) * extension;
+        }
+        const elbowX = (shoulderX + handX) / 2;
+        const elbowY = (shoulderY + handY) / 2 + 4;
+        line(shoulderX, shoulderY, elbowX, elbowY, 7, dark);
+        line(shoulderX, shoulderY, elbowX, elbowY, 5, '#fff4e6');
+        line(elbowX, elbowY, handX, handY, 6, dark);
+        line(elbowX, elbowY, handX, handY, 4, warm);
+        rect(handX-3, handY-3, 7, 6, dark);
+        rect(handX-2, handY-2, 5, 4, warm);
+    }
+
+    function drawSpot(point, active, special) {
+        const color = active ? '#ffe9a7' : special ? '#a5eff098' : '#b5e3deaf';
+        const { x, y } = point;
+        rect(x-12,y-10,6,2,color);rect(x-12,y-10,2,6,color);
+        rect(x+7,y-10,6,2,color);rect(x+11,y-10,2,6,color);
+        rect(x-12,y+8,6,2,color);rect(x-12,y+4,2,6,color);
+        rect(x+7,y+8,6,2,color);rect(x+11,y+4,2,6,color);
+        ctx.font = 'bold 10px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = color;
+        ctx.fillText(point.label, x, y-13);
+    }
+
+    function drawDecoy(x, y, variant) {
+        if (variant === 0) {
+            rect(x-6,y-9,12,18,'#271f37');
+            rect(x-5,y-8,10,16,'#e07053');
+            rect(x-4,y-8,8,2,'#dce1e3');
+            rect(x-4,y-3,3,9,'#ffb27a');
+            rect(x-4,y-2,8,3,'#fff2da');
+            return;
+        }
+        poly('#241d36',x-10,y+4,x+3,y-9,x+9,y-4,x-4,y+9,x-11,y+10);
+        poly('#ffd065',x-8,y+4,x+3,y-7,x+7,y-4,x-4,y+7);
+        poly('#eadccd',x-8,y+4,x-4,y+7,x-9,y+8);
+        poly('#ff869c',x+3,y-7,x+5,y-9,x+9,y-5,x+7,y-4);
+    }
+
+    function drawBonus(x, y) {
+        rect(x-9,y-7,18,16,'#201f36');
+        rect(x-8,y-4,16,12,'#9a6fdc');
+        rect(x-9,y-6,18,4,'#c7a6ff');
+        rect(x-2,y-6,4,14,'#ffe692');
+        rect(x-6,y-11,5,4,'#ffe692');rect(x+1,y-11,5,4,'#ffe692');
+        rect(x-4,y-9,8,3,'#dfb661');
     }
 
     function drawCertificate(x, y, variant) {
@@ -170,14 +232,9 @@
     classroom.height = height;
     classroom.getContext('2d').drawImage(canvas, 0, 0);
 
-    const player = { x: 52, y: 99, stride: 0 };
-    const directions = {
-        ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1],
-    };
-    const buttons = [...section.querySelectorAll('[data-move]')];
-    const keys = new Set();
-    const pointers = new Map();
-    const storageKey = 'lew.certificateCatch.best';
+    const frontLanes = ['ArrowUp', 'ArrowRight', 'ArrowDown'];
+    const buttons = [...section.querySelectorAll('[data-reach]')];
+    const storageKey = 'lew.certificateCatch.reach.best';
     const pause = section.querySelector('#catch-pause');
     const action = section.querySelector('#catch-action');
     const result = section.querySelector('#catch-result');
@@ -187,45 +244,50 @@
     const chancesLabel = section.querySelector('#catch-chances');
     const status = section.querySelector('#catch-status');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
     let best = 0;
     try { best = Math.max(0, parseInt(localStorage.getItem(storageKey), 10) || 0); } catch {}
     bestLabel.textContent = best;
     let mode = 'ready';
-    let score = 0, chances = 3, elapsed = 0, spawned = 0, nextLaunch = 0;
-    let certificates = [], effects = [], frame = 0, previous = 0;
+    let score = 0, chances = 3, elapsed = 0;
+    let spawned = 0, nextLaunch = 0, nextArrival = 2, nextBonus = 8;
+    let items = [], effects = [], reach = null, frame = 0, previous = 0;
 
-    function updateDirectionButtons() {
-        const activePointers = [...pointers.values()];
-        for (const button of buttons) {
-            const direction = button.dataset.move;
-            button.classList.toggle('is-held', keys.has(direction) || activePointers.includes(direction));
-        }
+    function clearReach() {
+        reach = null;
+        for (const button of buttons) button.classList.remove('is-held');
     }
 
-    function clearInput() {
-        keys.clear();
-        pointers.clear();
-        updateDirectionButtons();
+    function drawItem(item) {
+        if (item.type === 'bonus') drawBonus(item.x, item.y);
+        else if (item.type === 'decoy') drawDecoy(item.x, item.y, item.tone % 2);
+        else drawCertificate(item.x, item.y, item.tone);
     }
 
     function draw() {
         ctx.drawImage(classroom, 0, 0);
-        if (mode === 'ready') {
-            drawCertificate(269, 46, 1);
-            drawCertificate(315, 101, 0);
+        for (const direction of frontLanes) drawSpot(reachPoints[direction], reach?.direction === direction, false);
+        const bonusInView = items.some(item => item.type === 'bonus' && item.x > 0);
+        if (bonusInView || reach?.direction === 'ArrowLeft') {
+            drawSpot(reachPoints.ArrowLeft, reach?.direction === 'ArrowLeft', true);
         }
-        for (const item of certificates) drawCertificate(item.x, item.y, item.tone);
-        drawStudent(Math.round(player.x), Math.round(player.y), Math.sin(player.stride));
-        ctx.font = 'bold 12px monospace';
+        drawStudent();
+        if (mode === 'ready') {
+            drawCertificate(235, 38, 1);
+            drawCertificate(309, 114, 0);
+            drawDecoy(278, 75, 0);
+        }
+        for (const item of items) drawItem(item);
+        ctx.font = 'bold 10px monospace';
         ctx.textAlign = 'center';
         for (const effect of effects) {
-            const y = effect.y - (motion.matches ? 0 : (.55 - effect.life) * 21);
+            const y = effect.y - (motion.matches ? 0 : (.75 - effect.life) * 17);
             ctx.globalAlpha = Math.min(1, effect.life * 5);
             ctx.lineWidth = 2;
             ctx.strokeStyle = '#192038';
-            ctx.strokeText('+1', effect.x, y);
-            ctx.fillStyle = '#ffe299';
-            ctx.fillText('+1', effect.x, y);
+            ctx.strokeText(effect.text, effect.x, y);
+            ctx.fillStyle = effect.color;
+            ctx.fillText(effect.text, effect.x, y);
         }
         ctx.globalAlpha = 1;
     }
@@ -238,7 +300,7 @@
         action.textContent = value === 'paused' ? 'Resume' : value === 'over' ? 'Play again' : 'Start game';
         result.hidden = value !== 'over' && value !== 'paused';
         if (value === 'over') {
-            result.textContent = score === 1 ? '1 certificate caught' : score + ' certificates caught';
+            result.textContent = score === 1 ? '1 point' : score + ' points';
             status.textContent = 'Round over. ' + result.textContent + '.';
         } else if (value === 'paused') {
             result.textContent = 'Paused';
@@ -262,14 +324,15 @@
         score = 0;
         chances = 3;
         elapsed = spawned = nextLaunch = 0;
-        certificates = [];
+        nextArrival = 2;
+        nextBonus = 8;
+        items = [];
         effects = [];
-        Object.assign(player, { x: 52, y: 99, stride: 0 });
-        clearInput();
+        clearReach();
         scoreLabel.textContent = score;
         chancesLabel.textContent = chances;
         setMode('playing');
-        status.textContent = 'Game started. Move to catch the flying certificates.';
+        status.textContent = 'Game started. Reach when a certificate enters a marked spot.';
         field.focus({ preventScroll: true });
         draw();
         schedule();
@@ -278,85 +341,99 @@
     function pauseGame() {
         if (mode !== 'playing') return;
         cancelAnimationFrame(frame);
-        clearInput();
+        clearReach();
         setMode('paused');
+        draw();
     }
 
-    function move(dt) {
-        const active = new Set([...keys, ...pointers.values()]);
-        let dx = 0, dy = 0;
-        for (const direction of active) {
-            const [x, y] = directions[direction];
-            dx += x;
-            dy += y;
+    function grab(direction) {
+        if (mode !== 'playing' || reach) return;
+        reach = { direction, remaining: reachDuration, grabbed: false };
+        for (const button of buttons) {
+            button.classList.toggle('is-held', button.dataset.reach === direction);
         }
-        const length = Math.hypot(dx, dy);
-        if (!length) {
-            player.stride = 0;
-            return;
-        }
-        movePlayer(132 * dx * dt / length, 132 * dy * dt / length);
-    }
-
-    function movePlayer(dx, dy) {
-        const oldX = player.x, oldY = player.y;
-        player.x = Math.max(22, Math.min(width - 33, player.x + dx));
-        player.y = Math.max(39, Math.min(height - 28, player.y + dy));
-        player.stride += Math.hypot(player.x - oldX, player.y - oldY) * .18;
     }
 
     function launch() {
-        const lanes = [39, 69, 102, 129];
-        const lane = spawned < 4 ? [2, 0, 3, 1][spawned] : Math.floor(Math.random() * lanes.length);
-        certificates.push({
-            x: spawned === 0 ? width - 36 : width + 13,
-            y: lanes[lane],
-            lane: lanes[lane],
-            phase: spawned * 1.7,
+        const special = spawned === nextBonus;
+        if (special) nextBonus += 9 + Math.floor(Math.random() * 4);
+        const warmup = ['ArrowRight', 'ArrowUp', 'ArrowDown', 'ArrowRight'];
+        const direction = special ? 'ArrowLeft'
+            : warmup[spawned] ?? frontLanes[Math.floor(Math.random() * frontLanes.length)];
+        const type = special ? 'bonus'
+            : spawned === 3 || (spawned > 3 && Math.random() < .30) ? 'decoy' : 'certificate';
+        const speed = 110 + Math.min(41, score * 2.4);
+        items.push({
+            type, direction, arrival: nextArrival, speed,
+            x: special ? -20 : width + 20,
+            y: reachPoints[direction].y,
             tone: spawned % 3,
-            speed: 94 + Math.min(56, score * 3),
         });
         spawned++;
-        nextLaunch = elapsed + Math.max(.91, 1.58 - score * .028);
+        const gap = Math.max(.90, 1.47 - score * .028);
+        nextLaunch += gap;
+        nextArrival += gap;
     }
 
-    function catchCertificate(item) {
-        score++;
+    function feedback(item, text, color) {
+        effects.push({ x: reachPoints[item.direction].x, y: item.y - 5, text, color, life: .75 });
+    }
+
+    function catchItem(item) {
+        reach.grabbed = true;
+        if (item.type === 'decoy') {
+            loseChance(item, 'Wrong item');
+            return;
+        }
+        const points = item.type === 'bonus' ? 3 : 1;
+        score += points;
         scoreLabel.textContent = score;
-        effects.push({ x: item.x, y: item.y - 11, life: .55 });
+        feedback(item, '+' + points, '#ffe299');
         if (score <= best) return;
         best = score;
         bestLabel.textContent = best;
         try { localStorage.setItem(storageKey, String(best)); } catch {}
     }
 
+    function loseChance(item, reason) {
+        chances--;
+        chancesLabel.textContent = chances;
+        feedback(item, reason, '#ffb39b');
+        if (chances > 0) {
+            status.textContent = reason + '. ' + chances + (chances === 1 ? ' chance left.' : ' chances left.');
+            return;
+        }
+        clearReach();
+        setMode('over');
+        if (section.contains(document.activeElement)) action.focus({ preventScroll: true });
+    }
+
     function advance(dt) {
         elapsed += dt;
-        move(dt);
+        if (reach) {
+            reach.remaining -= dt;
+            if (reach.remaining <= 0) clearReach();
+        }
         if (elapsed >= nextLaunch) launch();
         for (const effect of effects) effect.life -= dt;
         effects = effects.filter(effect => effect.life > 0);
+
         const remaining = [];
-        for (const item of certificates) {
-            item.x -= item.speed * dt;
-            item.y = item.lane + (motion.matches ? 0 : 3 * Math.sin(elapsed * 4 + item.phase));
-            if (Math.abs(item.x - player.x - 7) <= 22 && Math.abs(item.y - player.y + 10) <= 19) {
-                catchCertificate(item);
-            } else if (item.x < -12) {
-                chances--;
-                chancesLabel.textContent = chances;
-                if (!chances) {
-                    clearInput();
-                    setMode('over');
-                    if (section.contains(document.activeElement)) action.focus({ preventScroll: true });
-                    break;
-                }
-                status.textContent = chances === 1 ? 'One chance left.' : 'Two chances left.';
-            } else {
-                remaining.push(item);
-            }
+        for (const item of items) {
+            const point = reachPoints[item.direction];
+            const signedDistance = (item.arrival - elapsed) * item.speed;
+            item.x = point.x + (item.type === 'bonus' ? -signedDistance : signedDistance);
+            item.y = point.y + (motion.matches ? 0 : 2 * Math.sin(elapsed * 4 + item.tone));
+
+            const handAtSpot = reach && reach.remaining <= .21 && reach.remaining >= .075;
+            if (handAtSpot && !reach.grabbed && reach.direction === item.direction && Math.abs(signedDistance) <= 15) {
+                catchItem(item);
+            } else if (signedDistance < -24) {
+                if (item.type === 'certificate') loseChance(item, 'Missed');
+            } else remaining.push(item);
+            if (mode === 'over') break;
         }
-        certificates = remaining;
+        items = remaining;
     }
 
     function loop(now) {
@@ -381,39 +458,18 @@
             } else if (mode === 'paused') start();
             return;
         }
-        if (mode !== 'playing' || !Object.hasOwn(directions, event.code)) return;
+        if (mode !== 'playing' || !Object.hasOwn(reachPoints, event.code)) return;
         event.preventDefault();
-        if (!keys.has(event.code)) {
-            const [x, y] = directions[event.code];
-            movePlayer(x * 5, y * 5);
-        }
-        keys.add(event.code);
-        updateDirectionButtons();
-    });
-    window.addEventListener('keyup', event => {
-        if (keys.delete(event.code)) updateDirectionButtons();
+        if (!event.repeat) grab(event.code);
     });
     for (const button of buttons) {
         button.addEventListener('pointerdown', event => {
             if (mode !== 'playing' || event.button !== 0) return;
             event.preventDefault();
-            button.setPointerCapture(event.pointerId);
-            const direction = button.dataset.move;
-            pointers.set(event.pointerId, direction);
-            const [x, y] = directions[direction];
-            movePlayer(x * 7, y * 7);
-            updateDirectionButtons();
+            grab(button.dataset.reach);
         });
-        button.addEventListener('lostpointercapture', event => {
-            pointers.delete(event.pointerId);
-            updateDirectionButtons();
-        });
-        // Enter/Space on a focused direction button moves by one small step.
         button.addEventListener('click', event => {
-            if (mode !== 'playing' || event.detail !== 0) return;
-            const [x, y] = directions[button.dataset.move];
-            movePlayer(x * 14, y * 14);
-            draw();
+            if (event.detail === 0) grab(button.dataset.reach);
         });
     }
     pause.addEventListener('click', () => {
