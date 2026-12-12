@@ -8,8 +8,9 @@
     <script src="theme.js?v=4"></script>
     <script src="site.js?v=profile2" defer></script>
     <link rel="stylesheet" href="mainstyle.css?v=profile2">
-    <link rel="stylesheet" href="certificate-catch.css?v=1">
-    <script src="certificate-catch.js?v=3" defer></script>
+    <link rel="stylesheet" href="certificate-catch.css?v=2">
+    <link rel="stylesheet" href="game-cover.css?v=1">
+    <script src="certificate-catch.js?v=4" defer></script>
 </head>
 <body class="certificates-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -103,19 +104,29 @@
     <section class="shell cert-catch" id="CertificateCatch" aria-labelledby="catch-title" hidden>
         <header class="catch-heading">
             <div>
-                <h2 id="catch-title">Certificate Catch<span aria-hidden="true">.</span></h2>
+                <h2 id="catch-title" class="sr-only">Certificate Catch<span aria-hidden="true">.</span></h2>
                 <p id="catch-goal">Reach for certificates and let other objects pass. A missed certificate or a wrong grab costs a chance.</p>
             </div>
-            <dl class="catch-scores">
-                <div><dt>Score</dt><dd id="catch-score">0</dd></div>
-                <div><dt>Best</dt><dd id="catch-best">0</dd></div>
-                <div><dt>Chances</dt><dd id="catch-chances">3</dd></div>
-            </dl>
+            <div class="catch-hud">
+                <dl class="catch-scores">
+                    <div><dt>Score</dt><dd id="catch-score">0</dd></div>
+                    <div><dt>Best</dt><dd id="catch-best">0</dd></div>
+                    <div><dt>Chances</dt><dd id="catch-chances">3</dd></div>
+                </dl>
+                <button type="button" id="catch-sound" aria-label="Background music" aria-pressed="true">
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 7h4l5-4v14l-5-4H2z" fill="currentColor"/>
+                        <path class="sound-waves" d="M13 7q3 3 0 6M15 4q6 6 0 12"/>
+                        <path class="sound-mute" d="m13 7 6 6m0-6-6 6"/>
+                    </svg><span>Music on</span>
+                </button>
+            </div>
         </header>
         <div class="catch-cabinet">
-            <div class="catch-field" tabindex="-1" role="group" aria-label="Certificate Catch play area" aria-describedby="catch-goal catch-keys">
+            <div class="catch-field game-cover game-cover--classroom" tabindex="-1" role="group" aria-label="Certificate Catch play area" aria-describedby="catch-goal catch-keys">
                 <canvas width="360" height="168" aria-hidden="true"></canvas>
                 <div class="catch-overlay">
+                    <span class="game-cover__title" aria-hidden="true">Certificate<br>Catch</span>
                     <p id="catch-result" hidden></p>
                     <button type="button" class="arcade-key primary-key" id="catch-action">Start game</button>
                 </div>

@@ -260,6 +260,85 @@
     let spawned = 0, nextLaunch = 0, nextArrival = 2, nextBonus = 8;
     let items = [], effects = [], reach = null, frame = 0, previous = 0;
 
+    const musicButton = section.querySelector('#catch-sound');
+    const AudioEngine = window.AudioContext || window.webkitAudioContext;
+    let musicEnabled = true, music, musicTimer;
+    try { musicEnabled = localStorage.getItem('lew.certificateCatch.music') !== 'off'; } catch {}
+
+    function labelMusic() {
+        musicButton.hidden = !AudioEngine;
+        musicButton.setAttribute('aria-pressed', String(musicEnabled));
+        musicButton.querySelector('span').textContent = musicEnabled ? 'Music on' : 'Music off';
+    }
+
+    function makeMusic() {
+        const engine = new AudioEngine();
+        const gain = engine.createGain();
+        gain.gain.value = 0;
+        gain.connect(engine.destination);
+        const rate = 22050, beat = .49;
+        const buffer = engine.createBuffer(1, Math.round(rate * beat * 32), rate);
+        const samples = buffer.getChannelData(0);
+        // An original eight-bar melody with soft, rounded chiptune notes.
+        function note(pitch, start, duration, volume) {
+            const offset = Math.round(start * beat * rate);
+            const length = Math.round(duration * beat * rate);
+            const frequency = 440 * 2 ** ((pitch - 69) / 12);
+            for (let i = 0; i < length; i++) {
+                const time = i / rate;
+                const phase = 2 * Math.PI * frequency * time;
+                const envelope = Math.min(1, time / .025, (length - i) / (rate * .085)) * Math.exp(-2.4 * time);
+                samples[(offset + i) % samples.length] += volume * envelope *
+                    (Math.sin(phase) + .15 * Math.sin(phase * 2) + .055 * Math.sin(phase * 3));
+            }
+        }
+        const chords = [
+            [50, 57, 62, 66], [47, 54, 59, 62], [43, 50, 59, 62], [45, 52, 57, 61],
+            [50, 57, 62, 66], [47, 54, 62, 66], [43, 50, 59, 62], [45, 52, 57, 64],
+        ];
+        const melody = [
+            [69, 66, 74], [71, 74, 66], [67, 71, 74], [73, 69, 64],
+            [66, 69, 78], [76, 74, 71], [74, 71, 69], [73, 76, 74],
+        ];
+        chords.forEach(([bass, ...chord], bar) => {
+            const start = bar * 4;
+            note(bass, start, 2.3, .17);
+            chord.forEach((pitch, i) => note(pitch, start + 1 + i * .5, 1.35, .08));
+            melody[bar].forEach((pitch, i) => note(pitch, start + [0.5, 1.5, 2.5][i], i === 2 ? 1.5 : .85, .17));
+        });
+        const source = engine.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+        source.connect(gain);
+        source.start();
+        return { engine, gain };
+    }
+
+    function syncMusic() {
+        const play = mode === 'playing' && musicEnabled && AudioEngine;
+        try {
+            if (play && !music) music = makeMusic();
+            if (!music) return;
+            clearTimeout(musicTimer);
+            const { engine, gain } = music;
+            if (play && engine.state !== 'running') engine.resume().catch(() => {});
+            gain.gain.setTargetAtTime(play ? .20 : 0, engine.currentTime, play ? .10 : .035);
+            if (!play) musicTimer = setTimeout(() => engine.suspend().catch(() => {}), 230);
+        } catch {
+            musicEnabled = false;
+            labelMusic();
+        }
+    }
+
+    labelMusic();
+    musicButton.addEventListener('click', () => {
+        musicEnabled = !musicEnabled;
+        try { localStorage.setItem('lew.certificateCatch.music', musicEnabled ? 'on' : 'off'); } catch {}
+        labelMusic();
+        syncMusic();
+        if (mode === 'playing') field.focus({ preventScroll: true });
+    });
+
     function clearReach() {
         reach = null;
         for (const button of buttons) button.classList.remove('is-held');
@@ -273,17 +352,25 @@
 
     function draw() {
         ctx.drawImage(classroom, 0, 0);
+        if (mode === 'ready') {
+            drawCertificate(238, 37, 1);
+            drawCertificate(313, 50, 0);
+            drawCertificate(332, 95, 2);
+            drawBonus(219, 113);
+            ctx.save();
+            ctx.translate(270, 101);
+            ctx.scale(1.52, 1.52);
+            ctx.translate(-studentX, -studentY);
+            drawStudent();
+            ctx.restore();
+            return;
+        }
         for (const direction of frontLanes) drawSpot(reachPoints[direction], reach?.direction === direction, false);
         const bonusInView = items.some(item => item.type === 'bonus' && item.x > 0);
         if (bonusInView || reach?.direction === 'ArrowLeft') {
             drawSpot(reachPoints.ArrowLeft, reach?.direction === 'ArrowLeft', true);
         }
         drawStudent();
-        if (mode === 'ready') {
-            drawCertificate(235, 38, 1);
-            drawCertificate(309, 114, 0);
-            drawDecoy(278, 75, 0);
-        }
         for (const item of items) drawItem(item);
         ctx.font = 'bold 10px monospace';
         ctx.textAlign = 'center';
@@ -301,6 +388,9 @@
 
     function setMode(value) {
         mode = value;
+        field.classList.toggle('game-cover', value === 'ready');
+        overlay.querySelector('.game-cover__title').hidden = value !== 'ready';
+        syncMusic();
         overlay.hidden = value === 'playing';
         pause.disabled = value !== 'playing' && value !== 'paused';
         pause.textContent = value === 'paused' ? 'Resume' : 'Pause';

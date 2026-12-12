@@ -26,3 +26,27 @@
     #catch-keys { flex-basis: 100%; font-size: .8rem; }
     #catch-pause { min-width: 4.4rem; padding-inline: .5rem; }
 }
+
+.catch-hud { display: flex; align-items: center; justify-content: space-between; gap: .9rem; flex-wrap: wrap; }
+#catch-sound {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: .55rem;
+    border: 1px solid transparent;
+    border-radius: .65rem;
+    background: transparent;
+    color: var(--muted);
+    font: 700 .85rem var(--body);
+    cursor: pointer;
+}
+#catch-sound[aria-pressed="true"] { color: var(--accent); }
+#catch-sound:hover, #catch-sound:focus-visible { border-color: var(--line); background: var(--paper-deep); }
+#catch-sound[aria-pressed="true"] .sound-mute, #catch-sound[aria-pressed="false"] .sound-waves { display: none; }
+@media (max-width: 40rem) {
+    .catch-hud { width: 100%; gap: .2rem; }
+    .catch-scores { gap: .8rem; }
+    #catch-sound span { display: none; }
+}

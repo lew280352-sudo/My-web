@@ -893,19 +893,30 @@
         const upcoming=route.find(part=>part.from>score);
         if(!motion.matches && upcoming && upcoming.from-score<=5)lastBrush.drawImage(canvas,0,0);
         transition();
-        const preview=mode==='ready';
-        const hazards=preview?[{x:W*.78,kind:0}]:obstacles;
-        for(const hazard of hazards) drawWaste(hazard);
+        if (mode === 'ready') {
+            drawWaste({ x: W * .91, kind: 0 });
+            const x = Math.round(W * .75);
+            rect(x-19,floor-1,40,3,'#07152aa6');
+            ctx.save();
+            ctx.translate(x, floor-1);
+            ctx.scale(1.45, 1.45);
+            runner(0, 0, .75, false);
+            ctx.restore();
+            return;
+        }
+        for(const hazard of obstacles) drawWaste(hazard);
         if(gate)drawSwitch();
         const returning=landingTime>=0?Math.max(0,1-(elapsed-landingTime)/.85):0;
         const runnerX=gate?gate.x:playerX+Math.round((buttonX-playerX)*returning);
         const shadow=14-altitude*.12;
         rect(runnerX-shadow,floor-1,Math.round(shadow*2),2,'#041731aa');
         if(ducking()) crouch(playerX,floor,travel*.095);
-        else runner(runnerX,floor-altitude,gate ? 0 : preview ? .75 : travel*.095,altitude>0);
+        else runner(runnerX,floor-altitude,gate ? 0 : travel*.095,altitude>0);
     }
     function updateMode(value, message) {
         mode=value;
+        screen.classList.toggle('game-cover', value === 'ready');
+        caption.querySelector('.game-cover__title').hidden = value !== 'ready';
         syncSound();
         const label={ready:'Start run',running:'Jump',paused:'Resume',over:'Run again',won:'Play again'}[mode];
         screen.setAttribute('aria-label',gate&&mode==='running'?'Jump onto the green button':label);

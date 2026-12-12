@@ -1,0 +1,48 @@
+.game-cover {
+    --cover-light: #e4ffbd;
+    --cover-shadow: #0a261d;
+    --cover-veil: #0c291f;
+}
+.game-cover--classroom {
+    --cover-light: #ffe5af;
+    --cover-shadow: #251a39;
+    --cover-veil: #1b1e37;
+}
+.game-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--cover-veil) 2%, color-mix(in srgb, var(--cover-veil) 92%, transparent) 26%, transparent 73%);
+}
+.game-cover .reef-caption, .game-cover .catch-overlay {
+    z-index: 2;
+    inset: 0;
+    width: 100%;
+    padding: clamp(.75rem, 3vw, 2.25rem) clamp(.95rem, 5vw, 3.75rem);
+    align-content: center;
+    justify-items: start;
+    gap: clamp(.45rem, 1.7vw, 1.15rem);
+    background: transparent;
+    text-align: left;
+}
+.game-cover__title {
+    display: block;
+    font: 900 clamp(2.35rem, 7vw, 6.3rem)/.86 var(--display);
+    letter-spacing: -.07em;
+    color: var(--cover-light);
+    text-shadow: .045em .07em var(--cover-shadow), 0 .14em .28em #030e2390;
+}
+.game-cover .arcade-key {
+    min-height: 44px;
+    font-size: clamp(.84rem, 1.65vw, 1.14rem);
+    padding-inline: clamp(.78rem, 2.65vw, 1.7rem);
+}
+@media (max-width: 42rem) {
+    .game-cover__title { font-size: clamp(1.65rem, 7vw, 3rem); }
+    .game-cover .reef-caption, .game-cover .catch-overlay { gap: .48rem; }
+    .game-cover::after {
+        background: linear-gradient(90deg, var(--cover-veil), color-mix(in srgb, var(--cover-veil) 82%, transparent) 32%, transparent 80%);
+    }
+}

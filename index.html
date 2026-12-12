@@ -12,9 +12,10 @@
     <script src="theme.js?v=4"></script>
     <script src="site.js?v=profile2" defer></script>
     <script src="showcase.js?v=arcade" defer></script>
-    <script src="reef-run.js?v=5" defer></script>
+    <script src="reef-run.js?v=6" defer></script>
     <link rel="stylesheet" href="mainstyle.css?v=profile2">
     <link rel="stylesheet" href="reef-run.css?v=3">
+    <link rel="stylesheet" href="game-cover.css?v=1">
 </head>
 <body class="home-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -197,7 +198,7 @@
     <section id="ReefRun" class="shell reef" aria-labelledby="reef-title" hidden>
         <div class="reef-top">
             <div>
-                <h2 id="reef-title">Reef Run<span aria-hidden="true">.</span></h2>
+                <h2 id="reef-title" class="sr-only">Reef Run<span aria-hidden="true">.</span></h2>
                 <p id="reef-goal">Jump over obstacles and duck when you see a down arrow. Reach 10,000 for a cleaner world.</p>
             </div>
             <dl class="reef-score">
@@ -222,9 +223,10 @@
                     <div></div>
                 </div>
             </div>
-            <button id="reef-screen" type="button" aria-label="Start run" aria-describedby="reef-goal reef-help">
+            <button id="reef-screen" class="game-cover" type="button" aria-label="Start run" aria-describedby="reef-goal reef-help">
                 <canvas width="540" height="168" aria-hidden="true"></canvas>
                 <span class="reef-caption">
+                    <span class="game-cover__title" aria-hidden="true">Reef<br>Run</span>
                     <span id="reef-finish" hidden>
                         <strong>Thank you for protecting our planet!</strong>
                         <span>“The ocean begins wherever the rain falls. Keep that place clean, too.”</span>
