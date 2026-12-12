@@ -14,18 +14,22 @@
     const status = document.getElementById('kite-status');
     const scoreLabel = document.getElementById('kite-score');
     const bestLabel = document.getElementById('kite-best');
-    const chancesLabel = document.getElementById('kite-chances');
+    const reward = document.getElementById('kite-reward');
+    const rewardTitle = document.getElementById('kite-reward-title');
+    const replay = document.getElementById('kite-replay');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const playerX = 88;
     const gateWidth = 31;
-    const storageKey = 'lew.kiteCourier.best';
+    const goal = 1000;
+    const pointsPerGate = 10;
+    const storageKey = 'lew.kiteCourier.singleFlight.best';
     let best = 0;
     try { best = Math.max(0, parseInt(localStorage.getItem(storageKey), 10) || 0); } catch {}
-    bestLabel.textContent = best;
+    bestLabel.textContent = best.toLocaleString('en-US');
     const flyer = { y: 99, velocity: 0 };
-    let mode = 'ready', gates = [], score = 0, chances = 3;
-    let travel = 0, shield = 0, cooldown = 0, gateCount = 0, lastCenter = 99;
-    let frame = 0, previous = 0, noticeTime = 0, notice = '';
+    let mode = 'ready', gates = [], score = 0;
+    let travel = 0, cooldown = 0, gateCount = 0, lastCenter = 99;
+    let frame = 0, previous = 0, restartAt = 0;
 
     function rect(x,y,w,h,fill) {
         ctx.fillStyle = fill;
@@ -129,26 +133,12 @@
         mast(bottom, height, bottom);
     }
 
-    function drawLetter(x, y, deluxe = false) {
-        const size = deluxe ? 1.32 : 1;
-        ctx.save();
-        ctx.translate(Math.round(x), Math.round(y));
-        ctx.scale(size, size);
-        rect(-10,-7,20,14,'#5b385c');
-        rect(-9,-6,18,12,'#ffebbd');
-        poly('#f2cd98',-9,-5,0,1,9,-5,9,-6,-9,-6);
-        poly('#fff4d2',-8,-5,0,-1,8,-5);
-        rect(-2,-1,4,4,'#dc706e');
-        rect(-1,0,2,2,'#ffad87');
-        ctx.restore();
-    }
-
     function drawCourier(x, y, tilt, scale=1) {
         ctx.save();
         ctx.translate(Math.round(x), Math.round(y));
         ctx.rotate(tilt);
         ctx.scale(scale, scale);
-        // A sail with the rover’s illuminated face and a tiny cargo pouch.
+        // A sail with the rover’s illuminated face.
         poly('#232547',-27,-8,4,-21,30,-4,14,11,0,9,-13,18,-10,7);
         poly('#7df0d8',-24,-7,4,-19,27,-4,7,2,-4,0,-12,14,-9,5);
         poly('#3f9eaa',-24,-7,3,-7,7,2,-4,0,-9,5);
@@ -157,15 +147,12 @@
         rect(-4,-3,13,10,'#202749');
         rect(-2,-2,11,7,'#34405f');
         rect(0,0,2,3,'#ffdfa1');rect(4,0,2,3,'#ffdfa1');
-        rect(-1,8,8,5,'#da9b72');rect(-1,8,8,1,'#ffdea8');
         ctx.restore();
     }
 
     function drawCover() {
         drawSky(0);
         drawGate({ x: width*.89, center: 104, gap: 119 });
-        drawLetter(width * .77, 62, true);
-        drawLetter(width * .91, 119);
         drawCourier(width * .72, 104, -.13, 2.05);
     }
 
@@ -262,29 +249,13 @@
             return;
         }
         drawSky(travel);
-        for (const gate of gates) {
-            drawGate(gate);
-            if (gate.letter) drawLetter(gate.x, gate.center + gate.letterOffset);
-        }
-        ctx.save();
-        if (shield > 0 && !motion.matches && Math.floor(shield * 11) % 2) ctx.globalAlpha = .55;
+        for (const gate of gates) drawGate(gate);
         drawCourier(playerX, flyer.y, Math.max(-.25, Math.min(.27, flyer.velocity / 380)), .58);
-        ctx.restore();
-        if (noticeTime > 0) {
-            ctx.textAlign = 'left';
-            ctx.font = 'bold 10px monospace';
-            ctx.lineWidth = 2;
-            ctx.strokeStyle = '#2c244a';
-            ctx.strokeText(notice, 10, 16);
-            ctx.fillStyle = '#fff1bb';
-            ctx.fillText(notice, 10, 16);
-        }
     }
 
-    function showNotice(text) {
-        notice = text;
-        noticeTime = 1.05;
-        status.textContent = text;
+    function showReward() {
+        rewardTitle.focus({ preventScroll: true });
+        reward.scrollIntoView({ block: 'nearest', behavior: motion.matches ? 'instant' : 'smooth' });
     }
 
     function setMode(next) {
@@ -292,91 +263,81 @@
         screen.classList.toggle('game-cover', next === 'ready');
         coverTitle.hidden = next !== 'ready';
         caption.hidden = next === 'playing';
-        const label = { ready: 'Start flight', playing: 'Lift kite', paused: 'Resume', over: 'Fly again' }[next];
+        const label = { ready: 'Start flight', playing: 'Lift kite', paused: 'Resume', over: 'Fly again', won: 'See activity' }[next];
         screen.setAttribute('aria-label', label);
         action.textContent = label;
-        pause.disabled = next === 'ready' || next === 'over';
+        pause.disabled = next !== 'playing' && next !== 'paused';
         pause.textContent = next === 'paused' ? 'Resume' : 'Pause';
-        result.hidden = next !== 'over' && next !== 'paused';
+        result.hidden = next === 'ready' || next === 'playing';
+        reward.hidden = next !== 'won';
         if (next === 'over') {
-            result.textContent = score === 1 ? '1 point' : score + ' points';
+            restartAt = performance.now() + 300;
+            result.textContent = score + ' points';
             status.textContent = 'Flight ended. ' + result.textContent + '.';
-        } else if (next === 'paused') result.textContent = 'Paused';
+        } else if (next === 'paused') {
+            result.textContent = 'Paused';
+        } else if (next === 'won') {
+            result.textContent = '1,000 points';
+            status.textContent = 'Young Innovators 2025 unlocked at 1,000 points.';
+            showReward();
+        }
         syncSound();
     }
 
-    function record(points) {
-        score += points;
-        scoreLabel.textContent = score;
-        if (score <= best) return;
-        best = score;
-        bestLabel.textContent = best;
-        try { localStorage.setItem(storageKey, String(best)); } catch {}
+    function passGate() {
+        score += pointsPerGate;
+        scoreLabel.textContent = score.toLocaleString('en-US');
+        if (score > best) {
+            best = score;
+            bestLabel.textContent = best.toLocaleString('en-US');
+            try { localStorage.setItem(storageKey, String(best)); } catch {}
+        }
+        if (score === goal) setMode('won');
     }
 
     function spawnGate(x) {
-        const gap = Math.max(68, 100 - gateCount * 2);
+        const progress = Math.min(1, gateCount * pointsPerGate / goal);
+        const gap = 100 - Math.round(progress * 34);
         const warmup = [99, 87, 111, 92];
-        const change = (Math.random() - .5) * 57;
+        const change = (Math.random() - .5) * (29 + 37 * progress);
         const center = warmup[gateCount] ?? Math.max(62, Math.min(130, lastCenter + change));
-        gates.push({
-            x, gap, center, letter: gateCount % 3 !== 1,
-            letterOffset: gateCount % 2 ? 8 : -5, passed: false, hit: false,
-        });
+        gates.push({ x, gap, center, passed: false });
         lastCenter = center;
         gateCount++;
     }
 
-    function takeHit(message) {
-        if (shield > 0) return;
-        chances--;
-        chancesLabel.textContent = chances;
-        if (chances <= 0) {
-            setMode('over');
-            return;
-        }
-        shield = .85;
-        showNotice(message + (chances === 1 ? ' One chance left.' : ' Two chances left.'));
+    function flightSpeed() {
+        return 86 + 82 * (score / goal);
     }
 
     function advance(dt) {
         cooldown = Math.max(0, cooldown - dt);
-        shield = Math.max(0, shield - dt);
-        noticeTime = Math.max(0, noticeTime - dt);
-        const distance = Math.min(134, 86 + gateCount * 2.2) * dt;
+        const distance = flightSpeed() * dt;
         travel += distance;
         flyer.velocity = Math.min(148, flyer.velocity + dt * 265);
         flyer.y += flyer.velocity * dt;
         if (flyer.y < 11 || flyer.y > height - 22) {
-            takeHit('Watch the edges.');
-            if (mode !== 'playing') return;
-            flyer.y = height / 2;
-            flyer.velocity = -54;
+            setMode('over');
+            return;
         }
 
         for (const gate of gates) {
             gate.x -= distance;
             const dx = gate.x - playerX;
             const overlaps = Math.abs(dx) < gateWidth / 2 + 10;
-            if (overlaps && !gate.hit && Math.abs(flyer.y - gate.center) > gate.gap / 2 - 8) {
-                gate.hit = true;
-                takeHit('Lantern hit.');
-            }
-            if (mode !== 'playing') return;
-            if (!gate.hit && gate.letter && Math.abs(dx) < 16 && Math.abs(flyer.y - gate.center - gate.letterOffset) < 15) {
-                gate.letter = false;
-                record(2);
-                showNotice('Letter collected +2');
+            if (overlaps && Math.abs(flyer.y - gate.center) > gate.gap / 2 - 8) {
+                setMode('over');
+                return;
             }
             if (!gate.passed && dx < -gateWidth / 2 - 10) {
                 gate.passed = true;
-                if (!gate.hit) record(1);
-                gate.letter = false;
+                passGate();
+                if (mode === 'won') return;
             }
         }
         gates = gates.filter(gate => gate.x > -gateWidth);
         const last = gates.at(-1);
-        const spacing = Math.max(125, 171 - gateCount * 1.55);
+        const spacing = 171 - 32 * (score / goal);
         if (!last || last.x + spacing < width + gateWidth) spawnGate(last ? last.x + spacing : width + gateWidth);
     }
 
@@ -411,11 +372,18 @@
             run();
             return;
         }
-        score = 0; chances = 3; travel = 0; gateCount = 0;
-        noticeTime = 0; shield = 0; cooldown = .12; gates = []; lastCenter = 99;
+        if (mode === 'won') {
+            showReward();
+            return;
+        }
+        if (performance.now() >= restartAt) startFlight();
+    }
+
+    function startFlight() {
+        score = 0; travel = 0; gateCount = 0;
+        cooldown = .12; gates = []; lastCenter = 99;
         flyer.y = 99; flyer.velocity = -86;
         scoreLabel.textContent = score;
-        chancesLabel.textContent = chances;
         spawnGate(playerX + 171);
         status.textContent = 'Flight started. Lift to pass between the lanterns.';
         run();
@@ -429,6 +397,10 @@
     }
 
     screen.addEventListener('click', lift);
+    replay.addEventListener('click', () => {
+        startFlight();
+        screen.scrollIntoView({ block: 'nearest' });
+    });
     screen.addEventListener('keydown', event => {
         if (event.ctrlKey || event.altKey || event.metaKey) return;
         if (['Space', 'ArrowUp', 'Enter'].includes(event.code)) {

@@ -10,8 +10,8 @@
     <script src="showcase.js?v=arcade" defer></script>
     <link rel="stylesheet" href="mainstyle.css?v=profile2">
     <link rel="stylesheet" href="game-cover.css?v=1">
-    <link rel="stylesheet" href="kite-courier.css?v=1">
-    <script src="kite-courier.js?v=1" defer></script>
+    <link rel="stylesheet" href="kite-courier.css?v=2">
+    <script src="kite-courier.js?v=2" defer></script>
 </head>
 <body class="work-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -213,7 +213,7 @@
                         <dl class="kite-scores">
                             <div><dt>Score</dt><dd id="kite-score">0</dd></div>
                             <div><dt>Best</dt><dd id="kite-best">0</dd></div>
-                            <div><dt>Chances</dt><dd id="kite-chances">3</dd></div>
+                            <div><dt>Goal</dt><dd>1,000</dd></div>
                         </dl>
                         <button type="button" id="kite-sound" aria-label="Background music" aria-pressed="true">
                             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
@@ -232,11 +232,23 @@
                         </span>
                     </button>
                     <div class="kite-controls">
-                        <p id="kite-help"><span class="kite-key-help">Space, ↑ or tap to lift.</span><span class="kite-touch-help">Tap to lift.</span> Fly between the lanterns. Pick up letters for 2 points.</p>
+                        <p id="kite-help"><span class="kite-key-help">Space, ↑ or tap to lift.</span><span class="kite-touch-help">Tap to lift.</span> Each gate is worth 10 points. One hit ends the flight.</p>
                         <button type="button" id="kite-pause" class="arcade-key" disabled>Pause</button>
                     </div>
                 </div>
                 <p id="kite-status" class="sr-only" role="status"></p>
+                <article class="kite-reward" id="kite-reward" aria-labelledby="kite-reward-title" hidden>
+                    <img src="assets/activities/young-innovators-2025.webp" alt="Lew at Young Innovators 2025" width="1110" height="1474" loading="lazy" decoding="async">
+                    <div class="kite-reward-copy">
+                        <p class="kite-reward-points">Unlocked at 1,000 points</p>
+                        <h3 id="kite-reward-title" tabindex="-1">Young Innovators 2025</h3>
+                        <p>I explored projectile motion at Young Innovators. Here’s a photo from the event.</p>
+                        <div class="kite-reward-actions">
+                            <a class="arcade-key primary-key" href="#YoungInnovators">Open in Gallery <span aria-hidden="true">↗</span></a>
+                            <button type="button" class="arcade-key" id="kite-replay">Fly again</button>
+                        </div>
+                    </div>
+                </article>
                 <nav class="kite-related" aria-label="Related activities and projects">
                     <a class="text-link" href="#RobotSoccer">Robot Soccer photos<span aria-hidden="true">↗</span></a>
                     <a class="text-link" href="#YoungInnovators">Young Innovators activity<span aria-hidden="true">↗</span></a>
