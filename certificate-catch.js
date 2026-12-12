@@ -133,6 +133,13 @@
         const dark = '#121a33';
         const warm = '#f1b085';
         const cuff = '#bacce5';
+        const age = reach ? reachDuration - reach.remaining : 0;
+        const reachingUp = reach?.direction === 'ArrowUp';
+        const extension = reach ? Math.max(0, Math.min(1,
+            age / (reachingUp ? .07 : .09), reach.remaining / (reachingUp ? .075 : .10))) : 0;
+        const stretch = reachingUp ? extension * extension * (3 - 2 * extension) : 0;
+        const lift = Math.round(11 * stretch);
+        const lean = Math.round(4 * stretch);
         rect(x - 11, y + 25, 24, 2, '#182238bd');
         for (const side of [-1, 1]) {
             const leg = x + side * 4;
@@ -147,27 +154,27 @@
         rect(x-4,y+8,4,5,'#3f517d');
         rect(x-7,y-3,15,3,'#25203a');
         rect(x-4,y-2,4,2,'#dfba66');
-        poly(dark, x-6,y-17, x+5,y-17, x+11,y-9, x+8,y, x-7,y, x-10,y-10);
-        poly('#fff5e8',x-5,y-16,x+4,y-16,x+8,y-9,x+6,y-3,x-6,y-3,x-8,y-10);
-        poly(cuff,x-5,y-17,x,y-14,x+4,y-17,x+2,y-11,x-2,y-12);
-        rect(x,y-12,1,8,'#9aa9c5');
-        rect(x+3,y-10,3,2,'#7796b6');
-        rect(x+3,y-7,3,2,'#bccbe4');
-        ctx.drawImage(head, x - 12, y - 37);
+        // The shoulders rise and lean toward the top slot while the belt and shoes stay planted.
+        const topX = x + lean, topY = y - lift;
+        poly(dark, topX-6,topY-17, topX+5,topY-17, topX+11,topY-9, x+8,y, x-7,y, topX-10,topY-10);
+        poly('#fff5e8',topX-5,topY-16,topX+4,topY-16,topX+8,topY-9,x+6,y-3,x-6,y-3,topX-8,topY-10);
+        poly(cuff,topX-5,topY-17,topX,topY-14,topX+4,topY-17,topX+2,topY-11,topX-2,topY-12);
+        line(topX,topY-12,x,y-5,1,'#9aa9c5');
+        rect(topX+3,topY-10,3,2,'#7796b6');
+        rect(topX+3,topY-7,3,2,'#bccbe4');
+        ctx.drawImage(head, topX - 12, topY - 37);
 
-        const shoulderX = x + (reach?.direction === 'ArrowLeft' ? -3 : 6);
-        const shoulderY = y - 12;
+        const shoulderX = topX + (reach?.direction === 'ArrowLeft' ? -3 : 6);
+        const shoulderY = topY - 12;
         const idleX = x + 19, idleY = y - 13;
         let handX = idleX, handY = idleY;
         if (reach) {
-            const age = reachDuration - reach.remaining;
-            const extension = Math.max(0, Math.min(1, age / .09, reach.remaining / .10));
             const { x: targetX, y: targetY } = reachPoints[reach.direction];
             handX += (targetX - idleX) * extension;
             handY += (targetY - idleY) * extension;
         }
-        const elbowX = (shoulderX + handX) / 2;
-        const elbowY = (shoulderY + handY) / 2 + 4;
+        const elbowX = (shoulderX + handX) / 2 + 3 * stretch;
+        const elbowY = (shoulderY + handY) / 2 + 4 * (1 - stretch);
         line(shoulderX, shoulderY, elbowX, elbowY, 7, dark);
         line(shoulderX, shoulderY, elbowX, elbowY, 5, '#fff4e6');
         line(elbowX, elbowY, handX, handY, 6, dark);
