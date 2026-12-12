@@ -1,0 +1,28 @@
+.cert-catch { margin-block: 0 var(--section-space); scroll-margin-top: 7rem; }
+.certificate-game-link { margin-top: .95rem; }
+.catch-heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .75rem 1.5rem; margin-bottom: 1rem; }
+.catch-heading h2 { font: 800 clamp(1.9rem, 4.5vw, 3.55rem)/1.08 var(--display); letter-spacing: -.055em; }
+.catch-heading h2 span, #catch-score { color: var(--accent); }
+.catch-heading p { color: var(--muted); margin-top: .48rem; }
+.catch-scores { display: flex; gap: clamp(1rem, 4vw, 2.4rem); }
+.catch-scores dt { color: var(--muted); font-size: .75rem; font-weight: 750; text-transform: uppercase; letter-spacing: .085em; }
+.catch-scores dd { font: bold clamp(1.15rem, 2.4vw, 1.9rem)/1.2 Consolas, monospace; }
+.catch-cabinet { overflow: hidden; border: 1px solid var(--line); border-radius: 1.2rem; background: var(--paper-light); box-shadow: 0 5px var(--paper-deep); }
+.catch-field { position: relative; isolation: isolate; display: grid; place-items: center; background: #182839; }
+.catch-field:focus-visible { outline: 3px solid #fff0a8; outline-offset: -5px; }
+.catch-field canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.catch-overlay { position: absolute; inset: 0; display: grid; justify-items: center; align-content: center; gap: .65rem; background: #19162745; padding: .5rem; }
+#catch-result { max-width: 100%; padding: .4rem .85rem; background: #17253df0; color: #fff2d9; border-radius: .55rem; font-weight: 750; }
+#catch-action { padding-inline: clamp(.8rem, 4vw, 2rem); min-height: 44px; }
+.catch-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem; padding: .85rem 1.2rem; }
+#catch-keys { color: var(--muted); font-size: .9rem; margin-right: auto; }
+.catch-pad { display: flex; gap: .35rem; }
+.catch-pad .arcade-key { min-width: 44px; min-height: 44px; font-size: 1.3rem; padding-inline: .5rem; touch-action: none; user-select: none; }
+.catch-pad .is-held { background: var(--accent); color: var(--on-accent); transform: translateY(2px); }
+.catch-controls button:disabled { opacity: .54; transform: none; cursor: default; }
+#catch-pause { min-height: 44px; min-width: 5.4rem; }
+@media (max-width: 40rem) {
+    .catch-controls { padding: .7rem; gap: .5rem; }
+    #catch-keys { flex-basis: 100%; font-size: .8rem; }
+    #catch-pause { min-width: 4.4rem; padding-inline: .5rem; }
+}

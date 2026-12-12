@@ -8,6 +8,8 @@
     <script src="theme.js?v=4"></script>
     <script src="site.js?v=profile2" defer></script>
     <link rel="stylesheet" href="mainstyle.css?v=profile2">
+    <link rel="stylesheet" href="certificate-catch.css?v=1">
+    <script src="certificate-catch.js?v=1" defer></script>
 </head>
 <body class="certificates-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -40,6 +42,7 @@
                 <h1>Certificates and learning</h1>
                 <p>Certificates from competitions, workshops, and courses.</p>
                 <p>Select an image to open the full certificate in a new tab.</p>
+                <a href="#CertificateCatch" class="arcade-key certificate-game-link" hidden>Play Certificate Catch <span aria-hidden="true">↘</span></a>
             </header>
             <div class="collection-tools" hidden>
                 <div class="collection-choices" role="group" aria-label="Filter certificates">
@@ -95,6 +98,40 @@
                 </article>
             </div>
         </div>
+    </section>
+
+    <section class="shell cert-catch" id="CertificateCatch" aria-labelledby="catch-title" hidden>
+        <header class="catch-heading">
+            <div>
+                <h2 id="catch-title">Certificate Catch<span aria-hidden="true">.</span></h2>
+                <p id="catch-goal">Move Lew to catch the flying certificates. Three misses end the round.</p>
+            </div>
+            <dl class="catch-scores">
+                <div><dt>Caught</dt><dd id="catch-score">0</dd></div>
+                <div><dt>Best</dt><dd id="catch-best">0</dd></div>
+                <div><dt>Chances</dt><dd id="catch-chances">3</dd></div>
+            </dl>
+        </header>
+        <div class="catch-cabinet">
+            <div class="catch-field" tabindex="-1" role="group" aria-label="Certificate Catch play area" aria-describedby="catch-goal catch-keys">
+                <canvas width="360" height="168" aria-hidden="true"></canvas>
+                <div class="catch-overlay">
+                    <p id="catch-result" hidden></p>
+                    <button type="button" class="arcade-key primary-key" id="catch-action">Start game</button>
+                </div>
+            </div>
+            <div class="catch-controls">
+                <p id="catch-keys">Use the arrow keys or direction buttons to move.</p>
+                <div class="catch-pad" role="group" aria-label="Move Lew">
+                    <button type="button" class="arcade-key" data-move="ArrowLeft" aria-label="Move left">←</button>
+                    <button type="button" class="arcade-key" data-move="ArrowUp" aria-label="Move up">↑</button>
+                    <button type="button" class="arcade-key" data-move="ArrowDown" aria-label="Move down">↓</button>
+                    <button type="button" class="arcade-key" data-move="ArrowRight" aria-label="Move right">→</button>
+                </div>
+                <button type="button" class="arcade-key" id="catch-pause" disabled>Pause</button>
+            </div>
+        </div>
+        <p id="catch-status" class="sr-only" role="status"></p>
     </section>
     </main>
 <footer class="site-footer">
