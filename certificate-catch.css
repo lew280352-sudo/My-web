@@ -11,6 +11,13 @@
 .catch-field { position: relative; isolation: isolate; display: grid; place-items: center; background: #182839; }
 .catch-field:focus-visible { outline: 3px solid #fff0a8; outline-offset: -5px; }
 .catch-field canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.catch-field.is-playing { touch-action: none; }
+.catch-touch-help { display: none; }
+@media (any-pointer: coarse) {
+    .catch-key-help { display: none; }
+    .catch-touch-help { display: inline; }
+    .catch-field { -webkit-tap-highlight-color: transparent; }
+}
 .catch-overlay { position: absolute; inset: 0; display: grid; justify-items: center; align-content: center; gap: .65rem; background: #19162745; padding: .5rem; }
 #catch-result { max-width: 100%; padding: .4rem .85rem; background: #17253df0; color: #fff2d9; border-radius: .55rem; font-weight: 750; }
 #catch-action { padding-inline: clamp(.8rem, 4vw, 2rem); min-height: 44px; }

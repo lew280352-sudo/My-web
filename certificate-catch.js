@@ -388,6 +388,7 @@
 
     function setMode(value) {
         mode = value;
+        field.classList.toggle('is-playing', value === 'playing');
         field.classList.toggle('game-cover', value === 'ready');
         overlay.querySelector('.game-cover__title').hidden = value !== 'ready';
         syncMusic();
@@ -449,6 +450,22 @@
         for (const button of buttons) {
             button.classList.toggle('is-held', button.dataset.reach === direction);
         }
+    }
+
+    function reachFromTouch(event) {
+        if (mode !== 'playing' || !event.isPrimary || event.pointerType === 'mouse') return;
+        const bounds = canvas.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) * width / bounds.width;
+        const y = (event.clientY - bounds.top) * height / bounds.height;
+        const highEnd = (reachPoints.ArrowUp.y + reachPoints.ArrowRight.y) / 2;
+        const lowStart = (reachPoints.ArrowRight.y + reachPoints.ArrowDown.y) / 2;
+        let direction;
+        if (y < highEnd) direction = 'ArrowUp';
+        else if (y > lowStart) direction = 'ArrowDown';
+        else direction = x < studentX - 10 ? 'ArrowLeft' : 'ArrowRight';
+        event.preventDefault();
+        field.focus({ preventScroll: true });
+        grab(direction);
     }
 
     function launch() {
@@ -559,6 +576,7 @@
         event.preventDefault();
         if (!event.repeat) grab(event.code);
     });
+    field.addEventListener('pointerdown', reachFromTouch);
     for (const button of buttons) {
         button.addEventListener('pointerdown', event => {
             if (mode !== 'playing' || event.button !== 0) return;
