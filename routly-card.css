@@ -1,0 +1,23 @@
+.github-project-card.routly-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: clamp(1rem, 4vw, 3rem);
+    background: radial-gradient(ellipse at 85% 38%, color-mix(in srgb, #558f73 19%, transparent), transparent 73%), var(--paper-light);
+}
+.routly-card h3 {
+    color: var(--ink);
+    font: 800 clamp(2rem, 4vw, 3.45rem)/1.08 var(--display);
+    letter-spacing: -.055em;
+}
+.routly-card .project-actions { padding-top: 1.15rem; }
+.routly-card .project-code { padding-inline: .9rem; }
+.routly-previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.5rem, 1.6vw, 1rem); justify-self: center; width: min(100%, 23rem); }
+.routly-previews a { display: grid; gap: .36rem; min-width: 0; color: var(--muted); text-align: center; font-size: .8rem; font-weight: 700; text-decoration: none; }
+.routly-previews img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .7rem; box-shadow: 0 4px 0 var(--paper-deep); }
+.routly-previews a:hover { color: var(--ink); text-decoration: underline; }
+@media (max-width: 42rem) {
+    .github-project-card.routly-card { grid-template-columns: 1fr; }
+    .routly-previews { width: min(100%, 19rem); }
+}

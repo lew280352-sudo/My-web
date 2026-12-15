@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="mainstyle.css?v=profile2">
     <link rel="stylesheet" href="game-cover.css?v=1">
     <link rel="stylesheet" href="kite-courier.css?v=4">
+    <link rel="stylesheet" href="routly-card.css?v=1">
     <script src="kite-courier.js?v=5" defer></script>
 </head>
 <body class="work-page">
@@ -56,8 +57,9 @@
                     <button type="button" data-filter="all" aria-pressed="true">All</button>
                     <button type="button" data-filter="tech" aria-pressed="false">AI &amp; data</button>
                     <button type="button" data-filter="learn" aria-pressed="false">Learning tools</button>
+                    <button type="button" data-filter="design" aria-pressed="false">Design</button>
                 </div>
-                <p class="collection-count" role="status" data-item="project">Showing 5 projects</p>
+                <p class="collection-count" role="status" data-item="project">Showing 6 projects</p>
             </div>
             <div class="github-project-grid">
                 <article class="github-project-card project-feature" id="StockLens" data-category="tech">
@@ -129,6 +131,27 @@
                     <ul class="project-technologies" aria-label="Technologies used"><li>Python</li><li>OpenCV</li><li>NumPy</li></ul>
                     <div class="project-actions">
                         <a class="project-code" href="https://github.com/lew280352-sudo/work-m.5" target="_blank" rel="noopener" aria-label="View code for Computer Vision Lab on GitHub (new tab)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>View code</a>
+                    </div>
+                </article>
+                <article class="github-project-card routly-card" id="Routly" data-category="design" aria-labelledby="routly-title">
+                    <div class="routly-copy">
+                        <p class="project-category">Carpool app prototype</p>
+                        <h3 id="routly-title">Routly</h3>
+                        <p class="project-description">I built a clickable React prototype for sharing rides. You can search for a route, check a schedule, and see how the app would report CO₂ savings using sample data.</p>
+                        <ul class="project-technologies" aria-label="Technologies used"><li>React</li><li>Vite</li><li>Tailwind CSS</li></ul>
+                        <div class="project-actions">
+                            <a class="project-code arcade-key" href="https://github.com/lew280352-sudo/routly" target="_blank" rel="noopener" aria-label="View Routly on GitHub (new tab)">View on GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                    <div class="routly-previews" aria-label="Screens from the Routly prototype">
+                        <a href="assets/projects/routly-search.jpg" target="_blank" rel="noopener" aria-label="Open full route search screenshot (new tab)">
+                            <img src="assets/projects/routly-search.jpg" alt="Routly’s route search screen with suggested routes" width="360" height="640" loading="lazy" decoding="async">
+                            <span>Route search <span aria-hidden="true">↗</span></span>
+                        </a>
+                        <a href="assets/projects/routly-impact.jpg" target="_blank" rel="noopener" aria-label="Open full CO₂ impact screenshot (new tab)">
+                            <img src="assets/projects/routly-impact.jpg" alt="Routly’s CO₂ impact screen with a sample savings chart" width="360" height="640" loading="lazy" decoding="async">
+                            <span>CO₂ impact <span aria-hidden="true">↗</span></span>
+                        </a>
                     </div>
                 </article>
             </div>
