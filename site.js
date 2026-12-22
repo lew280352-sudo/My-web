@@ -1,4 +1,8 @@
 (() => {
+    document.querySelectorAll('[data-current-year]').forEach(element => {
+        element.textContent = String(new Date().getFullYear());
+    });
+
     function initMenu() {
         const menu = document.querySelector('.site-menu');
         const trigger = document.querySelector('.menu-trigger');

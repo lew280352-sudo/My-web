@@ -156,6 +156,7 @@
                 <div class="maincontent-info">
                     <h3 class="slide-title" id="slide-title">POSN Computer Science Camp 1</h3>
                     <p class="slide-desc" id="slide-desc">I qualified for Camp 1 of the POSN Computer Science Olympiad program.</p>
+                    <a class="text-link" id="slide-source" href="https://nakhonnayok.prd.go.th/th/content/category/detail/id/57/iid/444117" target="_blank" rel="noopener" hidden>Official event details (Nakhon Nayok PR Office) <span aria-hidden="true">↗</span></a>
                     <!-- Counter -->
                     <div class="slide-counter" aria-live="polite" aria-atomic="true">
                         <span id="current-num">01</span>
@@ -188,7 +189,7 @@
                         <div class="carousel-slide" data-title="At the A-Math table" data-description="Planning the next move on the A-Math board during a match.">
                             <img src="assets/activities/amath-table.jpg" alt="At the A-Math table" width="1108" height="1477" loading="lazy">
                         </div>
-                        <div class="carousel-slide" data-title="Board games team results" data-description="At the Kham Mok Luang Games, the SWU Prasarnmit Demonstration School (secondary division) board games team earned four gold medals, five silver medals, three bronze medals, and one MVP award.">
+                        <div class="carousel-slide" data-title="Board games team results" data-description="At the Kham Mok Luang Games, the SWU Prasarnmit Demonstration School (secondary division) board games team earned four gold medals, five silver medals, three bronze medals, and one MVP award." data-thumbnail="assets/activities/kham-mok-luang-team-results-thumb.webp">
                             <img src="assets/activities/kham-mok-luang-team-results.png" alt="Board games team results" width="1210" height="1212" loading="lazy">
                         </div>
                         <div class="carousel-slide" data-title="A-Math team champions" data-description="Our team won the upper-secondary A-Math event at the 49th Demonstration School Games, the Kham Mok Luang Games. The event took place from 24 to 30 October 2026 at the University of Phayao.">
@@ -345,7 +346,7 @@
             dot.className = 'dot';
             dot.type = 'button';
             const thumbnail = document.createElement('img');
-            thumbnail.src = slide.querySelector('img').getAttribute('src');
+            thumbnail.src = slide.dataset.thumbnail || slide.querySelector('img').getAttribute('src');
             thumbnail.alt = '';
             thumbnail.loading = 'lazy';
             dot.appendChild(thumbnail);
@@ -366,6 +367,9 @@
             const slide = slides[current];
             document.getElementById('slide-title').textContent = slide.dataset.title;
             document.getElementById('slide-desc').textContent = slide.dataset.description;
+            const source = document.getElementById('slide-source');
+            source.hidden = !slide.dataset.source;
+            if (slide.dataset.source) source.href = slide.dataset.source;
             document.getElementById('current-num').textContent = String(current + 1).padStart(2, '0');
             document.getElementById('total-num').textContent = String(slides.length).padStart(2, '0');
             document.getElementById('slide-announcement').textContent = slide.dataset.title;
@@ -425,7 +429,7 @@
             <li><a href="https://line.me/ti/p/~lew98675" target="_blank" rel="noopener">LINE</a></li>
         </ul>
     </div>
-    <p class="shell footer-bottom">© 2027 Kantniti</p>
+    <p class="shell footer-bottom">© <span data-current-year>2026</span> Kantniti</p>
 </footer>
 </body>
 </html>
